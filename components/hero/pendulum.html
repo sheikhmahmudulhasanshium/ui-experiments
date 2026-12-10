@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split Reveal Pendulum</title>
+  <style>
+    /* 1. Root Design Tokens (Default < 640px) */
+    :root {
+      --container-width: 540px;
+      --inline-gap: 0.75rem;
+      --inline-app-gap: 1rem;
+
+      --primary: #4f46e5;
+      --foreground: #111827;
+      --background: #f4f5f7;
+      --border: #cbd5e1;
+      --app-font: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --hero-height: 80svh;
+      --string-length: 75%;
+      --ball-size: 40px;
+      --pivot-size: 10px;
+      --connector-size: 8px;
+      --swing-angle: 16deg;
+      --swing-duration: 2.6s;
+      --mask-feather: var(--ball-size);
+      --mask-half: calc(var(--mask-feather) / 2);
+    }
+
+    /* 2. Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--app-font);
+      color: var(--foreground);
+      background-color: var(--background);
+    }
+
+    /* 3. Layout & Split Layers */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: var(--hero-height);
+      container-type: size;
+      overflow: hidden;
+    }
+
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      padding-inline: var(--inline-app-gap);
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    .hero-layer--light {
+      --primary: #4f46e5;
+      --foreground: #111827;
+      --background: #f4f5f7;
+      --border: #cbd5e1;
+      z-index: 1;
+    }
+
+    .hero-mask {
+      position: absolute;
+      top: -200vmax;
+      left: calc(50% - var(--mask-half));
+      width: 200vmax;
+      height: 400vmax;
+      overflow: hidden;
+      transform-origin: var(--mask-half) 200vmax;
+      animation: swing var(--swing-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        rgba(0, 0, 0, 0.22) calc(var(--mask-feather) * 0.25),
+        rgba(0, 0, 0, 0.78) calc(var(--mask-feather) * 0.75),
+        #000 var(--mask-feather)
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        rgba(0, 0, 0, 0.22) calc(var(--mask-feather) * 0.25),
+        rgba(0, 0, 0, 0.78) calc(var(--mask-feather) * 0.75),
+        #000 var(--mask-feather)
+      );
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-layer--dark {
+      --primary: #818cf8;
+      --foreground: #f3f4f6;
+      --background: #0f172a;
+      --border: #334155;
+      inset: auto;
+      top: 200vmax;
+      left: calc(-50cqw + var(--mask-half));
+      width: 100cqw;
+      height: 100cqh;
+      transform-origin: 50cqw 0;
+      animation: swing-reverse var(--swing-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: var(--container-width);
+      height: 100%;
+      margin-inline: auto;
+      padding-inline: var(--inline-gap);
+    }
+
+    .hero-layer--light .container {
+      justify-content: flex-start;
+    }
+
+    .hero-layer--dark .container {
+      justify-content: flex-end;
+    }
+
+    .hero-left,
+    .hero-right {
+      flex: 0 1 calc(50% - (var(--ball-size) / 2) - var(--inline-gap));
+      max-width: calc(50% - (var(--ball-size) / 2) - var(--inline-gap));
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-left {
+      animation: reveal-left var(--swing-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    .hero-right {
+      text-align: right;
+      animation: reveal-right var(--swing-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+
+    .hero-left h1,
+    .hero-right h1 {
+      font-size: clamp(1.125rem, 2.5vw, 2.5rem);
+      line-height: 1.15;
+      color: var(--foreground);
+    }
+
+    .hero-left p,
+    .hero-right p {
+      font-size: clamp(0.8125rem, 1.3vw, 1.0625rem);
+      line-height: 1.6;
+      color: var(--foreground);
+      opacity: 0.85;
+    }
+
+    .hero-left b,
+    .hero-right b {
+      color: var(--primary);
+    }
+
+    .hero-left span,
+    .hero-right span {
+      font-size: clamp(0.75rem, 1vw, 0.875rem);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* 4. Pendulum Component */
+    .pendulum {
+      position: absolute;
+      top: 0;
+      left: calc(50% - (var(--ball-size) / 2));
+      width: var(--ball-size);
+      height: calc(var(--string-length) + var(--ball-size));
+      transform-origin: 50% 0;
+      animation: swing var(--swing-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pendulum-string {
+      position: absolute;
+      top: 0;
+      bottom: var(--ball-size);
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--border) 0%, var(--primary) 100%);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .pendulum-connector {
+      position: absolute;
+      bottom: calc(var(--ball-size) - 4px);
+      left: 50%;
+      width: var(--connector-size);
+      height: var(--connector-size);
+      border-radius: 2px;
+      background-color: var(--foreground);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .pendulum-ball {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: var(--ball-size);
+      height: var(--ball-size);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        circle at 32% 30%,
+        var(--background) 0%,
+        var(--primary) 48%,
+        var(--foreground) 100%
+      );
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px -4px color-mix(in srgb, var(--primary) 45%, transparent);
+      z-index: 3;
+    }
+
+    .pendulum-pivot {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: var(--pivot-size);
+      height: var(--pivot-size);
+      border-radius: 50%;
+      background-color: var(--foreground);
+      border: 2px solid var(--border);
+      transform: translate(-50%, -35%);
+      z-index: 4;
+    }
+
+    /* 5. Keyframes */
+    @keyframes swing {
+      0% {
+        transform: rotate(calc(var(--swing-angle) * -1));
+      }
+      50% {
+        transform: rotate(var(--swing-angle));
+      }
+      100% {
+        transform: rotate(calc(var(--swing-angle) * -1));
+      }
+    }
+
+    @keyframes swing-reverse {
+      0% {
+        transform: rotate(var(--swing-angle));
+      }
+      50% {
+        transform: rotate(calc(var(--swing-angle) * -1));
+      }
+      100% {
+        transform: rotate(var(--swing-angle));
+      }
+    }
+
+    @keyframes reveal-left {
+      0%,
+      25%,
+      75%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes reveal-right {
+      0%,
+      100% {
+        opacity: 0;
+      }
+      25%,
+      50%,
+      75% {
+        opacity: 1;
+      }
+    }
+
+    /* 6. Responsive Breakpoints (Mobile-First: sm -> md -> lg -> xl) */
+    @media (min-width: 640px) {
+      :root {
+        --container-width: 640px;
+        --inline-gap: 1rem;
+        --inline-app-gap: 1.25rem;
+        --hero-height: 80svh;
+        --ball-size: 48px;
+        --swing-angle: 26deg;
+        --swing-duration: 2.8s;
+      }
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --container-width: 768px;
+        --inline-gap: 1.5rem;
+        --inline-app-gap: 1.5rem;
+        --hero-height: 70svh;
+        --ball-size: 54px;
+        --pivot-size: 12px;
+        --connector-size: 10px;
+        --swing-angle: 34deg;
+        --swing-duration: 3s;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --container-width: 1024px;
+        --inline-gap: 2rem;
+        --inline-app-gap: 2rem;
+        --hero-height: 90%;
+        --string-length: 82%;
+        --ball-size: 62px;
+        --swing-angle: 56deg;
+        --swing-duration: 3.3s;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      :root {
+        --container-width: 1280px;
+        --inline-gap: 2.5rem;
+        --inline-app-gap: 2.5rem;
+        --hero-height: 90%;
+        --string-length: 84%;
+        --ball-size: 68px;
+        --pivot-size: 14px;
+        --connector-size: 12px;
+        --swing-angle: 68deg;
+        --swing-duration: 3.6s;
+      }
+    }
+
+    /* 7. Dark Mode Override */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #818cf8;
+        --foreground: #f3f4f6;
+        --background: #0f172a;
+        --border: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-section">
+    <!-- Left Side: Light Mode -->
+    <div class="hero-layer hero-layer--light">
+      <div class="container">
+        <div class="hero-left">
+          <h1>This is the First Section</h1>
+          <p>This is the <b>hero section</b> of a pendulum that swings and reveals this side when swinging right.</p>
+          <span>Light Mode Side</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Dark Mode (revealed as pendulum swings left) -->
+    <div class="hero-mask">
+      <div class="hero-layer hero-layer--dark">
+        <div class="container">
+          <div class="hero-right">
+            <h1>This is the Second Section</h1>
+            <p>This is the <b>hero section</b> of a pendulum that swings and reveals this side when swinging left.</p>
+            <span>Dark Mode Side</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Pendulum -->
+    <div class="pendulum">
+      <div class="pendulum-pivot"></div>
+      <div class="pendulum-string"></div>
+      <div class="pendulum-connector"></div>
+      <div class="pendulum-ball"></div>
+    </div>
+  </section>
+</body>
+</html>
