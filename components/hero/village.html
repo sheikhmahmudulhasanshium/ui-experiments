@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Village Scene</title>
+    <style>
+        :root {
+            --roof-color: #ff7043;
+            --roof-side-color: #e65127;
+            --house2-roof-color: #ef5350;
+            --house2-roof-side-color: #c62828;
+            --wall-color: #ffcc80;
+            --wall-side-color: #f3b860;
+            --house2-wall-color: #ffe0b2;
+            --house2-wall-side-color: #f5c687;
+            --door-color: #6d4c41;
+            --window-color: #81d4fa;
+            --floor-color: #a1887f;
+            --floor-side-color: #8d746b;
+            --sky-color: #e0f7fa;
+            --cloud-color: #ffffff;
+            --tree-color: #2e7d32;
+            --tree-trunk-color: #8d6e63;
+            --tree-leaf-color: #4caf50;
+            --tree-leaf-color-2: #81c784;
+            --grass-color: #4caf50;
+            --grass-color-2: #81c784;
+            --water-color: #4fc3f7;
+            --boat-hull-color: #795548;
+            --boat-inside-color: #4e342e;
+            --outline-color: #263238;
+            --container-gap: 20px;
+            --container-max-width: 1200px;
+            --width: 100%;
+            --height: 100vh;
+            --scene-scale: 0.33;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            background-color: transparent;
+        }
+
+        .village-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: var(--width);
+            min-height: var(--height);
+            background-color: transparent;
+            overflow: hidden;
+            padding: 12px;
+        }
+
+        /* Default (mobile < 576px) */
+        .container {
+            position: relative;
+            width: 960px;
+            height: 540px;
+            flex-shrink: 0;
+            background-color: var(--sky-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            transform: scale(var(--scene-scale));
+            transform-origin: center center;
+            transition: transform 0.25s ease;
+        }
+
+        /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+        /* sm: Small devices (>= 576px) */
+        @media (min-width: 576px) {
+            :root {
+                --scene-scale: 0.56;
+            }
+        }
+
+        /* md: Medium devices (>= 768px) */
+        @media (min-width: 768px) {
+            :root {
+                --scene-scale: 0.76;
+            }
+        }
+
+        /* lg: Large devices (>= 1024px) */
+        @media (min-width: 1024px) {
+            :root {
+                --scene-scale: 1;
+            }
+        }
+
+        /* ==================== KEYFRAMES ==================== */
+        @keyframes cloudDrift {
+            0%, 100% {
+                transform: translateX(0px) translateY(0px);
+            }
+            50% {
+                transform: translateX(16px) translateY(-4px);
+            }
+        }
+
+        @keyframes birdGlide {
+            0%, 100% {
+                transform: translate(0px, 0px);
+            }
+            50% {
+                transform: translate(22px, -8px);
+            }
+        }
+
+        @keyframes flapLeft {
+            0%, 100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(28deg);
+            }
+        }
+
+        @keyframes flapRight {
+            0%, 100% {
+                transform: rotate(10deg);
+            }
+            50% {
+                transform: rotate(-28deg);
+            }
+        }
+
+        @keyframes treeSway {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(2deg);
+            }
+        }
+
+        @keyframes leafBreathe {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes waveBob {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(5px) translateX(-4px);
+            }
+        }
+
+        @keyframes shoreShimmer {
+            0%, 100% {
+                opacity: 0.45;
+                transform: translateY(0px);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateY(5px);
+            }
+        }
+
+        @keyframes boatFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(-0.8deg);
+            }
+            50% {
+                transform: translateY(5px) rotate(0.9deg);
+            }
+        }
+
+        @keyframes ropeSway {
+            0%, 100% {
+                transform: rotate(0deg) scaleY(1);
+            }
+            50% {
+                transform: rotate(3deg) scaleY(1.08);
+            }
+        }
+
+        @keyframes ripplePulse {
+            0%, 100% {
+                transform: scaleX(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scaleX(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes windowGlow {
+            0%, 100% {
+                background-color: var(--window-color);
+            }
+            50% {
+                background-color: #b3e5fc;
+            }
+        }
+
+        /* ==================== GRASS & HILLS ==================== */
+        .grass-hill {
+            position: absolute;
+            top: 135px;
+            left: -80px;
+            width: 1120px;
+            height: 160px;
+            background-color: var(--grass-color-2);
+            border-radius: 50% 50% 0 0 / 45px 55px 0 0;
+            z-index: 1;
+        }
+
+        .grass-ground {
+            position: absolute;
+            top: 175px;
+            left: 0;
+            width: 100%;
+            height: 365px;
+            background: linear-gradient(
+                to bottom,
+                var(--grass-color-2) 0%,
+                var(--grass-color) 75%
+            );
+            z-index: 1;
+        }
+
+        /* ==================== CLOUDS ==================== */
+        .cloud {
+            position: absolute;
+            background-color: var(--cloud-color);
+            border-radius: 50px;
+            border: 2px solid var(--outline-color);
+            z-index: 2;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: "";
+            position: absolute;
+            background-color: var(--cloud-color);
+            border-radius: 50%;
+            border-top: 2px solid var(--outline-color);
+        }
+
+        .cloud-1 {
+            top: 24px;
+            left: 265px;
+            width: 72px;
+            height: 26px;
+            animation: cloudDrift 6s ease-in-out infinite;
+        }
+        .cloud-1::before {
+            width: 32px;
+            height: 32px;
+            top: -14px;
+            left: 10px;
+        }
+        .cloud-1::after {
+            width: 26px;
+            height: 26px;
+            top: -10px;
+            right: 10px;
+        }
+
+        .cloud-2 {
+            top: 18px;
+            left: 520px;
+            width: 104px;
+            height: 40px;
+            animation: cloudDrift 8s ease-in-out -2s infinite;
+        }
+        .cloud-2::before {
+            width: 46px;
+            height: 46px;
+            top: -20px;
+            left: 16px;
+        }
+        .cloud-2::after {
+            width: 36px;
+            height: 36px;
+            top: -15px;
+            right: 16px;
+        }
+
+        .cloud-3 {
+            top: 16px;
+            left: 760px;
+            width: 64px;
+            height: 24px;
+            animation: cloudDrift 7s ease-in-out -4s infinite;
+        }
+        .cloud-3::before {
+            width: 28px;
+            height: 28px;
+            top: -12px;
+            left: 10px;
+        }
+        .cloud-3::after {
+            width: 22px;
+            height: 22px;
+            top: -9px;
+            right: 10px;
+        }
+
+        /* ==================== BIRDS (PURE CSS) ==================== */
+        .bird-wrap {
+            position: absolute;
+            z-index: 4;
+            animation: birdGlide 5.5s ease-in-out infinite;
+        }
+
+        .bird-wrap-1 {
+            top: 24px;
+            left: 412px;
+        }
+
+        .bird-wrap-2 {
+            top: 48px;
+            left: 454px;
+            animation-duration: 6.4s;
+            animation-delay: -1.8s;
+        }
+
+        .bird-wrap-3 {
+            top: 34px;
+            left: 658px;
+            animation-duration: 7s;
+            animation-delay: -3.2s;
+        }
+
+        .bird {
+            position: relative;
+            width: 28px;
+            height: 12px;
+        }
+
+        .bird-wrap-2 .bird {
+            transform: scale(0.76);
+        }
+
+        .bird-wrap-3 .bird {
+            transform: scale(0.65);
+        }
+
+        .bird::before,
+        .bird::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 15px;
+            height: 11px;
+            border-top: 2.5px solid var(--outline-color);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .bird::before {
+            left: 0;
+            transform-origin: right bottom;
+            animation: flapLeft 0.75s ease-in-out infinite;
+        }
+
+        .bird::after {
+            right: 0;
+            transform-origin: left bottom;
+            animation: flapRight 0.75s ease-in-out infinite;
+        }
+
+        .bird-wrap-2 .bird::before,
+        .bird-wrap-2 .bird::after {
+            animation-duration: 0.65s;
+            animation-delay: -0.3s;
+        }
+
+        .bird-wrap-3 .bird::before,
+        .bird-wrap-3 .bird::after {
+            animation-duration: 0.85s;
+            animation-delay: -0.5s;
+        }
+
+        /* ==================== TREE ==================== */
+        .tree-1 {
+            position: absolute;
+            top: 28px;
+            left: 16px;
+            width: 175px;
+            height: 295px;
+            z-index: 5;
+        }
+
+        .tree-trunk-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 22px;
+            width: 118px;
+            height: 155px;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+            z-index: 1;
+        }
+
+        .tree-trunk {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                #795548 0%,
+                var(--tree-trunk-color) 45%,
+                #a1887f 100%
+            );
+            clip-path: polygon(
+                32% 0%, 54% 0%,
+                62% 45%, 74% 78%, 98% 88%, 84% 94%,
+                56% 90%, 38% 92%, 14% 100%, 4% 93%,
+                25% 78%, 34% 42%
+            );
+        }
+
+        .tree-leaves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 175px;
+            height: 195px;
+            transform-origin: 48% 88%;
+            animation: treeSway 4.5s ease-in-out infinite;
+            filter:
+                drop-shadow(2px 0 0 var(--outline-color))
+                drop-shadow(-2px 0 0 var(--outline-color))
+                drop-shadow(0 2px 0 var(--outline-color))
+                drop-shadow(0 -2px 0 var(--outline-color));
+            z-index: 2;
+        }
+
+        .leaf {
+            position: absolute;
+            border-radius: 50%;
+            animation: leafBreathe 3.8s ease-in-out infinite;
+        }
+
+        .leaf-1 {
+            width: 92px;
+            height: 92px;
+            top: 78px;
+            left: 6px;
+            background-color: var(--tree-color);
+        }
+
+        .leaf-2 {
+            width: 95px;
+            height: 95px;
+            top: 12px;
+            left: 14px;
+            background-color: var(--tree-leaf-color);
+            animation-delay: -0.7s;
+        }
+
+        .leaf-3 {
+            width: 92px;
+            height: 92px;
+            top: 22px;
+            left: 72px;
+            background-color: var(--tree-leaf-color-2);
+            animation-delay: -1.4s;
+        }
+
+        .leaf-4 {
+            width: 102px;
+            height: 96px;
+            top: 76px;
+            left: 64px;
+            background-color: var(--tree-leaf-color);
+            animation-delay: -2.1s;
+        }
+
+        .leaf-5 {
+            width: 82px;
+            height: 82px;
+            top: 48px;
+            left: 40px;
+            background-color: var(--tree-leaf-color-2);
+            animation-delay: -2.8s;
+        }
+
+        .leaf-6 {
+            width: 58px;
+            height: 58px;
+            top: 4px;
+            left: 52px;
+            background-color: var(--tree-leaf-color-2);
+            animation-delay: -1.1s;
+        }
+
+        /* ==================== HOUSE 1 (FOREGROUND LEFT) ==================== */
+        .house-1 {
+            position: absolute;
+            top: 86px;
+            left: 168px;
+            width: 410px;
+            height: 235px;
+            z-index: 5;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.16));
+        }
+
+        .house-1 .roof,
+        .house-1 .walls,
+        .house-1 .floor {
+            position: absolute;
+            inset: 0;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .house-1 .roof {
+            z-index: 3;
+        }
+
+        .house-1 .roof-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 205px;
+            height: 118px;
+            background-color: var(--roof-color);
+            clip-path: polygon(51% 0%, 0% 100%, 100% 100%);
+        }
+
+        .house-1 .roof-side {
+            position: absolute;
+            top: 0;
+            left: 104px;
+            width: 306px;
+            height: 118px;
+            background-color: var(--roof-side-color);
+            clip-path: polygon(0% 0%, 77% 12%, 100% 82%, 33% 100%);
+        }
+
+        .house-1 .walls {
+            z-index: 2;
+        }
+
+        .house-1 .wall-front {
+            position: absolute;
+            top: 116px;
+            left: 25px;
+            width: 155px;
+            height: 96px;
+            background-color: var(--wall-color);
+        }
+
+        .house-1 .wall-side {
+            position: absolute;
+            top: 100px;
+            left: 180px;
+            width: 188px;
+            height: 112px;
+            background-color: var(--wall-side-color);
+            clip-path: polygon(0% 14%, 100% 0%, 100% 66%, 0% 100%);
+        }
+
+        .house-1 .door {
+            position: absolute;
+            top: 142px;
+            left: 58px;
+            width: 42px;
+            height: 70px;
+            background-color: var(--door-color);
+            border: 2px solid var(--outline-color);
+            border-bottom: none;
+            z-index: 3;
+        }
+
+        .house-1 .door::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.22);
+            border-left: 2px solid var(--outline-color);
+        }
+
+        .house-1 .window {
+            position: absolute;
+            background-color: var(--window-color);
+            border: 2px solid var(--outline-color);
+            z-index: 3;
+            animation: windowGlow 5s ease-in-out infinite;
+        }
+
+        .house-1 .window-1 {
+            top: 126px;
+            left: 206px;
+            width: 42px;
+            height: 26px;
+            transform: skewY(-7deg);
+        }
+
+        .house-1 .window-2 {
+            top: 116px;
+            left: 290px;
+            width: 38px;
+            height: 24px;
+            transform: skewY(-8deg);
+            animation-delay: -2.5s;
+        }
+
+        .house-1 .floor {
+            z-index: 1;
+        }
+
+        .house-1 .floor-front {
+            position: absolute;
+            top: 210px;
+            left: 6px;
+            width: 192px;
+            height: 24px;
+            background-color: var(--floor-color);
+            clip-path: polygon(10% 0%, 91% 0%, 100% 100%, 0% 80%);
+        }
+
+        .house-1 .floor-side {
+            position: absolute;
+            top: 172px;
+            left: 180px;
+            width: 210px;
+            height: 62px;
+            background-color: var(--floor-side-color);
+            clip-path: polygon(0% 62%, 90% 0%, 100% 18%, 8% 100%);
+        }
+
+        /* ==================== HOUSE 2 (BACKGROUND RIGHT) ==================== */
+        .house-2 {
+            position: absolute;
+            top: 72px;
+            left: 590px;
+            width: 310px;
+            height: 152px;
+            z-index: 3;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
+        }
+
+        .house-2 .roof,
+        .house-2 .walls,
+        .house-2 .floor {
+            position: absolute;
+            inset: 0;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .house-2 .roof {
+            z-index: 3;
+        }
+
+        .house-2 .roof-front {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            width: 184px;
+            height: 68px;
+            background-color: var(--house2-roof-color);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .house-2 .roof-side {
+            position: absolute;
+            top: 4px;
+            left: 92px;
+            width: 218px;
+            height: 70px;
+            background-color: var(--house2-roof-side-color);
+            clip-path: polygon(0% 0%, 78% 12%, 100% 72%, 42% 100%);
+        }
+
+        .house-2 .gable-window {
+            position: absolute;
+            top: 38px;
+            left: 82px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--window-color);
+            border: 2px solid var(--outline-color);
+            z-index: 4;
+            animation: windowGlow 5s ease-in-out -1.5s infinite;
+        }
+
+        .house-2 .walls {
+            z-index: 2;
+        }
+
+        .house-2 .wall-front {
+            position: absolute;
+            top: 72px;
+            left: 28px;
+            width: 128px;
+            height: 66px;
+            background-color: var(--house2-wall-color);
+        }
+
+        .house-2 .wall-side {
+            position: absolute;
+            top: 56px;
+            left: 156px;
+            width: 128px;
+            height: 82px;
+            background-color: var(--house2-wall-side-color);
+            clip-path: polygon(0% 19%, 100% 0%, 100% 62%, 0% 100%);
+        }
+
+        .house-2 .door {
+            position: absolute;
+            top: 86px;
+            left: 68px;
+            width: 48px;
+            height: 52px;
+            background-color: var(--door-color);
+            border: 2px solid var(--outline-color);
+            border-bottom: none;
+            z-index: 3;
+        }
+
+        .house-2 .door::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: var(--outline-color);
+            transform: translateX(-50%);
+        }
+
+        .house-2 .floor {
+            z-index: 1;
+        }
+
+        .house-2 .floor-front {
+            position: absolute;
+            top: 136px;
+            left: 12px;
+            width: 158px;
+            height: 16px;
+            background-color: var(--floor-color);
+            clip-path: polygon(10% 0%, 91% 0%, 100% 100%, 0% 80%);
+        }
+
+        .house-2 .floor-side {
+            position: absolute;
+            top: 105px;
+            left: 156px;
+            width: 142px;
+            height: 47px;
+            background-color: var(--floor-side-color);
+            clip-path: polygon(0% 66%, 90% 0%, 100% 22%, 10% 100%);
+        }
+
+        /* ==================== WATER / SHORELINE ==================== */
+        .water {
+            position: absolute;
+            inset: -8px;
+            background: linear-gradient(
+                160deg,
+                var(--water-color) 40%,
+                #29b6f6 100%
+            );
+            clip-path: polygon(
+                0% 98%,
+                18% 90%,
+                34% 88%,
+                52% 68%,
+                49% 76%,
+                70% 56%,
+                67% 64%,
+                86% 52%,
+                100% 42%,
+                100% 100%,
+                0% 100%
+            );
+            z-index: 6;
+            animation: waveBob 3.6s ease-in-out infinite;
+        }
+
+        .water-shore-highlight {
+            position: absolute;
+            inset: -8px;
+            background-color: rgba(255, 255, 255, 0.55);
+            clip-path: polygon(
+                0% 97%,
+                18% 89%,
+                34% 87%,
+                52% 67%,
+                49% 75%,
+                70% 55%,
+                67% 63%,
+                86% 51%,
+                100% 41%,
+                100% 43%,
+                86% 53%,
+                66% 65%,
+                69% 57%,
+                48% 77%,
+                51% 69%,
+                34% 89%,
+                18% 91%,
+                0% 99%
+            );
+            z-index: 7;
+            animation: shoreShimmer 3.6s ease-in-out infinite;
+        }
+
+        /* ==================== ANCHOR STICK & MOORING ROPE ==================== */
+        .anchor-stick-group {
+            position: absolute;
+            top: 326px;
+            left: 486px;
+            width: 44px;
+            height: 104px;
+            z-index: 7;
+        }
+
+        .anchor-stick {
+            position: absolute;
+            top: 0;
+            left: 8px;
+            width: 8px;
+            height: 98px;
+            background: linear-gradient(
+                to right,
+                #8d6e63 0%,
+                #6d4c41 55%,
+                #4e342e 100%
+            );
+            border: 1.5px solid var(--outline-color);
+            border-radius: 4px 4px 2px 2px;
+            transform: rotate(-3deg);
+            z-index: 2;
+        }
+
+        /* Rope knot wrapped around the stick */
+        .anchor-knot {
+            position: absolute;
+            top: 48px;
+            left: 7px;
+            width: 11px;
+            height: 7px;
+            background-color: #d7ccc8;
+            border: 1.5px solid var(--outline-color);
+            border-radius: 3px;
+            z-index: 3;
+        }
+
+        /* Slack rope tying stick to the boat bow */
+        .anchor-rope {
+            position: absolute;
+            top: 52px;
+            left: 14px;
+            width: 24px;
+            height: 26px;
+            border-bottom: 2.5px solid #8d6e63;
+            border-left: 2.5px solid #8d6e63;
+            border-radius: 0 0 0 85%;
+            transform-origin: top left;
+            animation: ropeSway 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .anchor-ripple {
+            position: absolute;
+            bottom: 2px;
+            left: 1px;
+            width: 22px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.55);
+            z-index: 1;
+            animation: ripplePulse 3.6s ease-in-out infinite;
+        }
+
+        /* ==================== BOAT (3/4 OPEN WOODEN CANOE FROM SKETCH) ==================== */
+        .boat {
+            position: absolute;
+            top: 382px;
+            left: 515px;
+            width: 280px;
+            height: 78px;
+            z-index: 8;
+            transform-origin: center center;
+            animation: boatFloat 4s ease-in-out infinite;
+        }
+
+        .boat-interior-wrap,
+        .boat-hull-wrap {
+            position: absolute;
+            inset: 0;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .boat-interior-wrap {
+            z-index: 1;
+        }
+
+        .boat-interior {
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(
+                    96deg,
+                    transparent 0px,
+                    transparent 18px,
+                    #a1887f 18px,
+                    #a1887f 21px,
+                    #3e2723 21px,
+                    #3e2723 23px
+                ),
+                linear-gradient(
+                    to bottom,
+                    #3e2723 0%,
+                    var(--boat-inside-color) 45%,
+                    #6d4c41 100%
+                );
+            clip-path: polygon(
+                0% 26%,
+                18% 11%,
+                38% 3%,
+                58% 4%,
+                78% 16%,
+                92% 32%,
+                100% 48%,
+                82% 44%,
+                62% 39%,
+                42% 34%,
+                22% 30%
+            );
+        }
+
+        .boat-hull-wrap {
+            z-index: 2;
+        }
+
+        .boat-hull {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                #bcaaa4 0%,
+                #8d6e63 32%,
+                var(--boat-hull-color) 65%,
+                #4e342e 100%
+            );
+            clip-path: polygon(
+                0% 26%,
+                22% 30%,
+                42% 34%,
+                62% 39%,
+                82% 44%,
+                100% 48%,
+                92% 72%,
+                82% 92%,
+                60% 94%,
+                36% 85%,
+                16% 60%
+            );
+        }
+
+        .boat-ripple {
+            position: absolute;
+            bottom: 0px;
+            left: 72px;
+            width: 156px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            z-index: 0;
+            animation: ripplePulse 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <section class="village-section">
+        <div class="container">
+            <!-- Grass & Rolling Hill -->
+            <div class="grass-hill"></div>
+            <div class="grass-ground"></div>
+
+            <!-- Clouds -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Birds -->
+            <div class="bird-wrap bird-wrap-1">
+                <div class="bird"></div>
+            </div>
+            <div class="bird-wrap bird-wrap-2">
+                <div class="bird"></div>
+            </div>
+            <div class="bird-wrap bird-wrap-3">
+                <div class="bird"></div>
+            </div>
+
+            <!-- Tree on the left -->
+            <div class="tree-1">
+                <div class="tree-trunk-wrap">
+                    <div class="tree-trunk"></div>
+                </div>
+                <div class="tree-leaves">
+                    <div class="leaf leaf-1"></div>
+                    <div class="leaf leaf-2"></div>
+                    <div class="leaf leaf-3"></div>
+                    <div class="leaf leaf-4"></div>
+                    <div class="leaf leaf-5"></div>
+                    <div class="leaf leaf-6"></div>
+                </div>
+            </div>
+
+            <!-- House 1 (foreground left) -->
+            <div class="house-1">
+                <div class="roof">
+                    <div class="roof-side"></div>
+                    <div class="roof-front"></div>
+                </div>
+                <div class="walls">
+                    <div class="wall-front"></div>
+                    <div class="wall-side"></div>
+                </div>
+                <div class="door"></div>
+                <div class="window window-1"></div>
+                <div class="window window-2"></div>
+                <div class="floor">
+                    <div class="floor-front"></div>
+                    <div class="floor-side"></div>
+                </div>
+            </div>
+
+            <!-- House 2 (background right) -->
+            <div class="house-2">
+                <div class="roof">
+                    <div class="roof-side"></div>
+                    <div class="roof-front"></div>
+                </div>
+                <div class="gable-window"></div>
+                <div class="walls">
+                    <div class="wall-front"></div>
+                    <div class="wall-side"></div>
+                </div>
+                <div class="door"></div>
+                <div class="floor">
+                    <div class="floor-front"></div>
+                    <div class="floor-side"></div>
+                </div>
+            </div>
+
+            <!-- Water / Wave Shoreline -->
+            <div class="water"></div>
+            <div class="water-shore-highlight"></div>
+
+            <!-- Anchor Stick & Rope -->
+            <div class="anchor-stick-group">
+                <div class="anchor-stick"></div>
+                <div class="anchor-knot"></div>
+                <div class="anchor-rope"></div>
+                <div class="anchor-ripple"></div>
+            </div>
+
+            <!-- 3/4 Open Wooden Boat on the Water -->
+            <div class="boat">
+                <div class="boat-interior-wrap">
+                    <div class="boat-interior"></div>
+                </div>
+                <div class="boat-hull-wrap">
+                    <div class="boat-hull"></div>
+                </div>
+                <div class="boat-ripple"></div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
