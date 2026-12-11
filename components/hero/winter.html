@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Date Palm Village Scenery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: transparent;
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      padding-inline: 1rem;
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <section class="sap-village-section container mx-auto">
+    <style>
+      .sap-village-section {
+        /* Morning Sunrise & Rural Bengal Palette */
+        --sap-sky-blue: #2979ff;
+        --sap-sky-mid: #90caf9;
+        --sap-sky-lavender: #eadcf8;
+        --sap-sky-gold: #ffe082;
+        --sap-sun-core: #ff9100;
+
+        --sap-grass-yellow: #dce775;
+        --sap-grass-bright: #7cb342;
+        --sap-grass-deep: #1b5e20;
+        --sap-tree-lime: #9ccc65;
+        --sap-tree-mid: #2e7d32;
+        --sap-tree-dark: #144d22;
+
+        --sap-hut-roof-top: #795548;
+        --sap-hut-roof-dark: #4e342e;
+        --sap-hut-wall-light: #fff8e7;
+        --sap-hut-wall-shadow: #d7ccc8;
+        --sap-hut-wood: #3e2723;
+
+        --sap-water-light: #eef2ff;
+        --sap-water-mid: #cfd8dc;
+        --sap-water-reflect: #607d8b;
+
+        --sap-palm-bark: #4e342e;
+        --sap-palm-bark-light: #8d6e63;
+        --sap-palm-neck: #ffa000;
+        --sap-pot-light: #d7a169;
+        --sap-pot-dark: #5d4037;
+
+        --sap-skin: #d4885c;
+        --sap-shirt-red: #e53935;
+        --sap-lungi-blue: #1565c0;
+        --sap-shirt-pink: #f06292;
+        --sap-outline-color: #1b262c;
+
+        --sap-scene-scale: 0.32;
+
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(540px * var(--sap-scene-scale));
+        margin-block: 0;
+        padding-block: 0;
+        line-height: var(--html-line-height, 1);
+        scroll-margin-top: var(--section-scroll-margin-top, 6rem);
+        background-color: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      /* Dark mode scenery adaptation */
+      .dark .sap-village-section,
+      [data-theme="dark"] .sap-village-section {
+        --sap-sky-blue: #0d2b52;
+        --sap-sky-mid: #284b70;
+        --sap-sky-lavender: #4a3b5c;
+        --sap-sky-gold: #c77c2e;
+        --sap-water-light: #78909c;
+        --sap-water-mid: #455a64;
+        --sap-water-reflect: #263238;
+        --sap-hut-wall-light: #d7ccc8;
+        --sap-hut-wall-shadow: #a1887f;
+        --sap-grass-yellow: #829e3a;
+        --sap-grass-bright: #437024;
+        --sap-grass-deep: #0f3813;
+      }
+
+      .sap-village-section *,
+      .sap-village-section *::before,
+      .sap-village-section *::after {
+        box-sizing: border-box;
+      }
+
+      /* Pure CSS toggle for "Learn More" -> Full Scenery / Minimize */
+      .sap-village-section .sap-scene-toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .sap-village-section .sap-restore-chip {
+        position: absolute;
+        top: 16px;
+        right: var(--container-inline-gap-mobile, 1rem);
+        z-index: 30;
+        padding: 9px 16px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: hsl(var(--foreground, 210 22% 23%));
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 90%,
+          transparent
+        );
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        border-radius: 999px;
+        box-shadow: 0 6px 18px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .sap-village-section .sap-restore-chip:hover {
+        background: hsl(var(--background, 0 0% 100%));
+      }
+
+      .sap-village-section .sap-scene-toggle:checked ~ .sap-restore-chip {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* ==================== FOREGROUND HERO CARD ==================== */
+      .sap-village-section .sap-hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 268px;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 72%,
+          transparent
+        );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 8px 24px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        border: 1px solid
+          color-mix(
+            in srgb,
+            hsl(var(--background, 0 0% 100%)) 85%,
+            hsl(var(--foreground, 210 22% 23%)) 15%
+          );
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .sap-village-section .sap-scene-toggle:checked ~ .sap-hero-content {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+        pointer-events: none;
+      }
+
+      .sap-village-section .sap-hero-badge {
+        display: inline-block;
+        padding: 3px 9px;
+        margin-bottom: 5px;
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: hsl(var(--secondary, 28, 85%, 45%));
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--secondary, 28, 85%, 45%)) 14%,
+          transparent
+        );
+        border-radius: 999px;
+      }
+
+      .sap-village-section .sap-hero-title {
+        margin: 0 0 5px;
+        font-size: 0.96rem;
+        line-height: 1.15;
+        font-weight: 800;
+        color: hsl(var(--foreground, 210 22% 23%));
+      }
+
+      .dark .sap-village-section .sap-hero-title,
+      [data-theme="dark"] .sap-village-section .sap-hero-title {
+        color: hsl(var(--header, 164 53% 93%));
+      }
+
+      .sap-village-section .sap-hero-description {
+        margin: 0 0 8px;
+        font-size: 0.66rem;
+        line-height: 1.42;
+        color: color-mix(
+          in srgb,
+          hsl(var(--foreground, 210 22% 23%)) 88%,
+          transparent
+        );
+      }
+
+      .sap-village-section .sap-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .sap-village-section .sap-btn {
+        display: inline-block;
+        padding: 6px 11px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        border-radius: 7px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .sap-village-section .sap-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .sap-village-section .sap-btn-primary {
+        background-color: hsl(var(--primary, 24, 85%, 46%));
+        color: hsl(var(--primary-foreground, 0, 0%, 100%));
+        box-shadow: 0 4px 12px
+          color-mix(
+            in srgb,
+            hsl(var(--primary, 24, 85%, 46%)) 36%,
+            transparent
+          );
+      }
+
+      .sap-village-section .sap-btn-secondary {
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 92%,
+          transparent
+        );
+        color: hsl(var(--foreground, 210 22% 23%));
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 22%,
+            transparent
+          );
+      }
+
+      /* ==================== LANDSCAPE SCENERY LAYER (960x540) ==================== */
+      .sap-village-section .sap-scenery-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .sap-village-section .sap-scenery-frame {
+        position: relative;
+        width: calc(960px * var(--sap-scene-scale));
+        height: calc(540px * var(--sap-scene-scale));
+        flex-shrink: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        transition:
+          width 0.25s ease,
+          height 0.25s ease;
+      }
+
+      .sap-village-section .sap-scene-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: 540px;
+        background: linear-gradient(
+          158deg,
+          var(--sap-sky-blue) 0%,
+          var(--sap-sky-mid) 24%,
+          var(--sap-sky-lavender) 50%,
+          var(--sap-sky-gold) 74%
+        );
+        overflow: hidden;
+        transform: scale(var(--sap-scene-scale));
+        transform-origin: top left;
+        transition: transform 0.25s ease;
+      }
+
+      /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+      @media (min-width: 420px) {
+        .sap-village-section {
+          --sap-scene-scale: 0.42;
+        }
+        .sap-village-section .sap-hero-content {
+          max-width: 310px;
+          padding: 12px 14px;
+        }
+        .sap-village-section .sap-hero-title {
+          font-size: 1.12rem;
+        }
+        .sap-village-section .sap-hero-description {
+          font-size: 0.74rem;
+        }
+      }
+
+      @media (min-width: 576px) {
+        .sap-village-section {
+          --sap-scene-scale: 0.56;
+        }
+        .sap-village-section .sap-hero-content {
+          max-width: 380px;
+          padding: 15px 20px;
+          border-radius: 14px;
+        }
+        .sap-village-section .sap-hero-badge {
+          font-size: 0.65rem;
+          padding: 3px 10px;
+          margin-bottom: 6px;
+        }
+        .sap-village-section .sap-hero-title {
+          font-size: 1.4rem;
+          margin-bottom: 6px;
+        }
+        .sap-village-section .sap-hero-description {
+          font-size: 0.82rem;
+          line-height: 1.45;
+          margin-bottom: 12px;
+        }
+        .sap-village-section .sap-hero-actions {
+          gap: 8px;
+        }
+        .sap-village-section .sap-btn {
+          padding: 7px 14px;
+          font-size: 0.78rem;
+          border-radius: 8px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .sap-village-section {
+          --sap-scene-scale: 0.76;
+        }
+        .sap-village-section .sap-hero-content {
+          max-width: 450px;
+          padding: 20px 26px;
+          border-radius: 16px;
+        }
+        .sap-village-section .sap-hero-badge {
+          font-size: 0.72rem;
+          padding: 4px 12px;
+          margin-bottom: 8px;
+        }
+        .sap-village-section .sap-hero-title {
+          font-size: 1.9rem;
+          margin-bottom: 8px;
+        }
+        .sap-village-section .sap-hero-description {
+          font-size: 0.92rem;
+          line-height: 1.55;
+          margin-bottom: 15px;
+        }
+        .sap-village-section .sap-hero-actions {
+          gap: 10px;
+        }
+        .sap-village-section .sap-btn {
+          padding: 9px 18px;
+          font-size: 0.86rem;
+          border-radius: 10px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .sap-village-section {
+          --sap-scene-scale: 1;
+        }
+        .sap-village-section .sap-restore-chip {
+          right: var(--container-inline-gap, 5rem);
+        }
+        .sap-village-section .sap-hero-content {
+          max-width: 540px;
+          padding: 28px 34px;
+        }
+        .sap-village-section .sap-hero-badge {
+          font-size: 0.76rem;
+          margin-bottom: 12px;
+        }
+        .sap-village-section .sap-hero-title {
+          font-size: 2.55rem;
+          margin-bottom: 12px;
+        }
+        .sap-village-section .sap-hero-description {
+          font-size: 1.05rem;
+          margin-bottom: 20px;
+        }
+        .sap-village-section .sap-btn {
+          padding: 11px 22px;
+          font-size: 0.92rem;
+        }
+      }
+
+      /* ==================== KEYFRAMES ==================== */
+      @keyframes sap-sunPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      @keyframes sap-cloudDrift {
+        0%,
+        100% {
+          transform: translateX(0px);
+        }
+        50% {
+          transform: translateX(18px);
+        }
+      }
+
+      @keyframes sap-treeSway {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(1.6deg);
+        }
+      }
+
+      @keyframes sap-frondSway {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(2.6deg);
+        }
+      }
+
+      @keyframes sap-waterShimmer {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: translateX(0px);
+        }
+        50% {
+          opacity: 0.85;
+          transform: translateX(10px);
+        }
+      }
+
+      @keyframes sap-climberBob {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-2px);
+        }
+      }
+
+      @keyframes sap-villagerSway {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(1.2deg);
+        }
+      }
+
+      @keyframes sap-grassSway {
+        0%,
+        100% {
+          transform: skewX(0deg);
+        }
+        50% {
+          transform: skewX(4deg);
+        }
+      }
+
+      /* ==================== MORNING SUN & PASTEL CLOUDS ==================== */
+      .sap-village-section .sap-sun-glow {
+        position: absolute;
+        top: 160px;
+        left: -60px;
+        width: 340px;
+        height: 240px;
+        background: radial-gradient(
+          circle at 38% 54%,
+          #fff59d 0%,
+          rgba(255, 224, 130, 0.72) 40%,
+          rgba(255, 204, 128, 0.2) 70%,
+          transparent 100%
+        );
+        z-index: 1;
+        animation: sap-sunPulse 7s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-sun-disc {
+        position: absolute;
+        top: 256px;
+        left: 26px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffab00 0%, var(--sap-sun-core) 85%);
+        box-shadow: 0 0 28px rgba(255, 160, 0, 0.8);
+        z-index: 1;
+      }
+
+      .sap-village-section .sap-mist-cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0.12)
+        );
+        filter: blur(8px);
+        z-index: 2;
+        animation: sap-cloudDrift 11s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-mc-1 {
+        top: 64px;
+        left: 340px;
+        width: 240px;
+        height: 36px;
+      }
+      .sap-village-section .sap-mc-2 {
+        top: 118px;
+        left: 520px;
+        width: 280px;
+        height: 42px;
+        animation-delay: -4s;
+      }
+      .sap-village-section .sap-mc-3 {
+        top: 162px;
+        left: 245px;
+        width: 185px;
+        height: 30px;
+        animation-delay: -7s;
+      }
+
+      /* ==================== DISTANT HORIZON & FAR BANK ==================== */
+      .sap-village-section .sap-horizon-trees {
+        position: absolute;
+        top: 288px;
+        left: 0;
+        width: 960px;
+        height: 50px;
+        background: linear-gradient(to bottom, #1b5e20, #0d3b26);
+        clip-path: polygon(
+          0% 60%,
+          12% 45%,
+          25% 58%,
+          36% 24%,
+          52% 20%,
+          68% 26%,
+          82% 28%,
+          94% 40%,
+          100% 35%,
+          100% 100%,
+          0% 100%
+        );
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-far-bank {
+        position: absolute;
+        top: 312px;
+        left: 0;
+        width: 960px;
+        height: 44px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-grass-yellow) 0%,
+          var(--sap-grass-bright) 60%,
+          #4b6b28 100%
+        );
+        border-top: 1.5px solid rgba(27, 38, 44, 0.35);
+        border-bottom: 2px solid var(--sap-outline-color);
+        z-index: 3;
+      }
+
+      /* ==================== LARGE CANOPY TREES BEHIND HUTS ==================== */
+      .sap-village-section .sap-village-trees {
+        position: absolute;
+        top: 105px;
+        left: 360px;
+        width: 470px;
+        height: 235px;
+        z-index: 4;
+      }
+
+      .sap-village-section .sap-vt-trunk {
+        position: absolute;
+        background: linear-gradient(to right, #3e2723, #6d4c41);
+        z-index: 1;
+      }
+
+      .sap-village-section .sap-vt-trunk-1 {
+        top: 105px;
+        left: 162px;
+        width: 24px;
+        height: 112px;
+        clip-path: polygon(25% 0%, 55% 0%, 72% 100%, 36% 100%);
+      }
+
+      .sap-village-section .sap-vt-trunk-2 {
+        top: 86px;
+        left: 368px;
+        width: 34px;
+        height: 142px;
+        clip-path: polygon(
+          0% 0%,
+          20% 0%,
+          48% 36%,
+          82% 2%,
+          94% 6%,
+          62% 48%,
+          68% 100%,
+          34% 100%,
+          34% 52%
+        );
+      }
+
+      .sap-village-section .sap-vt-canopy {
+        position: absolute;
+        inset: 0;
+        transform-origin: 55% 85%;
+        animation: sap-treeSway 6.5s ease-in-out infinite;
+        filter: drop-shadow(1.5px 0 0 rgba(16, 42, 24, 0.45));
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-vt-leaf {
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .sap-village-section .sap-vtl-1 {
+        top: 62px;
+        left: 42px;
+        width: 112px;
+        height: 98px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          var(--sap-tree-lime),
+          var(--sap-tree-mid)
+        );
+      }
+      .sap-village-section .sap-vtl-2 {
+        top: 28px;
+        left: 118px;
+        width: 132px;
+        height: 118px;
+        background: radial-gradient(
+          circle at 28% 28%,
+          #c5e1a5,
+          var(--sap-tree-mid) 70%,
+          var(--sap-tree-dark)
+        );
+      }
+      .sap-village-section .sap-vtl-3 {
+        top: 68px;
+        left: 205px;
+        width: 105px;
+        height: 92px;
+        background: radial-gradient(
+          circle at 35% 30%,
+          var(--sap-tree-lime),
+          var(--sap-tree-dark)
+        );
+      }
+      .sap-village-section .sap-vtl-4 {
+        top: 4px;
+        left: 268px;
+        width: 148px;
+        height: 132px;
+        background: radial-gradient(
+          circle at 25% 25%,
+          #aed581,
+          #00a152 60%,
+          var(--sap-tree-dark)
+        );
+      }
+      .sap-village-section .sap-vtl-5 {
+        top: 48px;
+        left: 338px;
+        width: 128px;
+        height: 118px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #66bb6a,
+          var(--sap-tree-mid) 62%,
+          var(--sap-tree-dark)
+        );
+      }
+      .sap-village-section .sap-vtl-6 {
+        top: 96px;
+        left: 386px;
+        width: 82px;
+        height: 78px;
+        background: radial-gradient(
+          circle at 35% 30%,
+          var(--sap-tree-lime),
+          var(--sap-tree-dark)
+        );
+      }
+
+      /* ==================== TWO CONNECTED VILLAGE COTTAGES ==================== */
+      .sap-village-section .sap-cottages {
+        position: absolute;
+        top: 214px;
+        left: 356px;
+        width: 425px;
+        height: 126px;
+        z-index: 5;
+      }
+
+      /* Left Smaller Rear Cottage */
+      .sap-village-section .sap-hut-left {
+        position: absolute;
+        top: 22px;
+        left: 0;
+        width: 175px;
+        height: 98px;
+        filter: drop-shadow(1px 0 0 var(--sap-outline-color))
+          drop-shadow(-1px 0 0 var(--sap-outline-color))
+          drop-shadow(0 1px 0 var(--sap-outline-color))
+          drop-shadow(0 -1px 0 var(--sap-outline-color));
+      }
+
+      .sap-village-section .sap-hut-left .sap-hl-roof {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        width: 172px;
+        height: 44px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-hut-roof-top),
+          var(--sap-hut-roof-dark)
+        );
+        clip-path: polygon(74% 0%, 100% 62%, 78% 100%, 0% 92%);
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-hut-left .sap-hl-wall {
+        position: absolute;
+        top: 42px;
+        left: 16px;
+        width: 146px;
+        height: 48px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-hut-wall-light),
+          var(--sap-hut-wall-shadow)
+        );
+        clip-path: polygon(0% 0%, 100% 8%, 100% 100%, 0% 96%);
+      }
+
+      .sap-village-section .sap-hut-left .sap-hl-win {
+        position: absolute;
+        top: 56px;
+        left: 42px;
+        width: 22px;
+        height: 16px;
+        background-color: var(--sap-hut-wood);
+        border: 1.5px solid var(--sap-outline-color);
+      }
+
+      .sap-village-section .sap-hut-left .sap-hl-win-2 {
+        left: 88px;
+        width: 18px;
+      }
+
+      /* Main Front Cottage */
+      .sap-village-section .sap-hut-main {
+        position: absolute;
+        top: 0;
+        left: 118px;
+        width: 304px;
+        height: 124px;
+        filter: drop-shadow(1.5px 0 0 var(--sap-outline-color))
+          drop-shadow(-1.5px 0 0 var(--sap-outline-color))
+          drop-shadow(0 1.5px 0 var(--sap-outline-color))
+          drop-shadow(0 -1.5px 0 var(--sap-outline-color));
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-roof-side {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 215px;
+        height: 52px;
+        background: linear-gradient(
+          165deg,
+          var(--sap-hut-roof-top),
+          var(--sap-hut-roof-dark)
+        );
+        clip-path: polygon(74% 0%, 100% 4%, 92% 96%, 0% 94%);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-roof-gable {
+        position: absolute;
+        top: 8px;
+        left: 196px;
+        width: 104px;
+        height: 52px;
+        background: linear-gradient(to bottom, #8d6e63, var(--sap-hut-roof-dark));
+        clip-path: polygon(16% 0%, 100% 82%, 88% 88%, 16% 18%, 0% 94%, 0% 78%);
+        z-index: 4;
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-wall-side {
+        position: absolute;
+        top: 56px;
+        left: 16px;
+        width: 184px;
+        height: 60px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-hut-wall-light) 35%,
+          var(--sap-hut-wall-shadow) 100%
+        );
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-wall-front {
+        position: absolute;
+        top: 16px;
+        left: 200px;
+        width: 88px;
+        height: 100px;
+        background: linear-gradient(
+          to bottom,
+          #efebe9 20%,
+          var(--sap-hut-wall-shadow) 100%
+        );
+        clip-path: polygon(14% 0%, 100% 38%, 100% 92%, 0% 100%, 0% 38%);
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-door {
+        position: absolute;
+        top: 72px;
+        left: 104px;
+        width: 24px;
+        height: 44px;
+        background: linear-gradient(to right, #5d4037, var(--sap-hut-wood));
+        border: 1.5px solid var(--sap-outline-color);
+        border-bottom: none;
+        z-index: 5;
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-win {
+        position: absolute;
+        top: 74px;
+        background-color: var(--sap-hut-wood);
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 5;
+      }
+
+      .sap-village-section .sap-hut-main .sap-hm-w1 {
+        left: 48px;
+        width: 24px;
+        height: 18px;
+      }
+      .sap-village-section .sap-hut-main .sap-hm-w2 {
+        left: 150px;
+        width: 24px;
+        height: 18px;
+      }
+      .sap-village-section .sap-hut-main .sap-hm-w3 {
+        top: 66px;
+        left: 230px;
+        width: 28px;
+        height: 22px;
+        transform: skewY(-4deg);
+      }
+
+      /* Solid Ground Plinth Under Cottages */
+      .sap-village-section .sap-hut-plinth {
+        position: absolute;
+        top: 110px;
+        left: 8px;
+        width: 298px;
+        height: 14px;
+        background: linear-gradient(to bottom, #8d6e63, #4e342e);
+        border: 1.5px solid var(--sap-outline-color);
+        clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
+        z-index: 2;
+      }
+
+      /* ==================== FAR-RIGHT COCONUT PALM ==================== */
+      .sap-village-section .sap-right-palm {
+        position: absolute;
+        top: 26px;
+        left: 792px;
+        width: 195px;
+        height: 300px;
+        z-index: 4;
+      }
+
+      .sap-village-section .sap-rp-trunk {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, #5d4037, #8d6e63);
+        clip-path: polygon(
+          74% 98%,
+          64% 62%,
+          52% 24%,
+          56% 24%,
+          70% 62%,
+          82% 98%
+        );
+      }
+
+      .sap-village-section .sap-rp-crown {
+        position: absolute;
+        top: 72px;
+        left: 104px;
+        width: 0;
+        height: 0;
+        animation: sap-frondSway 5.5s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-rp-frond {
+        position: absolute;
+        top: -6px;
+        left: -4px;
+        width: 98px;
+        height: 20px;
+        transform-origin: 4px 6px;
+        background: linear-gradient(to right, #2e7d32, #689f38);
+        clip-path: polygon(
+          0% 35%,
+          25% 5%,
+          60% 0%,
+          92% 25%,
+          100% 56%,
+          75% 44%,
+          58% 68%,
+          46% 42%,
+          28% 66%,
+          18% 44%
+        );
+      }
+
+      .sap-village-section .sap-rpf-1 { transform: rotate(-160deg); }
+      .sap-village-section .sap-rpf-2 { transform: rotate(-122deg); }
+      .sap-village-section .sap-rpf-3 { transform: rotate(-76deg); width: 84px; }
+      .sap-village-section .sap-rpf-4 { transform: rotate(-32deg); width: 88px; }
+      .sap-village-section .sap-rpf-5 { transform: rotate(18deg); }
+      .sap-village-section .sap-rpf-6 { transform: rotate(62deg); width: 86px; }
+      .sap-village-section .sap-rpf-7 { transform: rotate(118deg); width: 88px; }
+      .sap-village-section .sap-rpf-8 { transform: rotate(155deg); }
+
+      /* ==================== CALM MORNING POND & REFLECTIONS ==================== */
+      .sap-village-section .sap-pond {
+        position: absolute;
+        top: 342px;
+        left: 0;
+        width: 960px;
+        height: 92px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-water-mid) 0%,
+          var(--sap-water-light) 45%,
+          #d1c4e9 100%
+        );
+        z-index: 4;
+        overflow: hidden;
+      }
+
+      .sap-village-section .sap-pond-reflect-band {
+        position: absolute;
+        top: 0;
+        left: 310px;
+        width: 470px;
+        height: 62px;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(55, 71, 79, 0.36) 0px,
+            rgba(55, 71, 79, 0.36) 3px,
+            transparent 3px,
+            transparent 7px
+          ),
+          linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--sap-water-reflect) 68%, transparent) 0%,
+            transparent 100%
+          );
+        clip-path: polygon(6% 0%, 96% 0%, 88% 100%, 14% 100%);
+        filter: blur(2px);
+        animation: sap-waterShimmer 5s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-pond-ripple {
+        position: absolute;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.65);
+        border-radius: 999px;
+      }
+
+      .sap-village-section .sap-pr-1 { top: 24px; left: 195px; width: 78px; }
+      .sap-village-section .sap-pr-2 { top: 44px; left: 485px; width: 112px; }
+      .sap-village-section .sap-pr-3 { top: 62px; left: 745px; width: 92px; }
+
+      /* ==================== FOREGROUND GRASSY MEADOW ==================== */
+      .sap-village-section .sap-meadow {
+        position: absolute;
+        top: 416px;
+        left: -20px;
+        width: 1000px;
+        height: 132px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-grass-yellow) 0%,
+          #aed581 24%,
+          var(--sap-grass-bright) 52%,
+          var(--sap-grass-deep) 100%
+        );
+        border-top: 2px solid rgba(51, 105, 30, 0.55);
+        border-radius: 50% 50% 0 0 / 16px 20px 0 0;
+        z-index: 6;
+      }
+
+      .sap-village-section .sap-grass-tufts {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 68px;
+        background: linear-gradient(to top, #0a3312 0%, rgba(27, 94, 32, 0.65) 55%, transparent 100%);
+        clip-path: polygon(
+          0% 100%, 0% 38%, 4% 62%, 8% 28%, 12% 68%, 18% 40%, 24% 70%, 30% 34%,
+          36% 68%, 44% 42%, 52% 72%, 60% 38%, 68% 68%, 76% 32%, 84% 66%, 92% 36%, 100% 62%, 100% 100%
+        );
+        transform-origin: bottom center;
+        animation: sap-grassSway 4.8s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-palm-shadow {
+        position: absolute;
+        top: 472px;
+        left: 114px;
+        width: 120px;
+        height: 68px;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 40, 15, 0.52),
+          rgba(10, 40, 15, 0.15)
+        );
+        clip-path: polygon(18% 0%, 42% 0%, 62% 100%, 4% 100%);
+        z-index: 7;
+      }
+
+      /* ==================== TALL DATE PALM (KHEJUR GACH) & SAP POT ==================== */
+      .sap-village-section .sap-date-palm {
+        position: absolute;
+        top: -12px;
+        left: 38px;
+        width: 310px;
+        height: 525px;
+        z-index: 8;
+      }
+
+      /* Rugged notched date palm trunk */
+      .sap-village-section .sap-dp-trunk {
+        position: absolute;
+        top: 88px;
+        left: 78px;
+        width: 48px;
+        height: 416px;
+        background:
+          repeating-linear-gradient(
+            152deg,
+            transparent 0px,
+            transparent 11px,
+            rgba(38, 22, 16, 0.62) 11px,
+            rgba(38, 22, 16, 0.62) 15px
+          ),
+          repeating-linear-gradient(
+            28deg,
+            transparent 0px,
+            transparent 12px,
+            rgba(38, 22, 16, 0.52) 12px,
+            rgba(38, 22, 16, 0.52) 16px
+          ),
+          linear-gradient(
+            to bottom,
+            var(--sap-palm-neck) 0%,
+            #c77c2e 12%,
+            var(--sap-palm-bark-light) 26%,
+            var(--sap-palm-bark) 100%
+          );
+        clip-path: polygon(
+          26% 0%,
+          58% 0%,
+          64% 10%,
+          56% 18%,
+          68% 28%,
+          60% 38%,
+          70% 50%,
+          62% 62%,
+          74% 76%,
+          68% 88%,
+          82% 100%,
+          18% 100%,
+          28% 86%,
+          20% 72%,
+          28% 58%,
+          18% 44%,
+          26% 30%,
+          16% 18%,
+          28% 8%
+        );
+        filter: drop-shadow(1.5px 0 0 var(--sap-outline-color))
+          drop-shadow(-1.5px 0 0 var(--sap-outline-color));
+      }
+
+      /* Clay Sap Pot tied to the palm */
+      .sap-village-section .sap-sap-pot {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        border-radius: 48% 48% 52% 52%;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #f3be7a 0%,
+          var(--sap-pot-light) 35%,
+          var(--sap-pot-dark) 92%
+        );
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 9;
+      }
+
+      .sap-village-section .sap-sap-pot::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 7px;
+        width: 14px;
+        height: 6px;
+        background-color: var(--sap-pot-dark);
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 3px;
+      }
+
+      .sap-village-section .sap-pot-tree {
+        top: 138px;
+        left: 108px;
+      }
+
+      .sap-village-section .sap-pot-waist {
+        top: 256px;
+        left: 158px;
+        width: 26px;
+        height: 26px;
+      }
+
+      /* Radiating Feathered Date Palm Crown */
+      .sap-village-section .sap-dp-crown {
+        position: absolute;
+        top: 88px;
+        left: 98px;
+        width: 0;
+        height: 0;
+        z-index: 10;
+        animation: sap-frondSway 5s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-dp-frond {
+        position: absolute;
+        top: -10px;
+        left: -4px;
+        width: 154px;
+        height: 28px;
+        transform-origin: 4px 10px;
+        background: linear-gradient(
+          to right,
+          #827717 0%,
+          #33691e 35%,
+          #1b5e20 100%
+        );
+        clip-path: polygon(
+          0% 42%,
+          16% 14%,
+          34% 4%,
+          58% 0%,
+          86% 18%,
+          100% 48%,
+          86% 42%,
+          74% 72%,
+          64% 44%,
+          52% 76%,
+          42% 46%,
+          30% 74%,
+          20% 46%,
+          8% 64%
+        );
+      }
+
+      .sap-village-section .sap-dpf-1 { transform: rotate(-168deg); width: 132px; }
+      .sap-village-section .sap-dpf-2 { transform: rotate(-138deg); width: 146px; }
+      .sap-village-section .sap-dpf-3 { transform: rotate(-102deg); width: 138px; }
+      .sap-village-section .sap-dpf-4 { transform: rotate(-68deg); width: 148px; }
+      .sap-village-section .sap-dpf-5 { transform: rotate(-36deg); width: 172px; }
+      .sap-village-section .sap-dpf-6 { transform: rotate(-12deg); width: 184px; }
+      .sap-village-section .sap-dpf-7 { transform: rotate(12deg); width: 168px; }
+      .sap-village-section .sap-dpf-8 { transform: rotate(36deg); width: 142px; }
+      .sap-village-section .sap-dpf-9 { transform: rotate(148deg); width: 124px; }
+
+      /* ==================== CHARACTER 1: SAP COLLECTOR CLIMBING PALM ==================== */
+      .sap-village-section .sap-climber {
+        position: absolute;
+        top: 178px;
+        left: 96px;
+        width: 96px;
+        height: 98px;
+        z-index: 9;
+        animation: sap-climberBob 3.8s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-cl-head {
+        position: absolute;
+        top: 2px;
+        left: 46px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background-color: var(--sap-skin);
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-cl-head::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 14px;
+        height: 12px;
+        background-color: #11171a;
+        border-radius: 50%;
+      }
+
+      .sap-village-section .sap-cl-torso {
+        position: absolute;
+        top: 18px;
+        left: 38px;
+        width: 26px;
+        height: 30px;
+        background: linear-gradient(135deg, #ff5252, var(--sap-shirt-red));
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 8px 10px 4px 6px;
+        transform: rotate(-16deg);
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-cl-arm {
+        position: absolute;
+        top: 22px;
+        left: 12px;
+        width: 32px;
+        height: 8px;
+        background: linear-gradient(to left, var(--sap-shirt-red) 55%, var(--sap-skin) 55%);
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 6px;
+        transform: rotate(16deg);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-cl-arm-2 {
+        top: 32px;
+        left: 10px;
+        transform: rotate(6deg);
+        z-index: 1;
+      }
+
+      .sap-village-section .sap-cl-lungi {
+        position: absolute;
+        top: 40px;
+        left: 24px;
+        width: 36px;
+        height: 20px;
+        background: linear-gradient(to bottom, #1e88e5, var(--sap-lungi-blue));
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 6px 8px 6px 4px;
+        transform: rotate(-18deg);
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-cl-leg {
+        position: absolute;
+        top: 50px;
+        left: 14px;
+        width: 14px;
+        height: 34px;
+        background: linear-gradient(to bottom, var(--sap-lungi-blue) 45%, var(--sap-skin) 45%);
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 6px;
+        transform: rotate(34deg);
+        z-index: 1;
+      }
+
+      /* ==================== CHARACTER 2: VILLAGER ON MEADOW CARRYING POTS ==================== */
+      .sap-village-section .sap-villager {
+        position: absolute;
+        top: 366px;
+        left: 222px;
+        width: 78px;
+        height: 124px;
+        z-index: 9;
+        transform-origin: bottom center;
+        animation: sap-villagerSway 5s ease-in-out infinite;
+      }
+
+      .sap-village-section .sap-vil-shadow {
+        position: absolute;
+        bottom: -6px;
+        left: 16px;
+        width: 44px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(10, 40, 15, 0.45);
+        z-index: 0;
+      }
+
+      .sap-village-section .sap-vil-pot-1 {
+        position: absolute;
+        top: 2px;
+        left: 14px;
+        width: 24px;
+        height: 20px;
+        border-radius: 48%;
+        background: radial-gradient(circle at 35% 35%, #f3be7a, var(--sap-pot-dark));
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-vil-pot-2 {
+        position: absolute;
+        top: 4px;
+        left: 34px;
+        width: 22px;
+        height: 18px;
+        border-radius: 48%;
+        background: radial-gradient(circle at 35% 35%, #d7a169, var(--sap-pot-dark));
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-vil-head {
+        position: absolute;
+        top: 20px;
+        left: 28px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background-color: #11171a;
+        border: 1.5px solid var(--sap-outline-color);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-vil-shirt {
+        position: absolute;
+        top: 34px;
+        left: 18px;
+        width: 34px;
+        height: 36px;
+        background: linear-gradient(135deg, #f48fb1, var(--sap-shirt-pink));
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 10px 10px 4px 4px;
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-vil-arm-up {
+        position: absolute;
+        top: 14px;
+        left: 48px;
+        width: 9px;
+        height: 26px;
+        background: linear-gradient(to bottom, var(--sap-skin) 45%, var(--sap-shirt-pink) 45%);
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 5px;
+        transform: rotate(-12deg);
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-vil-lungi {
+        position: absolute;
+        top: 68px;
+        left: 22px;
+        width: 28px;
+        height: 44px;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 7px,
+            rgba(13, 71, 161, 0.55) 7px,
+            rgba(13, 71, 161, 0.55) 9px
+          ),
+          repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 8px,
+            rgba(13, 71, 161, 0.55) 8px,
+            rgba(13, 71, 161, 0.55) 10px
+          ),
+          linear-gradient(to bottom, #42a5f5, var(--sap-lungi-blue));
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 3px 3px 5px 5px;
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-vil-legs {
+        position: absolute;
+        top: 109px;
+        left: 26px;
+        width: 20px;
+        height: 14px;
+        display: flex;
+        justify-content: space-between;
+        z-index: 1;
+      }
+
+      .sap-village-section .sap-vil-leg {
+        width: 7px;
+        height: 14px;
+        background-color: var(--sap-skin);
+        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 0 0 3px 3px;
+      }
+    </style>
+
+    <!-- Pure CSS toggle checkbox (unique ID) -->
+    <input type="checkbox" id="sap-scene-toggle" class="sap-scene-toggle" />
+
+    <!-- Floating button shown when hero card is minimized -->
+    <label for="sap-scene-toggle" class="sap-restore-chip">
+      Minimize Scenery
+    </label>
+
+    <!-- Foreground Layer: Hero Card Info -->
+    <div class="sap-hero-content mx-auto">
+      <span class="sap-hero-badge">Winter Sunrise Harvest</span>
+      <h1 class="sap-hero-title">Sweet Date Palm Morning</h1>
+      <p class="sap-hero-description">
+        A peaceful Bengal winter dawn in pure HTML &amp; CSS — a glowing sunrise,
+        notched date palm with clay sap pots, tranquil cottage reflections, and
+        early risers in the golden meadow.
+      </p>
+      <div class="sap-hero-actions">
+        <a href="#" class="sap-btn sap-btn-primary">Explore the Village</a>
+        <label for="sap-scene-toggle" class="sap-btn sap-btn-secondary">
+          Learn More
+        </label>
+      </div>
+    </div>
+
+    <!-- Background Layer: Animated Landscape Scenery -->
+    <div class="sap-scenery-layer" aria-hidden="true">
+      <div class="sap-scenery-frame mx-auto">
+        <div class="sap-scene-canvas">
+          <!-- Morning Sun & Soft Pastel Clouds -->
+          <div class="sap-sun-glow"></div>
+          <div class="sap-sun-disc"></div>
+          <div class="sap-mist-cloud sap-mc-1"></div>
+          <div class="sap-mist-cloud sap-mc-2"></div>
+          <div class="sap-mist-cloud sap-mc-3"></div>
+
+          <!-- Distant Horizon Treeline & Far Bank -->
+          <div class="sap-horizon-trees"></div>
+          <div class="sap-far-bank"></div>
+
+          <!-- Lush Green Canopy Trees Behind Cottages -->
+          <div class="sap-village-trees">
+            <div class="sap-vt-trunk sap-vt-trunk-1"></div>
+            <div class="sap-vt-trunk sap-vt-trunk-2"></div>
+            <div class="sap-vt-canopy">
+              <div class="sap-vt-leaf sap-vtl-1"></div>
+              <div class="sap-vt-leaf sap-vtl-2"></div>
+              <div class="sap-vt-leaf sap-vtl-3"></div>
+              <div class="sap-vt-leaf sap-vtl-4"></div>
+              <div class="sap-vt-leaf sap-vtl-5"></div>
+              <div class="sap-vt-leaf sap-vtl-6"></div>
+            </div>
+          </div>
+
+          <!-- Two Connected Village Cottages -->
+          <div class="sap-cottages">
+            <div class="sap-hut-plinth"></div>
+            <div class="sap-hut-left">
+              <div class="sap-hl-roof"></div>
+              <div class="sap-hl-wall"></div>
+              <div class="sap-hl-win"></div>
+              <div class="sap-hl-win sap-hl-win-2"></div>
+            </div>
+            <div class="sap-hut-main">
+              <div class="sap-hm-roof-side"></div>
+              <div class="sap-hm-roof-gable"></div>
+              <div class="sap-hm-wall-side"></div>
+              <div class="sap-hm-wall-front"></div>
+              <div class="sap-hm-door"></div>
+              <div class="sap-hm-win sap-hm-w1"></div>
+              <div class="sap-hm-win sap-hm-w2"></div>
+              <div class="sap-hm-win sap-hm-w3"></div>
+            </div>
+          </div>
+
+          <!-- Far-Right Coconut Palm -->
+          <div class="sap-right-palm">
+            <div class="sap-rp-trunk"></div>
+            <div class="sap-rp-crown">
+              <div class="sap-rp-frond sap-rpf-1"></div>
+              <div class="sap-rp-frond sap-rpf-2"></div>
+              <div class="sap-rp-frond sap-rpf-3"></div>
+              <div class="sap-rp-frond sap-rpf-4"></div>
+              <div class="sap-rp-frond sap-rpf-5"></div>
+              <div class="sap-rp-frond sap-rpf-6"></div>
+              <div class="sap-rp-frond sap-rpf-7"></div>
+              <div class="sap-rp-frond sap-rpf-8"></div>
+            </div>
+          </div>
+
+          <!-- Calm Reflective Pond -->
+          <div class="sap-pond">
+            <div class="sap-pond-reflect-band"></div>
+            <div class="sap-pond-ripple sap-pr-1"></div>
+            <div class="sap-pond-ripple sap-pr-2"></div>
+            <div class="sap-pond-ripple sap-pr-3"></div>
+          </div>
+
+          <!-- Sunlit Yellow-to-Emerald Foreground Meadow -->
+          <div class="sap-meadow">
+            <div class="sap-grass-tufts"></div>
+          </div>
+          <div class="sap-palm-shadow"></div>
+
+          <!-- Tall Date Palm Tree (Khejur Gach) & Sap Pots -->
+          <div class="sap-date-palm">
+            <div class="sap-dp-trunk"></div>
+            <div class="sap-sap-pot sap-pot-tree"></div>
+            <div class="sap-sap-pot sap-pot-waist"></div>
+            <div class="sap-dp-crown">
+              <div class="sap-dp-frond sap-dpf-1"></div>
+              <div class="sap-dp-frond sap-dpf-2"></div>
+              <div class="sap-dp-frond sap-dpf-3"></div>
+              <div class="sap-dp-frond sap-dpf-4"></div>
+              <div class="sap-dp-frond sap-dpf-5"></div>
+              <div class="sap-dp-frond sap-dpf-6"></div>
+              <div class="sap-dp-frond sap-dpf-7"></div>
+              <div class="sap-dp-frond sap-dpf-8"></div>
+              <div class="sap-dp-frond sap-dpf-9"></div>
+            </div>
+          </div>
+
+          <!-- Sap Collector Climbing the Palm -->
+          <div class="sap-climber">
+            <div class="sap-cl-head"></div>
+            <div class="sap-cl-arm"></div>
+            <div class="sap-cl-arm sap-cl-arm-2"></div>
+            <div class="sap-cl-torso"></div>
+            <div class="sap-cl-lungi"></div>
+            <div class="sap-cl-leg"></div>
+          </div>
+
+          <!-- Villager Carrying Sap Pots on the Meadow -->
+          <div class="sap-villager">
+            <div class="sap-vil-shadow"></div>
+            <div class="sap-vil-pot-1"></div>
+            <div class="sap-vil-pot-2"></div>
+            <div class="sap-vil-head"></div>
+            <div class="sap-vil-arm-up"></div>
+            <div class="sap-vil-shirt"></div>
+            <div class="sap-vil-lungi"></div>
+            <div class="sap-vil-legs">
+              <div class="sap-vil-leg"></div>
+              <div class="sap-vil-leg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
