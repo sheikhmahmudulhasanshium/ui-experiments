@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Late Autumn Paddy Harvest Scenery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: transparent;
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      padding-inline: 1rem;
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <section class="late-autumn-village-section container mx-auto">
+    <style>
+      .late-autumn-village-section {
+        /* Late Autumn (Hemanto / Paddy Harvest) Palette */
+        --late-autumn-sky-cyan: #29c5dc;
+        --late-autumn-sky-light: #b8eef6;
+        --late-autumn-sky-mist: #f5fbff;
+
+        --late-autumn-horizon-teal: #26a69a;
+        --late-autumn-horizon-dark: #00695c;
+        --late-autumn-grove-lime: #76ff03;
+        --late-autumn-grove-green: #2e7d32;
+
+        --late-autumn-hut-roof: #78909c;
+        --late-autumn-hut-wall: #f57c00;
+        --late-autumn-hut-door: #1c262b;
+
+        --late-autumn-paddy-gold: #ffd600;
+        --late-autumn-paddy-bright: #ffea00;
+        --late-autumn-paddy-amber: #f9a825;
+        --late-autumn-straw-light: #ffe082;
+        --late-autumn-straw-shadow: #9e6712;
+        --late-autumn-paddy-green: #64dd17;
+        --late-autumn-paddy-deep: #2e7d32;
+        --late-autumn-paddy-stalk: #558b2f;
+
+        --late-autumn-soil-light: #b08968;
+        --late-autumn-soil-mid: #6d4c41;
+        --late-autumn-soil-dark: #3e2723;
+
+        --late-autumn-hat-top: #a15524;
+        --late-autumn-hat-dark: #5d290c;
+        --late-autumn-shirt: #ffffff;
+        --late-autumn-lungi-green: #00796b;
+        --late-autumn-lungi-blue: #1565c0;
+        --late-autumn-skin: #6d412d;
+        --late-autumn-gamcha: #e53935;
+        --late-autumn-sickle: #cfd8dc;
+        --late-autumn-outline: #10181c;
+
+        --late-autumn-scene-scale: 0.32;
+
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(540px * var(--late-autumn-scene-scale));
+        margin-block: 0;
+        padding-block: 0;
+        line-height: var(--html-line-height, 1);
+        scroll-margin-top: var(--section-scroll-margin-top, 6rem);
+        background-color: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      /* Dark mode scenery adaptation */
+      .dark .late-autumn-village-section,
+      [data-theme="dark"] .late-autumn-village-section {
+        --late-autumn-sky-cyan: #0b2d3e;
+        --late-autumn-sky-light: #1e4b63;
+        --late-autumn-sky-mist: #455a64;
+        --late-autumn-paddy-gold: #c79a00;
+        --late-autumn-paddy-bright: #d4b200;
+        --late-autumn-paddy-amber: #a87110;
+        --late-autumn-straw-light: #c9a84c;
+        --late-autumn-straw-shadow: #6e4509;
+        --late-autumn-paddy-green: #388e3c;
+        --late-autumn-paddy-deep: #1b5e20;
+        --late-autumn-paddy-stalk: #33691e;
+        --late-autumn-soil-light: #6d4c41;
+        --late-autumn-soil-mid: #3e2723;
+        --late-autumn-soil-dark: #1f1310;
+        --late-autumn-shirt: #cfd8dc;
+      }
+
+      .late-autumn-village-section *,
+      .late-autumn-village-section *::before,
+      .late-autumn-village-section *::after {
+        box-sizing: border-box;
+      }
+
+      /* Pure CSS toggle for "Learn More" -> Full Scenery / Minimize */
+      .late-autumn-village-section .late-autumn-scene-toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-restore-chip {
+        position: absolute;
+        top: 16px;
+        right: clamp(16px, 3vw, 32px);
+        z-index: 30;
+        padding: 9px 16px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: hsl(var(--foreground, 210 22% 23%));
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 90%,
+          transparent
+        );
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        border-radius: 999px;
+        box-shadow: 0 6px 18px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .late-autumn-village-section .late-autumn-restore-chip:hover {
+        background: hsl(var(--background, 0 0% 100%));
+      }
+
+      .late-autumn-village-section
+        .late-autumn-scene-toggle:checked
+        ~ .late-autumn-restore-chip {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* ==================== FOREGROUND HERO CARD ==================== */
+      .late-autumn-village-section .late-autumn-hero-content {
+        position: relative;
+        z-index: 15;
+        max-width: 268px;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 72%,
+          transparent
+        );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 8px 24px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        border: 1px solid
+          color-mix(
+            in srgb,
+            hsl(var(--background, 0 0% 100%)) 85%,
+            hsl(var(--foreground, 210 22% 23%)) 15%
+          );
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .late-autumn-village-section
+        .late-autumn-scene-toggle:checked
+        ~ .late-autumn-hero-content {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-hero-badge {
+        display: inline-block;
+        padding: 3px 9px;
+        margin-bottom: 5px;
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: hsl(var(--secondary, 36, 92%, 42%));
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--secondary, 36, 92%, 42%)) 14%,
+          transparent
+        );
+        border-radius: 999px;
+      }
+
+      .late-autumn-village-section .late-autumn-hero-title {
+        margin: 0 0 5px;
+        font-size: 0.96rem;
+        line-height: 1.15;
+        font-weight: 800;
+        color: hsl(var(--foreground, 210 22% 23%));
+      }
+
+      .dark .late-autumn-village-section .late-autumn-hero-title,
+      [data-theme="dark"] .late-autumn-village-section .late-autumn-hero-title {
+        color: hsl(var(--header, 164 53% 93%));
+      }
+
+      .late-autumn-village-section .late-autumn-hero-description {
+        margin: 0 0 8px;
+        font-size: 0.66rem;
+        line-height: 1.42;
+        color: color-mix(
+          in srgb,
+          hsl(var(--foreground, 210 22% 23%)) 88%,
+          transparent
+        );
+      }
+
+      .late-autumn-village-section .late-autumn-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .late-autumn-village-section .late-autumn-btn {
+        display: inline-block;
+        padding: 6px 11px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        border-radius: 7px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .late-autumn-village-section .late-autumn-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .late-autumn-village-section .late-autumn-btn-primary {
+        background-color: hsl(var(--primary, 42, 92%, 42%));
+        color: hsl(var(--primary-foreground, 0, 0%, 100%));
+        box-shadow: 0 4px 12px
+          color-mix(
+            in srgb,
+            hsl(var(--primary, 42, 92%, 42%)) 36%,
+            transparent
+          );
+      }
+
+      .late-autumn-village-section .late-autumn-btn-secondary {
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 92%,
+          transparent
+        );
+        color: hsl(var(--foreground, 210 22% 23%));
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 22%,
+            transparent
+          );
+      }
+
+      /* ==================== LATE AUTUMN SCENERY CANVAS (960x540) ==================== */
+      .late-autumn-village-section .late-autumn-scenery-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-scenery-frame {
+        position: relative;
+        width: calc(960px * var(--late-autumn-scene-scale));
+        height: calc(540px * var(--late-autumn-scene-scale));
+        flex-shrink: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        transition:
+          width 0.25s ease,
+          height 0.25s ease;
+      }
+
+      .late-autumn-village-section .late-autumn-scene-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: 540px;
+        background:
+          radial-gradient(
+            ellipse 70% 42% at 64% 28%,
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.35) 55%,
+            transparent 100%
+          ),
+          linear-gradient(
+            162deg,
+            var(--late-autumn-sky-cyan) 0%,
+            var(--late-autumn-sky-light) 26%,
+            var(--late-autumn-sky-mist) 45%
+          );
+        overflow: hidden;
+        transform: scale(var(--late-autumn-scene-scale));
+        transform-origin: top left;
+        transition: transform 0.25s ease;
+      }
+
+      /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+      @media (min-width: 420px) {
+        .late-autumn-village-section {
+          --late-autumn-scene-scale: 0.42;
+        }
+        .late-autumn-village-section .late-autumn-hero-content {
+          max-width: 310px;
+          padding: 12px 14px;
+        }
+        .late-autumn-village-section .late-autumn-hero-title {
+          font-size: 1.12rem;
+        }
+        .late-autumn-village-section .late-autumn-hero-description {
+          font-size: 0.74rem;
+        }
+      }
+
+      @media (min-width: 576px) {
+        .late-autumn-village-section {
+          --late-autumn-scene-scale: 0.56;
+        }
+        .late-autumn-village-section .late-autumn-hero-content {
+          max-width: 380px;
+          padding: 15px 20px;
+          border-radius: 14px;
+        }
+        .late-autumn-village-section .late-autumn-hero-badge {
+          font-size: 0.65rem;
+          padding: 3px 10px;
+          margin-bottom: 6px;
+        }
+        .late-autumn-village-section .late-autumn-hero-title {
+          font-size: 1.4rem;
+          margin-bottom: 6px;
+        }
+        .late-autumn-village-section .late-autumn-hero-description {
+          font-size: 0.82rem;
+          line-height: 1.45;
+          margin-bottom: 12px;
+        }
+        .late-autumn-village-section .late-autumn-hero-actions {
+          gap: 8px;
+        }
+        .late-autumn-village-section .late-autumn-btn {
+          padding: 7px 14px;
+          font-size: 0.78rem;
+          border-radius: 8px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .late-autumn-village-section {
+          --late-autumn-scene-scale: 0.76;
+        }
+        .late-autumn-village-section .late-autumn-hero-content {
+          max-width: 450px;
+          padding: 20px 26px;
+          border-radius: 16px;
+        }
+        .late-autumn-village-section .late-autumn-hero-badge {
+          font-size: 0.72rem;
+          padding: 4px 12px;
+          margin-bottom: 8px;
+        }
+        .late-autumn-village-section .late-autumn-hero-title {
+          font-size: 1.9rem;
+          margin-bottom: 8px;
+        }
+        .late-autumn-village-section .late-autumn-hero-description {
+          font-size: 0.92rem;
+          line-height: 1.55;
+          margin-bottom: 15px;
+        }
+        .late-autumn-village-section .late-autumn-hero-actions {
+          gap: 10px;
+        }
+        .late-autumn-village-section .late-autumn-btn {
+          padding: 9px 18px;
+          font-size: 0.86rem;
+          border-radius: 10px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .late-autumn-village-section {
+          --late-autumn-scene-scale: 1;
+        }
+        .late-autumn-village-section .late-autumn-restore-chip {
+          right: clamp(20px, 4vw, 48px);
+        }
+        .late-autumn-village-section .late-autumn-hero-content {
+          max-width: 540px;
+          padding: 28px 34px;
+        }
+        .late-autumn-village-section .late-autumn-hero-badge {
+          font-size: 0.76rem;
+          margin-bottom: 12px;
+        }
+        .late-autumn-village-section .late-autumn-hero-title {
+          font-size: 2.55rem;
+          margin-bottom: 12px;
+        }
+        .late-autumn-village-section .late-autumn-hero-description {
+          font-size: 1.05rem;
+          margin-bottom: 20px;
+        }
+        .late-autumn-village-section .late-autumn-btn {
+          padding: 11px 22px;
+          font-size: 0.92rem;
+        }
+      }
+
+      /* ==================== KEYFRAMES ==================== */
+      @keyframes late-autumn-cloudDrift {
+        0%,
+        100% {
+          transform: translateX(0px);
+        }
+        50% {
+          transform: translateX(16px);
+        }
+      }
+
+      @keyframes late-autumn-treeSway {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(1.6deg);
+        }
+      }
+
+      @keyframes late-autumn-paddySwayA {
+        0%,
+        100% {
+          transform: skewX(0deg) rotate(0deg);
+        }
+        50% {
+          transform: skewX(5deg) rotate(1.5deg);
+        }
+      }
+
+      @keyframes late-autumn-paddySwayB {
+        0%,
+        100% {
+          transform: skewX(1deg) rotate(0deg);
+        }
+        50% {
+          transform: skewX(-4deg) rotate(-1deg);
+        }
+      }
+
+      @keyframes late-autumn-sickleCut {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        45% {
+          transform: rotate(-14deg) translateX(-4px);
+        }
+        75% {
+          transform: rotate(4deg);
+        }
+      }
+
+      @keyframes late-autumn-farmerBob {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(1.6px);
+        }
+      }
+
+      /* ==================== SOFT LATE-AUTUMN CLOUDS ==================== */
+      .late-autumn-village-section .late-autumn-clouds {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 960px;
+        height: 160px;
+        z-index: 1;
+        animation: late-autumn-cloudDrift 14s ease-in-out infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-cloud {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.95) 35%,
+          rgba(255, 255, 255, 0.48) 70%,
+          transparent 100%
+        );
+        filter: blur(9px);
+      }
+
+      .late-autumn-village-section .late-autumn-c-1 { top: 24px; left: 260px; width: 280px; height: 95px; }
+      .late-autumn-village-section .late-autumn-c-2 { top: 6px; left: 455px; width: 320px; height: 125px; }
+      .late-autumn-village-section .late-autumn-c-3 { top: 48px; left: 675px; width: 225px; height: 88px; }
+
+      /* ==================== DISTANT HORIZON, PALMS, GROVE & SMALL HUT ==================== */
+      .late-autumn-village-section .late-autumn-horizon-bushes {
+        position: absolute;
+        top: 158px;
+        left: -20px;
+        width: 1000px;
+        height: 44px;
+        z-index: 2;
+        filter: drop-shadow(1px 0 0 var(--late-autumn-outline))
+          drop-shadow(-1px 0 0 var(--late-autumn-outline))
+          drop-shadow(0 -1.5px 0 var(--late-autumn-outline));
+      }
+
+      .late-autumn-village-section .late-autumn-hb {
+        position: absolute;
+        bottom: 0;
+        border-radius: 50% 50% 0 0;
+        background: linear-gradient(
+          to bottom,
+          var(--late-autumn-horizon-teal),
+          var(--late-autumn-horizon-dark)
+        );
+      }
+
+      .late-autumn-village-section .late-autumn-hb-1 { left: 10px; width: 95px; height: 16px; }
+      .late-autumn-village-section .late-autumn-hb-2 { left: 95px; width: 125px; height: 18px; }
+      .late-autumn-village-section .late-autumn-hb-3 { left: 255px; width: 130px; height: 22px; }
+      .late-autumn-village-section .late-autumn-hb-4 { left: 370px; width: 155px; height: 28px; }
+      .late-autumn-village-section .late-autumn-hb-5 { left: 505px; width: 145px; height: 22px; }
+      .late-autumn-village-section .late-autumn-hb-6 { left: 635px; width: 145px; height: 19px; }
+      .late-autumn-village-section .late-autumn-hb-7 { left: 768px; width: 215px; height: 28px; }
+
+      /* Distant Slender Palm Silhouettes */
+      .late-autumn-village-section .late-autumn-dist-palm {
+        position: absolute;
+        width: 24px;
+        height: 48px;
+        z-index: 2;
+        transform-origin: bottom center;
+      }
+
+      .late-autumn-village-section .late-autumn-dp-1 { top: 150px; left: 32px; transform: scale(0.8); }
+      .late-autumn-village-section .late-autumn-dp-1b { top: 150px; left: 48px; transform: scale(0.86); }
+      .late-autumn-village-section .late-autumn-dp-2 { top: 150px; left: 232px; transform: scale(0.88); }
+      .late-autumn-village-section .late-autumn-dp-3 { top: 132px; left: 650px; height: 66px; }
+      .late-autumn-village-section .late-autumn-dp-4 { top: 124px; left: 676px; height: 74px; }
+
+      .late-autumn-village-section .late-autumn-dp-stem {
+        position: absolute;
+        top: 12px;
+        left: 11px;
+        width: 2.5px;
+        height: calc(100% - 12px);
+        background-color: var(--late-autumn-outline);
+      }
+
+      .late-autumn-village-section .late-autumn-dp-crown {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: 0;
+        height: 0;
+      }
+
+      .late-autumn-village-section .late-autumn-dp-leaf {
+        position: absolute;
+        top: -2px;
+        left: -1px;
+        width: 14px;
+        height: 4px;
+        transform-origin: 1px 2px;
+        background-color: var(--late-autumn-outline);
+        border-radius: 50%;
+      }
+
+      .late-autumn-village-section .late-autumn-dpl-1 { transform: rotate(-155deg); }
+      .late-autumn-village-section .late-autumn-dpl-2 { transform: rotate(-105deg); }
+      .late-autumn-village-section .late-autumn-dpl-3 { transform: rotate(-45deg); }
+      .late-autumn-village-section .late-autumn-dpl-4 { transform: rotate(20deg); }
+      .late-autumn-village-section .late-autumn-dpl-5 { transform: rotate(75deg); }
+
+      /* Right Village Bamboo / Tree Grove */
+      .late-autumn-village-section .late-autumn-grove {
+        position: absolute;
+        top: 62px;
+        left: 718px;
+        width: 224px;
+        height: 142px;
+        z-index: 3;
+        transform-origin: bottom center;
+        animation: late-autumn-treeSway 6s ease-in-out infinite;
+        filter: drop-shadow(1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(-1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(0 -1.5px 0 var(--late-autumn-outline));
+      }
+
+      .late-autumn-village-section .late-autumn-grove-mass {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--late-autumn-grove-lime) 0%,
+          #43a047 52%,
+          var(--late-autumn-grove-green) 80%,
+          #1b5e20 100%
+        );
+        clip-path: polygon(
+          12% 76%, 8% 58%, 18% 42%, 34% 46%, 40% 24%, 56% 18%, 64% 4%,
+          78% 12%, 86% 32%, 96% 48%, 92% 76%, 98% 100%, 4% 100%
+        );
+      }
+
+      /* Small Cozy Village Hut on the Right */
+      .late-autumn-village-section .late-autumn-hut {
+        position: absolute;
+        top: 158px;
+        left: 708px;
+        width: 72px;
+        height: 46px;
+        z-index: 3;
+        filter: drop-shadow(1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(-1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(0 1.5px 0 var(--late-autumn-outline))
+          drop-shadow(0 -1.5px 0 var(--late-autumn-outline));
+      }
+
+      .late-autumn-village-section .late-autumn-hut-roof-front {
+        position: absolute;
+        top: 2px;
+        left: 0;
+        width: 36px;
+        height: 22px;
+        background-color: var(--late-autumn-hut-roof);
+        clip-path: polygon(50% 0%, 100% 100%, 82% 100%, 50% 28%, 18% 100%, 0% 100%);
+        z-index: 3;
+      }
+
+      .late-autumn-village-section .late-autumn-hut-roof-side {
+        position: absolute;
+        top: 2px;
+        left: 18px;
+        width: 52px;
+        height: 22px;
+        background: linear-gradient(to bottom, #90a4ae, #455a64);
+        clip-path: polygon(0% 0%, 74% 8%, 100% 96%, 32% 100%);
+        z-index: 2;
+      }
+
+      .late-autumn-village-section .late-autumn-hut-wall {
+        position: absolute;
+        top: 8px;
+        left: 5px;
+        width: 28px;
+        height: 32px;
+        background-color: var(--late-autumn-hut-wall);
+        clip-path: polygon(48% 0%, 100% 44%, 100% 100%, 0% 100%, 0% 44%);
+      }
+
+      .late-autumn-village-section .late-autumn-hut-side {
+        position: absolute;
+        top: 22px;
+        left: 33px;
+        width: 32px;
+        height: 18px;
+        background-color: #8d6e63;
+      }
+
+      .late-autumn-village-section .late-autumn-hut-door {
+        position: absolute;
+        top: 25px;
+        left: 14px;
+        width: 9px;
+        height: 15px;
+        background-color: var(--late-autumn-hut-door);
+        border-radius: 3px 3px 0 0;
+      }
+
+      /* ==================== FULL-WIDTH PAINTERLY PADDY FIELD ==================== */
+      .late-autumn-village-section .late-autumn-paddy-field {
+        position: absolute;
+        top: 196px;
+        left: -20px;
+        width: 1000px;
+        height: 174px;
+        background:
+          radial-gradient(ellipse 42% 24% at 18% 22%, rgba(76, 175, 80, 0.72), transparent 72%),
+          radial-gradient(ellipse 46% 24% at 48% 18%, rgba(255, 241, 118, 0.85), transparent 75%),
+          radial-gradient(ellipse 44% 26% at 84% 26%, rgba(118, 255, 3, 0.42), transparent 75%),
+          radial-gradient(ellipse 52% 28% at 24% 58%, rgba(255, 214, 0, 0.92), transparent 75%),
+          radial-gradient(ellipse 48% 28% at 72% 54%, rgba(255, 234, 0, 0.88), transparent 76%),
+          radial-gradient(ellipse 35% 22% at 55% 36%, rgba(255, 255, 255, 0.42), transparent 70%),
+          linear-gradient(
+            to bottom,
+            #689f38 0%,
+            var(--late-autumn-paddy-green) 16%,
+            var(--late-autumn-paddy-bright) 44%,
+            var(--late-autumn-paddy-gold) 76%,
+            #9ccc65 100%
+          );
+        border-top: 2px solid var(--late-autumn-outline);
+        z-index: 4;
+        overflow: hidden;
+      }
+
+      .late-autumn-village-section .late-autumn-bund {
+        position: absolute;
+        border-top: 2px solid rgba(16, 24, 28, 0.55);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-bund-1 {
+        top: 12px;
+        left: 20px;
+        width: 480px;
+        height: 22px;
+        transform: rotate(-1.8deg);
+      }
+
+      .late-autumn-village-section .late-autumn-bund-2 {
+        top: 20px;
+        left: 420px;
+        width: 560px;
+        height: 26px;
+        transform: rotate(1.3deg);
+      }
+
+      .late-autumn-village-section .late-autumn-bund-3 {
+        top: 38px;
+        left: -10px;
+        width: 620px;
+        height: 30px;
+        transform: rotate(-1.4deg);
+      }
+
+      .late-autumn-village-section .late-autumn-bund-4 {
+        top: 52px;
+        left: 460px;
+        width: 540px;
+        height: 28px;
+        transform: rotate(1.1deg);
+      }
+
+      /* ==================== FULL-FIELD CURVED RICE BLADES & PANICLES ==================== */
+      .late-autumn-village-section .late-autumn-mid-tufts {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-tuft {
+        position: absolute;
+        width: 48px;
+        height: 24px;
+        transform-origin: bottom center;
+        animation: late-autumn-paddySwayA 4.8s ease-in-out infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-tuft::before,
+      .late-autumn-village-section .late-autumn-tuft::after,
+      .late-autumn-village-section .late-autumn-tuft span {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        border-top: 2.5px solid var(--late-autumn-outline);
+        border-left: 2.5px solid var(--late-autumn-outline);
+        border-radius: 100% 0 0 0;
+        box-shadow: inset 2px 2px 0 var(--late-autumn-paddy-green);
+      }
+
+      .late-autumn-village-section .late-autumn-tuft::before {
+        left: 2px;
+        width: 24px;
+        height: 20px;
+        transform: rotate(16deg);
+      }
+
+      .late-autumn-village-section .late-autumn-tuft::after {
+        left: 14px;
+        width: 26px;
+        height: 22px;
+        transform: rotate(28deg);
+        box-shadow: inset 2px 2px 0 var(--late-autumn-paddy-gold);
+      }
+
+      .late-autumn-village-section .late-autumn-tuft span {
+        left: 26px;
+        width: 22px;
+        height: 17px;
+        transform: rotate(36deg);
+      }
+
+      .late-autumn-village-section .late-autumn-tuft.is-gold::before,
+      .late-autumn-village-section .late-autumn-tuft.is-gold span {
+        box-shadow: inset 2px 2px 0 var(--late-autumn-paddy-bright);
+      }
+
+      .late-autumn-village-section .late-autumn-tuft.is-alt {
+        animation: late-autumn-paddySwayB 5.2s ease-in-out infinite;
+      }
+
+      /* Dense Standing Tall Paddy Belt across the ENTIRE field */
+      .late-autumn-village-section .late-autumn-paddy-belt {
+        position: absolute;
+        top: 256px;
+        left: -20px;
+        width: 1000px;
+        height: 112px;
+        z-index: 6;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-paddy-cushion {
+        position: absolute;
+        bottom: 4px;
+        left: 0;
+        width: 100%;
+        height: 82px;
+        background:
+          radial-gradient(ellipse 14% 70% at 6% 78%, rgba(46, 125, 50, 0.9), transparent),
+          radial-gradient(ellipse 18% 75% at 22% 70%, rgba(100, 221, 23, 0.72), transparent),
+          radial-gradient(ellipse 16% 60% at 38% 82%, rgba(255, 214, 0, 0.75), transparent),
+          radial-gradient(ellipse 16% 65% at 64% 75%, rgba(118, 255, 3, 0.65), transparent),
+          radial-gradient(ellipse 18% 80% at 86% 68%, rgba(46, 125, 50, 0.88), transparent),
+          linear-gradient(
+            to top,
+            #1b5e20 0%,
+            #558b2f 42%,
+            var(--late-autumn-paddy-gold) 88%,
+            transparent 100%
+          );
+        clip-path: polygon(
+          0% 42%, 4% 28%, 9% 36%, 14% 18%, 20% 34%, 25% 16%, 31% 32%, 37% 20%,
+          41% 42%, 47% 54%, 54% 52%, 60% 36%, 66% 18%, 72% 30%, 78% 14%, 84% 28%,
+          90% 16%, 95% 26%, 100% 20%, 100% 100%, 0% 100%
+        );
+      }
+
+      .late-autumn-village-section .late-autumn-stalk-clump {
+        position: absolute;
+        bottom: 4px;
+        width: 56px;
+        height: 86px;
+        transform-origin: bottom center;
+        animation: late-autumn-paddySwayA 4.4s ease-in-out infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-stalk-clump.sway-b {
+        animation: late-autumn-paddySwayB 4.9s ease-in-out -1.4s infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-stalk-clump.is-short {
+        height: 58px;
+      }
+
+      .late-autumn-village-section .late-autumn-blade {
+        position: absolute;
+        bottom: 0;
+        border-left: 3px solid var(--late-autumn-outline);
+        border-top: 2.5px solid var(--late-autumn-outline);
+        border-radius: 95% 0 0 0;
+      }
+
+      .late-autumn-village-section .late-autumn-blade::after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        right: -5px;
+        width: 14px;
+        height: 6px;
+        background: linear-gradient(
+          to right,
+          var(--late-autumn-paddy-gold),
+          var(--late-autumn-paddy-amber)
+        );
+        border: 1.5px solid var(--late-autumn-outline);
+        border-radius: 50% 80% 50% 20%;
+        transform: rotate(22deg);
+      }
+
+      .late-autumn-village-section .late-autumn-b1 {
+        left: 2px;
+        width: 24px;
+        height: 76%;
+        box-shadow: inset 3px 2px 0 var(--late-autumn-paddy-green);
+        transform: rotate(-10deg);
+      }
+
+      .late-autumn-village-section .late-autumn-b2 {
+        left: 11px;
+        width: 28px;
+        height: 94%;
+        box-shadow: inset 3px 2px 0 var(--late-autumn-paddy-gold);
+        transform: rotate(4deg);
+      }
+
+      .late-autumn-village-section .late-autumn-b3 {
+        left: 21px;
+        width: 30px;
+        height: 100%;
+        box-shadow: inset 3px 2px 0 var(--late-autumn-paddy-bright);
+        transform: rotate(15deg);
+      }
+
+      .late-autumn-village-section .late-autumn-b4 {
+        left: 31px;
+        width: 26px;
+        height: 82%;
+        box-shadow: inset 3px 2px 0 var(--late-autumn-paddy-deep);
+        transform: rotate(26deg);
+      }
+
+      .late-autumn-village-section .late-autumn-stalk-clump.lean-left .late-autumn-blade {
+        border-left: none;
+        border-right: 3px solid var(--late-autumn-outline);
+        border-radius: 0 95% 0 0;
+      }
+
+      .late-autumn-village-section .late-autumn-stalk-clump.lean-left .late-autumn-blade::after {
+        right: auto;
+        left: -6px;
+        transform: rotate(-22deg);
+      }
+
+      /* ==================== HARVESTED MUDDY SOIL ==================== */
+      .late-autumn-village-section .late-autumn-harvest-ground {
+        position: absolute;
+        top: 348px;
+        left: -25px;
+        width: 1010px;
+        height: 205px;
+        background:
+          radial-gradient(ellipse 32% 14% at 18% 24%, rgba(255, 214, 0, 0.22), transparent 72%),
+          radial-gradient(ellipse 28% 12% at 54% 18%, rgba(161, 136, 127, 0.34), transparent 70%),
+          radial-gradient(ellipse 36% 16% at 80% 34%, rgba(215, 161, 105, 0.32), transparent 74%),
+          radial-gradient(ellipse 40% 18% at 32% 62%, rgba(62, 39, 35, 0.58), transparent 72%),
+          radial-gradient(ellipse 42% 18% at 72% 76%, rgba(176, 137, 104, 0.35), transparent 74%),
+          radial-gradient(ellipse 28% 14% at 14% 82%, rgba(62, 39, 35, 0.52), transparent 70%),
+          linear-gradient(
+            to bottom,
+            var(--late-autumn-soil-dark) 0%,
+            var(--late-autumn-soil-mid) 36%,
+            var(--late-autumn-soil-light) 100%
+          );
+        border-top: 2.5px solid var(--late-autumn-outline);
+        border-radius: 50% 50% 0 0 / 24px 24px 0 0;
+        z-index: 7;
+        overflow: hidden;
+      }
+
+      .late-autumn-village-section .late-autumn-mud-patches {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 110px 10px at 14% 22%, rgba(44, 24, 16, 0.52) 40%, transparent 72%),
+          radial-gradient(ellipse 145px 12px at 42% 32%, rgba(44, 24, 16, 0.45) 35%, transparent 72%),
+          radial-gradient(ellipse 125px 11px at 78% 26%, rgba(44, 24, 16, 0.5) 38%, transparent 72%),
+          radial-gradient(ellipse 170px 14px at 24% 52%, rgba(255, 224, 130, 0.2) 30%, transparent 74%),
+          radial-gradient(ellipse 150px 12px at 66% 56%, rgba(44, 24, 16, 0.48) 38%, transparent 72%),
+          radial-gradient(ellipse 190px 15px at 48% 78%, rgba(44, 24, 16, 0.42) 36%, transparent 75%),
+          radial-gradient(ellipse 130px 11px at 86% 74%, rgba(255, 214, 0, 0.18) 30%, transparent 72%);
+      }
+
+      .late-autumn-village-section .late-autumn-stubble {
+        position: absolute;
+        width: 14px;
+        height: 9px;
+        border-bottom: 2.5px solid rgba(16, 24, 28, 0.78);
+        border-radius: 0 0 6px 6px;
+      }
+
+      .late-autumn-village-section .late-autumn-stubble::before,
+      .late-autumn-village-section .late-autumn-stubble::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 2.5px;
+        height: 9px;
+        background-color: rgba(16, 24, 28, 0.85);
+        border-radius: 2px;
+      }
+
+      .late-autumn-village-section .late-autumn-stubble::before {
+        left: 2px;
+        transform: rotate(-22deg);
+      }
+
+      .late-autumn-village-section .late-autumn-stubble::after {
+        right: 2px;
+        transform: rotate(22deg);
+      }
+
+      /* ==================== REALISTIC CUT PADDY SHEAVES & STACKED PADDY MOUND ==================== */
+      /* Realistic tied bundle of cut rice stalks (Dhaner Aati) */
+      .late-autumn-village-section .late-autumn-sheaf {
+        position: relative;
+        width: 112px;
+        height: 36px;
+        z-index: 8;
+        filter: drop-shadow(0 3px 3px rgba(16, 24, 28, 0.42));
+      }
+
+      /* Golden drooping grain plume fanning left */
+      .late-autumn-village-section .late-autumn-sheaf-grain {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 72px;
+        height: 32px;
+        background:
+          radial-gradient(circle 1.6px at 18% 54%, rgba(62, 39, 35, 0.75) 65%, transparent),
+          radial-gradient(circle 1.6px at 26% 38%, rgba(62, 39, 35, 0.7) 65%, transparent),
+          radial-gradient(circle 1.6px at 34% 64%, rgba(62, 39, 35, 0.7) 65%, transparent),
+          radial-gradient(circle 1.5px at 44% 46%, rgba(62, 39, 35, 0.65) 65%, transparent),
+          radial-gradient(circle 1.5px at 54% 34%, rgba(62, 39, 35, 0.65) 65%, transparent),
+          radial-gradient(circle 1.5px at 60% 62%, rgba(62, 39, 35, 0.65) 65%, transparent),
+          repeating-linear-gradient(
+            -9deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(158, 103, 18, 0.34) 4px,
+            rgba(158, 103, 18, 0.34) 5.5px
+          ),
+          linear-gradient(
+            170deg,
+            var(--late-autumn-straw-light) 0%,
+            var(--late-autumn-paddy-bright) 34%,
+            var(--late-autumn-paddy-gold) 68%,
+            var(--late-autumn-straw-shadow) 100%
+          );
+        border: 2px solid var(--late-autumn-outline);
+        clip-path: polygon(
+          0% 64%,
+          12% 32%,
+          28% 12%,
+          52% 8%,
+          78% 18%,
+          100% 34%,
+          100% 66%,
+          74% 82%,
+          46% 90%,
+          20% 88%,
+          6% 78%
+        );
+      }
+
+      /* Wispy curved panicle tips poking from the grain plume */
+      .late-autumn-village-section .late-autumn-sheaf-grain::before,
+      .late-autumn-village-section .late-autumn-sheaf-grain::after {
+        content: "";
+        position: absolute;
+        border-top: 2px solid var(--late-autumn-outline);
+        border-left: 2px solid var(--late-autumn-outline);
+        border-radius: 100% 0 0 0;
+        pointer-events: none;
+      }
+
+      .late-autumn-village-section .late-autumn-sheaf-grain::before {
+        top: 6px;
+        left: -6px;
+        width: 22px;
+        height: 11px;
+        transform: rotate(-18deg);
+        box-shadow: inset 2px 2px 0 var(--late-autumn-paddy-bright);
+      }
+
+      .late-autumn-village-section .late-autumn-sheaf-grain::after {
+        bottom: 4px;
+        left: -4px;
+        width: 20px;
+        height: 9px;
+        transform: rotate(-32deg);
+        box-shadow: inset 2px 2px 0 var(--late-autumn-paddy-amber);
+      }
+
+      /* Fanned cut-straw stalk tail */
+      .late-autumn-village-section .late-autumn-sheaf-stems {
+        position: absolute;
+        top: 7px;
+        left: 69px;
+        width: 41px;
+        height: 22px;
+        background:
+          repeating-linear-gradient(
+            6deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(62, 39, 35, 0.45) 3px,
+            rgba(62, 39, 35, 0.45) 4.2px
+          ),
+          linear-gradient(
+            to bottom,
+            var(--late-autumn-straw-light) 0%,
+            #d9a336 55%,
+            var(--late-autumn-straw-shadow) 100%
+          );
+        border: 2px solid var(--late-autumn-outline);
+        border-left: none;
+        clip-path: polygon(0% 24%, 100% 6%, 92% 35%, 100% 52%, 91% 74%, 99% 94%, 0% 76%);
+      }
+
+      /* Cinched twisted straw rope tie */
+      .late-autumn-village-section .late-autumn-sheaf-tie {
+        position: absolute;
+        top: 8px;
+        left: 67px;
+        width: 7px;
+        height: 20px;
+        background: linear-gradient(
+          to right,
+          var(--late-autumn-soil-dark),
+          #8d5b24,
+          var(--late-autumn-soil-dark)
+        );
+        border: 1.5px solid var(--late-autumn-outline);
+        border-radius: 3px;
+        box-shadow: -2px 0 3px rgba(16, 24, 28, 0.4);
+        z-index: 3;
+      }
+
+      /* Darker shaded bottom sheaf modifier for realistic stack depth */
+      .late-autumn-village-section .late-autumn-sheaf.is-shaded .late-autumn-sheaf-grain {
+        filter: brightness(0.84) saturate(1.06);
+      }
+
+      .late-autumn-village-section .late-autumn-sheaf.is-shaded .late-autumn-sheaf-stems {
+        filter: brightness(0.82);
+      }
+
+      /* Mirror orientation naturally (fan facing right, stems facing left) */
+      .late-autumn-village-section .late-autumn-sheaf.is-flipped {
+        transform: scaleX(-1);
+      }
+
+      /* Individual freshly cut sheaves lying near the farmers */
+      .late-autumn-village-section .late-autumn-sheaf-loose {
+        position: absolute;
+      }
+
+      .late-autumn-village-section .late-autumn-sh-1 {
+        top: 374px;
+        left: 266px;
+        transform: rotate(-11deg) scale(0.86);
+      }
+
+      .late-autumn-village-section .late-autumn-sh-2 {
+        top: 416px;
+        left: 432px;
+        transform: rotate(-18deg) scale(0.98);
+      }
+
+      .late-autumn-village-section .late-autumn-sh-3 {
+        top: 376px;
+        left: 610px;
+        transform: scaleX(-1) rotate(-7deg) scale(0.94);
+      }
+
+      /* ==================== REALISTIC STACKED PADDY MOUND (DHANER GADA) ==================== */
+      .late-autumn-village-section .late-autumn-paddy-stack {
+        position: absolute;
+        top: 362px;
+        left: 56px;
+        width: 196px;
+        height: 102px;
+        z-index: 8;
+      }
+
+      /* Soft grounding contact shadow on the muddy soil */
+      .late-autumn-village-section .late-autumn-stack-shadow {
+        position: absolute;
+        bottom: 2px;
+        left: 6px;
+        width: 184px;
+        height: 22px;
+        background: radial-gradient(
+          ellipse,
+          rgba(16, 24, 28, 0.65) 0%,
+          rgba(16, 24, 28, 0.25) 55%,
+          transparent 80%
+        );
+      }
+
+      /* Scattered loose cut straw wisps lying on the mud around the stack */
+      .late-autumn-village-section .late-autumn-straw-scatter {
+        position: absolute;
+        bottom: 6px;
+        height: 3px;
+        background: var(--late-autumn-paddy-amber);
+        border-top: 1px solid var(--late-autumn-outline);
+        border-radius: 3px;
+      }
+
+      .late-autumn-village-section .late-autumn-ss-1 { left: 2px; width: 32px; transform: rotate(-10deg); }
+      .late-autumn-village-section .late-autumn-ss-2 { left: 48px; bottom: 3px; width: 38px; transform: rotate(6deg); }
+      .late-autumn-village-section .late-autumn-ss-3 { left: 136px; bottom: 4px; width: 42px; transform: rotate(-7deg); }
+      .late-autumn-village-section .late-autumn-ss-4 { left: 158px; bottom: 10px; width: 28px; transform: rotate(14deg); }
+
+      /* Base mound of crisscrossed golden rice stalks */
+      .late-autumn-village-section .late-autumn-stack-base {
+        position: absolute;
+        bottom: 10px;
+        left: 14px;
+        width: 168px;
+        height: 58px;
+        background:
+          radial-gradient(ellipse 68% 44% at 46% 24%, rgba(255, 241, 118, 0.72), transparent 70%),
+          repeating-linear-gradient(
+            14deg,
+            transparent 0px,
+            transparent 6px,
+            rgba(110, 69, 9, 0.28) 6px,
+            rgba(110, 69, 9, 0.28) 8px
+          ),
+          repeating-linear-gradient(
+            -12deg,
+            transparent 0px,
+            transparent 7px,
+            rgba(255, 224, 130, 0.32) 7px,
+            rgba(255, 224, 130, 0.32) 9px
+          ),
+          linear-gradient(
+            to bottom,
+            var(--late-autumn-paddy-gold) 0%,
+            var(--late-autumn-paddy-amber) 58%,
+            var(--late-autumn-straw-shadow) 100%
+          );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 52% 48% 22% 24% / 76% 74% 26% 26%;
+        box-shadow: inset 0 -8px 14px rgba(62, 39, 35, 0.45);
+      }
+
+      /* Protruding golden rice wisps on the left & right edges of the base mound */
+      .late-autumn-village-section .late-autumn-stack-base::before,
+      .late-autumn-village-section .late-autumn-stack-base::after {
+        content: "";
+        position: absolute;
+        bottom: 8px;
+        width: 28px;
+        height: 22px;
+        border-top: 2.5px solid var(--late-autumn-outline);
+        border-left: 2.5px solid var(--late-autumn-outline);
+        border-radius: 95% 0 0 0;
+        box-shadow: inset 3px 2px 0 var(--late-autumn-paddy-bright);
+      }
+
+      .late-autumn-village-section .late-autumn-stack-base::before {
+        left: -12px;
+        transform: rotate(-18deg);
+      }
+
+      .late-autumn-village-section .late-autumn-stack-base::after {
+        right: -11px;
+        border-left: none;
+        border-right: 2.5px solid var(--late-autumn-outline);
+        border-radius: 0 95% 0 0;
+        transform: rotate(16deg);
+      }
+
+      /* Overlapping tied paddy sheaves piled across the mound */
+      .late-autumn-village-section .late-autumn-paddy-stack .late-autumn-sheaf {
+        position: absolute;
+      }
+
+      .late-autumn-village-section .late-autumn-st-1 {
+        bottom: 12px;
+        left: 8px;
+        transform: rotate(-8deg) scale(0.92);
+      }
+
+      .late-autumn-village-section .late-autumn-st-2 {
+        bottom: 12px;
+        left: 72px;
+        transform: scaleX(-1) rotate(-10deg) scale(0.92);
+      }
+
+      .late-autumn-village-section .late-autumn-st-3 {
+        bottom: 32px;
+        left: 22px;
+        transform: rotate(5deg) scale(0.94);
+      }
+
+      .late-autumn-village-section .late-autumn-st-4 {
+        bottom: 34px;
+        left: 62px;
+        transform: scaleX(-1) rotate(7deg) scale(0.92);
+      }
+
+      .late-autumn-village-section .late-autumn-st-5 {
+        bottom: 52px;
+        left: 42px;
+        transform: rotate(-4deg) scale(0.9);
+      }
+
+      /* Right Foreground: Smaller Neatly Stacked Pile of 3 Tied Sheaves */
+      .late-autumn-village-section .late-autumn-paddy-stack-right {
+        position: absolute;
+        top: 378px;
+        left: 744px;
+        width: 152px;
+        height: 78px;
+        z-index: 8;
+      }
+
+      .late-autumn-village-section .late-autumn-paddy-stack-right .late-autumn-stack-shadow {
+        width: 140px;
+        left: 6px;
+        bottom: 3px;
+      }
+
+      .late-autumn-village-section .late-autumn-paddy-stack-right .late-autumn-sheaf {
+        position: absolute;
+      }
+
+      .late-autumn-village-section .late-autumn-str-1 {
+        bottom: 8px;
+        left: 6px;
+        transform: rotate(-7deg) scale(0.9);
+      }
+
+      .late-autumn-village-section .late-autumn-str-2 {
+        bottom: 9px;
+        left: 34px;
+        transform: scaleX(-1) rotate(-8deg) scale(0.9);
+      }
+
+      .late-autumn-village-section .late-autumn-str-3 {
+        bottom: 27px;
+        left: 20px;
+        transform: rotate(4deg) scale(0.88);
+      }
+
+      /* ==================== TWO HARVESTING FARMERS (CENTER FOREGROUND) ==================== */
+      /* Farmer 1: Left, wearing conical bamboo Mathal hat & green lungi */
+      .late-autumn-village-section .late-autumn-farmer-1 {
+        position: absolute;
+        top: 256px;
+        left: 388px;
+        width: 110px;
+        height: 126px;
+        z-index: 9;
+        animation: late-autumn-farmerBob 4.2s ease-in-out infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-f1-hat {
+        position: absolute;
+        top: 0;
+        left: 4px;
+        width: 102px;
+        height: 44px;
+        z-index: 4;
+        filter: drop-shadow(1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(-1.5px 0 0 var(--late-autumn-outline))
+          drop-shadow(0 1.5px 0 var(--late-autumn-outline))
+          drop-shadow(0 -1.5px 0 var(--late-autumn-outline));
+      }
+
+      .late-autumn-village-section .late-autumn-f1-hat-cone {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          var(--late-autumn-hat-top) 0%,
+          var(--late-autumn-hat-dark) 100%
+        );
+        clip-path: polygon(
+          50% 4%,
+          74% 38%,
+          100% 58%,
+          82% 84%,
+          50% 94%,
+          18% 84%,
+          0% 58%,
+          26% 38%
+        );
+      }
+
+      .late-autumn-village-section .late-autumn-f1-shirt {
+        position: absolute;
+        top: 38px;
+        left: 34px;
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(to bottom, var(--late-autumn-shirt), #cfd8dc);
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 12px 12px 6px 6px;
+        z-index: 2;
+      }
+
+      .late-autumn-village-section .late-autumn-f1-arm {
+        position: absolute;
+        top: 48px;
+        left: 20px;
+        width: 16px;
+        height: 26px;
+        background: linear-gradient(
+          to bottom,
+          var(--late-autumn-shirt) 52%,
+          var(--late-autumn-skin) 52%
+        );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 8px;
+        transform: rotate(14deg);
+        z-index: 1;
+      }
+
+      .late-autumn-village-section .late-autumn-f1-arm-r {
+        left: 72px;
+        transform: rotate(-14deg);
+      }
+
+      .late-autumn-village-section .late-autumn-f1-lungi {
+        position: absolute;
+        top: 72px;
+        left: 18px;
+        width: 74px;
+        height: 36px;
+        background: linear-gradient(
+          to bottom,
+          #26a69a 0%,
+          var(--late-autumn-lungi-green) 60%,
+          #004d40 100%
+        );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 22px 22px 14px 14px;
+        z-index: 3;
+      }
+
+      .late-autumn-village-section .late-autumn-f1-feet {
+        position: absolute;
+        top: 102px;
+        left: 30px;
+        width: 52px;
+        height: 16px;
+        display: flex;
+        justify-content: space-between;
+        z-index: 2;
+      }
+
+      .late-autumn-village-section .late-autumn-foot {
+        width: 16px;
+        height: 14px;
+        background-color: var(--late-autumn-skin);
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 6px;
+      }
+
+      /* Farmer 2: Right, red headband, white shirt, blue lungi & curved sickle */
+      .late-autumn-village-section .late-autumn-farmer-2 {
+        position: absolute;
+        top: 254px;
+        left: 524px;
+        width: 126px;
+        height: 128px;
+        z-index: 9;
+        animation: late-autumn-farmerBob 4.2s ease-in-out -1.2s infinite;
+      }
+
+      .late-autumn-village-section .late-autumn-f2-head {
+        position: absolute;
+        top: 2px;
+        left: 24px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: var(--late-autumn-skin);
+        border: 2px solid var(--late-autumn-outline);
+        z-index: 4;
+      }
+
+      .late-autumn-village-section .late-autumn-f2-head::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -1px;
+        width: 24px;
+        height: 14px;
+        background-color: #11171a;
+        border-radius: 50% 50% 20% 20%;
+      }
+
+      .late-autumn-village-section .late-autumn-f2-gamcha {
+        position: absolute;
+        top: 4px;
+        left: -2px;
+        width: 24px;
+        height: 7px;
+        background-color: var(--late-autumn-gamcha);
+        border: 1.5px solid var(--late-autumn-outline);
+        border-radius: 6px;
+        transform: rotate(-10deg);
+      }
+
+      .late-autumn-village-section .late-autumn-f2-shirt {
+        position: absolute;
+        top: 26px;
+        left: 14px;
+        width: 38px;
+        height: 44px;
+        background: linear-gradient(
+          135deg,
+          var(--late-autumn-shirt) 45%,
+          #cfd8dc 100%
+        );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 14px 12px 6px 8px;
+        transform: rotate(10deg);
+        z-index: 2;
+      }
+
+      .late-autumn-village-section .late-autumn-f2-lungi {
+        position: absolute;
+        top: 62px;
+        left: 6px;
+        width: 74px;
+        height: 38px;
+        background: linear-gradient(
+          to bottom,
+          #2979ff 0%,
+          var(--late-autumn-lungi-blue) 60%,
+          #0d47a1 100%
+        );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 18px 24px 16px 12px;
+        z-index: 3;
+      }
+
+      /* Harvesting Arm + Pure-CSS Curved Sickle (Kaaste) */
+      .late-autumn-village-section .late-autumn-f2-harvest-arm {
+        position: absolute;
+        top: 38px;
+        left: 36px;
+        width: 58px;
+        height: 34px;
+        transform-origin: 6px 10px;
+        animation: late-autumn-sickleCut 3.2s ease-in-out infinite;
+        z-index: 4;
+      }
+
+      .late-autumn-village-section .late-autumn-f2-arm {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 44px;
+        height: 11px;
+        background: linear-gradient(
+          to right,
+          var(--late-autumn-shirt) 32%,
+          var(--late-autumn-skin) 32%
+        );
+        border: 2px solid var(--late-autumn-outline);
+        border-radius: 6px;
+        transform: rotate(22deg);
+      }
+
+      .late-autumn-village-section .late-autumn-sickle-handle {
+        position: absolute;
+        top: 12px;
+        left: 36px;
+        width: 6px;
+        height: 14px;
+        background-color: #5d4037;
+        border: 1.5px solid var(--late-autumn-outline);
+        border-radius: 3px;
+        transform: rotate(12deg);
+      }
+
+      .late-autumn-village-section .late-autumn-sickle-blade {
+        position: absolute;
+        top: -6px;
+        left: 36px;
+        width: 24px;
+        height: 22px;
+        border-top: 5px solid var(--late-autumn-sickle);
+        border-right: 4px solid #90a4ae;
+        border-radius: 50% 85% 25% 0%;
+        transform: rotate(8deg);
+        filter: drop-shadow(1px 0 0 var(--late-autumn-outline))
+          drop-shadow(-1px 0 0 var(--late-autumn-outline))
+          drop-shadow(0 -1px 0 var(--late-autumn-outline));
+      }
+
+      .late-autumn-village-section .late-autumn-f2-feet {
+        position: absolute;
+        top: 96px;
+        left: 16px;
+        width: 56px;
+        height: 16px;
+        display: flex;
+        justify-content: space-between;
+        z-index: 2;
+      }
+    </style>
+
+    <!-- Pure CSS toggle checkbox (unique ID) -->
+    <input
+      type="checkbox"
+      id="late-autumn-scene-toggle"
+      class="late-autumn-scene-toggle"
+    />
+
+    <!-- Floating button shown when hero card is minimized -->
+    <label for="late-autumn-scene-toggle" class="late-autumn-restore-chip">
+      Minimize Scenery
+    </label>
+
+    <!-- Foreground Layer: Hero Card Info -->
+    <div class="late-autumn-hero-content mx-auto">
+      <span class="late-autumn-hero-badge">Hemanto Harvest</span>
+      <h1 class="late-autumn-hero-title">Golden Paddy Fields</h1>
+      <p class="late-autumn-hero-description">
+        A warm late-autumn harvest painted in pure HTML &amp; CSS — sunlit
+        ripening rice fields, distant village huts, stacked golden sheaves, and
+        farmers reaping the season's bounty.
+      </p>
+      <div class="late-autumn-hero-actions">
+        <a href="#" class="late-autumn-btn late-autumn-btn-primary">
+          Explore the Harvest
+        </a>
+        <label
+          for="late-autumn-scene-toggle"
+          class="late-autumn-btn late-autumn-btn-secondary"
+        >
+          Learn More
+        </label>
+      </div>
+    </div>
+
+    <!-- Background Layer: Animated Late Autumn Scenery -->
+    <div class="late-autumn-scenery-layer" aria-hidden="true">
+      <div class="late-autumn-scenery-frame mx-auto">
+        <div class="late-autumn-scene-canvas">
+          <!-- Soft Sky Clouds -->
+          <div class="late-autumn-clouds">
+            <div class="late-autumn-cloud late-autumn-c-1"></div>
+            <div class="late-autumn-cloud late-autumn-c-2"></div>
+            <div class="late-autumn-cloud late-autumn-c-3"></div>
+          </div>
+
+          <!-- Distant Horizon Bushes & Palms -->
+          <div class="late-autumn-horizon-bushes">
+            <div class="late-autumn-hb late-autumn-hb-1"></div>
+            <div class="late-autumn-hb late-autumn-hb-2"></div>
+            <div class="late-autumn-hb late-autumn-hb-3"></div>
+            <div class="late-autumn-hb late-autumn-hb-4"></div>
+            <div class="late-autumn-hb late-autumn-hb-5"></div>
+            <div class="late-autumn-hb late-autumn-hb-6"></div>
+            <div class="late-autumn-hb late-autumn-hb-7"></div>
+          </div>
+
+          <div class="late-autumn-dist-palm late-autumn-dp-1">
+            <div class="late-autumn-dp-stem"></div>
+            <div class="late-autumn-dp-crown">
+              <div class="late-autumn-dp-leaf late-autumn-dpl-1"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-2"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-3"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-4"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-5"></div>
+            </div>
+          </div>
+
+          <div class="late-autumn-dist-palm late-autumn-dp-1b">
+            <div class="late-autumn-dp-stem"></div>
+            <div class="late-autumn-dp-crown">
+              <div class="late-autumn-dp-leaf late-autumn-dpl-1"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-2"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-3"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-4"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-5"></div>
+            </div>
+          </div>
+
+          <div class="late-autumn-dist-palm late-autumn-dp-2">
+            <div class="late-autumn-dp-stem"></div>
+            <div class="late-autumn-dp-crown">
+              <div class="late-autumn-dp-leaf late-autumn-dpl-1"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-2"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-3"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-4"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-5"></div>
+            </div>
+          </div>
+
+          <div class="late-autumn-dist-palm late-autumn-dp-3">
+            <div class="late-autumn-dp-stem"></div>
+            <div class="late-autumn-dp-crown">
+              <div class="late-autumn-dp-leaf late-autumn-dpl-1"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-2"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-3"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-4"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-5"></div>
+            </div>
+          </div>
+
+          <div class="late-autumn-dist-palm late-autumn-dp-4">
+            <div class="late-autumn-dp-stem"></div>
+            <div class="late-autumn-dp-crown">
+              <div class="late-autumn-dp-leaf late-autumn-dpl-1"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-2"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-3"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-4"></div>
+              <div class="late-autumn-dp-leaf late-autumn-dpl-5"></div>
+            </div>
+          </div>
+
+          <!-- Right Bamboo Grove & Cozy Village Hut -->
+          <div class="late-autumn-grove">
+            <div class="late-autumn-grove-mass"></div>
+          </div>
+
+          <div class="late-autumn-hut">
+            <div class="late-autumn-hut-roof-side"></div>
+            <div class="late-autumn-hut-roof-front"></div>
+            <div class="late-autumn-hut-wall"></div>
+            <div class="late-autumn-hut-side"></div>
+            <div class="late-autumn-hut-door"></div>
+          </div>
+
+          <!-- Ripening Golden-Yellow & Green Paddy Field -->
+          <div class="late-autumn-paddy-field">
+            <div class="late-autumn-bund late-autumn-bund-1"></div>
+            <div class="late-autumn-bund late-autumn-bund-2"></div>
+            <div class="late-autumn-bund late-autumn-bund-3"></div>
+            <div class="late-autumn-bund late-autumn-bund-4"></div>
+
+            <!-- Mid-field swaying paddy tufts covering the whole expanse -->
+            <div class="late-autumn-mid-tufts">
+              <div class="late-autumn-tuft" style="top: 14px; left: 54px; transform: scale(0.68);"><span></span></div>
+              <div class="late-autumn-tuft is-gold is-alt" style="top: 22px; left: 165px; transform: scale(0.75);"><span></span></div>
+              <div class="late-autumn-tuft" style="top: 16px; left: 310px; transform: scale(0.7);"><span></span></div>
+              <div class="late-autumn-tuft is-gold" style="top: 24px; left: 460px; transform: scale(0.72);"><span></span></div>
+              <div class="late-autumn-tuft is-alt" style="top: 18px; left: 615px; transform: scale(0.76);"><span></span></div>
+              <div class="late-autumn-tuft is-gold" style="top: 20px; left: 775px; transform: scale(0.8);"><span></span></div>
+              <div class="late-autumn-tuft" style="top: 16px; left: 905px; transform: scale(0.74);"><span></span></div>
+
+              <div class="late-autumn-tuft is-alt" style="top: 42px; left: 34px; transform: scale(0.88);"><span></span></div>
+              <div class="late-autumn-tuft is-gold" style="top: 46px; left: 138px; transform: scale(0.9);"><span></span></div>
+              <div class="late-autumn-tuft" style="top: 40px; left: 262px; transform: scale(0.86);"><span></span></div>
+              <div class="late-autumn-tuft is-gold is-alt" style="top: 48px; left: 376px; transform: scale(0.92);"><span></span></div>
+              <div class="late-autumn-tuft" style="top: 44px; left: 525px; transform: scale(0.88);"><span></span></div>
+              <div class="late-autumn-tuft is-gold" style="top: 40px; left: 675px; transform: scale(0.94);"><span></span></div>
+              <div class="late-autumn-tuft is-alt" style="top: 44px; left: 822px; transform: scale(0.96);"><span></span></div>
+              <div class="late-autumn-tuft is-gold" style="top: 48px; left: 932px; transform: scale(0.92);"><span></span></div>
+            </div>
+          </div>
+
+          <!-- Full-Width Standing Curved Paddy Stalks -->
+          <div class="late-autumn-paddy-belt">
+            <div class="late-autumn-paddy-cushion"></div>
+
+            <!-- Left half of the field -->
+            <div class="late-autumn-stalk-clump lean-left" style="left: -4px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 42px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 90px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 140px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 192px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 244px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 296px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 348px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+
+            <!-- Behind & around the farmers (lower where being reaped) -->
+            <div class="late-autumn-stalk-clump is-short" style="left: 400px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+            </div>
+            <div class="late-autumn-stalk-clump is-short sway-b" style="left: 452px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+            </div>
+            <div class="late-autumn-stalk-clump is-short" style="left: 505px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+            </div>
+            <div class="late-autumn-stalk-clump is-short sway-b" style="left: 558px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+            </div>
+
+            <!-- Right half of the field -->
+            <div class="late-autumn-stalk-clump lean-left" style="left: 610px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 662px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 716px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 770px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 824px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump sway-b" style="left: 878px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+            <div class="late-autumn-stalk-clump" style="left: 932px;">
+              <div class="late-autumn-blade late-autumn-b1"></div>
+              <div class="late-autumn-blade late-autumn-b2"></div>
+              <div class="late-autumn-blade late-autumn-b3"></div>
+              <div class="late-autumn-blade late-autumn-b4"></div>
+            </div>
+          </div>
+
+          <!-- Foreground Harvested Muddy Soil & Irregular Stubble Root Tufts -->
+          <div class="late-autumn-harvest-ground">
+            <div class="late-autumn-mud-patches"></div>
+
+            <div class="late-autumn-stubble" style="top: 26px; left: 74px; transform: scale(0.75);"></div>
+            <div class="late-autumn-stubble" style="top: 22px; left: 228px; transform: scale(0.7);"></div>
+            <div class="late-autumn-stubble" style="top: 20px; left: 368px; transform: scale(0.72);"></div>
+            <div class="late-autumn-stubble" style="top: 24px; left: 602px; transform: scale(0.75);"></div>
+            <div class="late-autumn-stubble" style="top: 22px; left: 865px; transform: scale(0.75);"></div>
+
+            <div class="late-autumn-stubble" style="top: 66px; left: 48px; transform: scale(0.88);"></div>
+            <div class="late-autumn-stubble" style="top: 72px; left: 256px; transform: scale(0.85);"></div>
+            <div class="late-autumn-stubble" style="top: 62px; left: 382px; transform: scale(0.9);"></div>
+            <div class="late-autumn-stubble" style="top: 68px; left: 564px; transform: scale(0.86);"></div>
+            <div class="late-autumn-stubble" style="top: 74px; left: 718px; transform: scale(0.9);"></div>
+            <div class="late-autumn-stubble" style="top: 64px; left: 912px; transform: scale(0.88);"></div>
+
+            <div class="late-autumn-stubble" style="top: 118px; left: 118px; transform: scale(1.02);"></div>
+            <div class="late-autumn-stubble" style="top: 112px; left: 314px; transform: scale(1.0);"></div>
+            <div class="late-autumn-stubble" style="top: 124px; left: 446px; transform: scale(1.06);"></div>
+            <div class="late-autumn-stubble" style="top: 116px; left: 634px; transform: scale(1.02);"></div>
+            <div class="late-autumn-stubble" style="top: 122px; left: 818px; transform: scale(1.05);"></div>
+
+            <div class="late-autumn-stubble" style="top: 162px; left: 72px; transform: scale(1.15);"></div>
+            <div class="late-autumn-stubble" style="top: 168px; left: 224px; transform: scale(1.18);"></div>
+            <div class="late-autumn-stubble" style="top: 158px; left: 526px; transform: scale(1.14);"></div>
+            <div class="late-autumn-stubble" style="top: 166px; left: 748px; transform: scale(1.16);"></div>
+            <div class="late-autumn-stubble" style="top: 160px; left: 930px; transform: scale(1.12);"></div>
+          </div>
+
+          <!-- Realistic Stacked Paddy Mound (Left Foreground) -->
+          <div class="late-autumn-paddy-stack">
+            <div class="late-autumn-stack-shadow"></div>
+            <div class="late-autumn-straw-scatter late-autumn-ss-1"></div>
+            <div class="late-autumn-straw-scatter late-autumn-ss-2"></div>
+            <div class="late-autumn-straw-scatter late-autumn-ss-3"></div>
+            <div class="late-autumn-straw-scatter late-autumn-ss-4"></div>
+
+            <div class="late-autumn-stack-base"></div>
+
+            <div class="late-autumn-sheaf is-shaded late-autumn-st-1">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf is-shaded late-autumn-st-2">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf late-autumn-st-3">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf late-autumn-st-4">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf late-autumn-st-5">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+          </div>
+
+          <!-- Smaller Leaning Stack of Cut Paddy Sheaves (Right Foreground) -->
+          <div class="late-autumn-paddy-stack-right">
+            <div class="late-autumn-stack-shadow"></div>
+            <div class="late-autumn-sheaf is-shaded late-autumn-str-1">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf is-shaded late-autumn-str-2">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+            <div class="late-autumn-sheaf late-autumn-str-3">
+              <div class="late-autumn-sheaf-grain"></div>
+              <div class="late-autumn-sheaf-stems"></div>
+              <div class="late-autumn-sheaf-tie"></div>
+            </div>
+          </div>
+
+          <!-- Freshly Cut Golden Paddy Sheaves near the Farmers -->
+          <div class="late-autumn-sheaf late-autumn-sheaf-loose late-autumn-sh-1">
+            <div class="late-autumn-sheaf-grain"></div>
+            <div class="late-autumn-sheaf-stems"></div>
+            <div class="late-autumn-sheaf-tie"></div>
+          </div>
+
+          <div class="late-autumn-sheaf late-autumn-sheaf-loose late-autumn-sh-2">
+            <div class="late-autumn-sheaf-grain"></div>
+            <div class="late-autumn-sheaf-stems"></div>
+            <div class="late-autumn-sheaf-tie"></div>
+          </div>
+
+          <div class="late-autumn-sheaf late-autumn-sheaf-loose late-autumn-sh-3">
+            <div class="late-autumn-sheaf-grain"></div>
+            <div class="late-autumn-sheaf-stems"></div>
+            <div class="late-autumn-sheaf-tie"></div>
+          </div>
+
+          <!-- Farmer 1: Conical Bamboo Hat & Green Lungi -->
+          <div class="late-autumn-farmer-1">
+            <div class="late-autumn-f1-hat">
+              <div class="late-autumn-f1-hat-cone"></div>
+            </div>
+            <div class="late-autumn-f1-arm"></div>
+            <div class="late-autumn-f1-arm late-autumn-f1-arm-r"></div>
+            <div class="late-autumn-f1-shirt"></div>
+            <div class="late-autumn-f1-lungi"></div>
+            <div class="late-autumn-f1-feet">
+              <div class="late-autumn-foot"></div>
+              <div class="late-autumn-foot"></div>
+            </div>
+          </div>
+
+          <!-- Farmer 2: Red Headband, Blue Lungi & Curved Sickle -->
+          <div class="late-autumn-farmer-2">
+            <div class="late-autumn-f2-head">
+              <div class="late-autumn-f2-gamcha"></div>
+            </div>
+            <div class="late-autumn-f2-harvest-arm">
+              <div class="late-autumn-f2-arm"></div>
+              <div class="late-autumn-sickle-handle"></div>
+              <div class="late-autumn-sickle-blade"></div>
+            </div>
+            <div class="late-autumn-f2-shirt"></div>
+            <div class="late-autumn-f2-lungi"></div>
+            <div class="late-autumn-f2-feet">
+              <div class="late-autumn-foot"></div>
+              <div class="late-autumn-foot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autumn Kashphool Village Scenery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background-color: transparent;
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      padding-inline: 1rem;
+    }
+
+    .mx-auto {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <section class="autumn-village-section container mx-auto">
+    <style>
+      .autumn-village-section {
+        /* Autumn (Sharat / Kashphool) Palette */
+        --autumn-sky-top: #01579b;
+        --autumn-sky-mid: #0288d1;
+        --autumn-sky-light: #4fc3f7;
+        --autumn-cloud-color: #ffffff;
+        --autumn-cloud-soft: #e8f6ff;
+
+        --autumn-forest-light: #4db6ac;
+        --autumn-forest-mid: #00897b;
+        --autumn-forest-dark: #004d40;
+        --autumn-bank-lime: #c6ff00;
+        --autumn-bank-green: #7cb342;
+        --autumn-bank-deep: #2e7d32;
+
+        --autumn-hut-roof-top: #ff9800;
+        --autumn-hut-roof-mid: #f4511e;
+        --autumn-hut-roof-red: #d50000;
+        --autumn-hut-wall-light: #ffffff;
+        --autumn-hut-wall-shadow: #e0ecec;
+
+        --autumn-water-top: #0288d1;
+        --autumn-water-mid: #29b6f6;
+        --autumn-water-deep: #0277bd;
+
+        --autumn-boat-rim: #d32f2f;
+        --autumn-boat-hull: #11171a;
+        --autumn-canopy-light: #ffe082;
+        --autumn-canopy-mid: #e6a15c;
+        --autumn-canopy-dark: #8d5524;
+
+        --autumn-skin: #e09f74;
+        --autumn-shirt-orange: #fb8c00;
+        --autumn-lungi-light: #eceff1;
+        --autumn-lungi-stripe: #546e7a;
+
+        --autumn-grass-bright: #7cb342;
+        --autumn-grass-mid: #2e7d32;
+        --autumn-grass-dark: #0d3b14;
+        --autumn-kash-white: #ffffff;
+        --autumn-kash-tint: #e3f2fd;
+        --autumn-outline-color: #10181c;
+
+        --autumn-scene-scale: 0.32;
+
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(540px * var(--autumn-scene-scale));
+        margin-block: 0;
+        padding-block: 0;
+        line-height: var(--html-line-height, 1);
+        scroll-margin-top: var(--section-scroll-margin-top, 6rem);
+        background-color: transparent;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      /* Dark mode scenery adaptation */
+      .dark .autumn-village-section,
+      [data-theme="dark"] .autumn-village-section {
+        --autumn-sky-top: #07192e;
+        --autumn-sky-mid: #0e3459;
+        --autumn-sky-light: #1e5780;
+        --autumn-cloud-color: #cfd8dc;
+        --autumn-cloud-soft: #90a4ae;
+        --autumn-water-top: #093854;
+        --autumn-water-mid: #0d4b6e;
+        --autumn-water-deep: #052236;
+        --autumn-hut-wall-light: #cfd8dc;
+        --autumn-hut-wall-shadow: #90a4ae;
+        --autumn-kash-white: #eceff1;
+        --autumn-kash-tint: #b0bec5;
+        --autumn-grass-bright: #437024;
+        --autumn-grass-mid: #1b5e20;
+        --autumn-grass-dark: #07240b;
+      }
+
+      .autumn-village-section *,
+      .autumn-village-section *::before,
+      .autumn-village-section *::after {
+        box-sizing: border-box;
+      }
+
+      /* Pure CSS toggle for "Learn More" -> Full Scenery / Minimize */
+      .autumn-village-section .autumn-scene-toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .autumn-village-section .autumn-restore-chip {
+        position: absolute;
+        top: 16px;
+        right: clamp(16px, 3vw, 32px);
+        z-index: 30;
+        padding: 9px 16px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: hsl(var(--foreground, 210 22% 23%));
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 90%,
+          transparent
+        );
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        border-radius: 999px;
+        box-shadow: 0 6px 18px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .autumn-village-section .autumn-restore-chip:hover {
+        background: hsl(var(--background, 0 0% 100%));
+      }
+
+      .autumn-village-section .autumn-scene-toggle:checked ~ .autumn-restore-chip {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      /* ==================== FOREGROUND HERO CARD ==================== */
+      .autumn-village-section .autumn-hero-content {
+        position: relative;
+        z-index: 15;
+        max-width: 268px;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 72%,
+          transparent
+        );
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 8px 24px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 14%,
+            transparent
+          );
+        border: 1px solid
+          color-mix(
+            in srgb,
+            hsl(var(--background, 0 0% 100%)) 85%,
+            hsl(var(--foreground, 210 22% 23%)) 15%
+          );
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .autumn-village-section .autumn-scene-toggle:checked ~ .autumn-hero-content {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+        pointer-events: none;
+      }
+
+      .autumn-village-section .autumn-hero-badge {
+        display: inline-block;
+        padding: 3px 9px;
+        margin-bottom: 5px;
+        font-size: 0.56rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: hsl(var(--secondary, 18, 82%, 48%));
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--secondary, 18, 82%, 48%)) 14%,
+          transparent
+        );
+        border-radius: 999px;
+      }
+
+      .autumn-village-section .autumn-hero-title {
+        margin: 0 0 5px;
+        font-size: 0.96rem;
+        line-height: 1.15;
+        font-weight: 800;
+        color: hsl(var(--foreground, 210 22% 23%));
+      }
+
+      .dark .autumn-village-section .autumn-hero-title,
+      [data-theme="dark"] .autumn-village-section .autumn-hero-title {
+        color: hsl(var(--header, 164 53% 93%));
+      }
+
+      .autumn-village-section .autumn-hero-description {
+        margin: 0 0 8px;
+        font-size: 0.66rem;
+        line-height: 1.42;
+        color: color-mix(
+          in srgb,
+          hsl(var(--foreground, 210 22% 23%)) 88%,
+          transparent
+        );
+      }
+
+      .autumn-village-section .autumn-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .autumn-village-section .autumn-btn {
+        display: inline-block;
+        padding: 6px 11px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        border-radius: 7px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .autumn-village-section .autumn-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .autumn-village-section .autumn-btn-primary {
+        background-color: hsl(var(--primary, 200, 88%, 40%));
+        color: hsl(var(--primary-foreground, 0, 0%, 100%));
+        box-shadow: 0 4px 12px
+          color-mix(
+            in srgb,
+            hsl(var(--primary, 200, 88%, 40%)) 36%,
+            transparent
+          );
+      }
+
+      .autumn-village-section .autumn-btn-secondary {
+        background-color: color-mix(
+          in srgb,
+          hsl(var(--background, 0 0% 100%)) 92%,
+          transparent
+        );
+        color: hsl(var(--foreground, 210 22% 23%));
+        border: 1.5px solid
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 22%,
+            transparent
+          );
+      }
+
+      /* ==================== AUTUMN SCENERY CANVAS (960x540) ==================== */
+      .autumn-village-section .autumn-scenery-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .autumn-village-section .autumn-scenery-frame {
+        position: relative;
+        width: calc(960px * var(--autumn-scene-scale));
+        height: calc(540px * var(--autumn-scene-scale));
+        flex-shrink: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px
+          color-mix(
+            in srgb,
+            hsl(var(--foreground, 210 22% 23%)) 18%,
+            transparent
+          );
+        transition:
+          width 0.25s ease,
+          height 0.25s ease;
+      }
+
+      .autumn-village-section .autumn-scene-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 960px;
+        height: 540px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-sky-top) 0%,
+          var(--autumn-sky-mid) 26%,
+          var(--autumn-sky-light) 50%
+        );
+        overflow: hidden;
+        transform: scale(var(--autumn-scene-scale));
+        transform-origin: top left;
+        transition: transform 0.25s ease;
+      }
+
+      /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+      @media (min-width: 420px) {
+        .autumn-village-section {
+          --autumn-scene-scale: 0.42;
+        }
+        .autumn-village-section .autumn-hero-content {
+          max-width: 310px;
+          padding: 12px 14px;
+        }
+        .autumn-village-section .autumn-hero-title {
+          font-size: 1.12rem;
+        }
+        .autumn-village-section .autumn-hero-description {
+          font-size: 0.74rem;
+        }
+      }
+
+      @media (min-width: 576px) {
+        .autumn-village-section {
+          --autumn-scene-scale: 0.56;
+        }
+        .autumn-village-section .autumn-hero-content {
+          max-width: 380px;
+          padding: 15px 20px;
+          border-radius: 14px;
+        }
+        .autumn-village-section .autumn-hero-badge {
+          font-size: 0.65rem;
+          padding: 3px 10px;
+          margin-bottom: 6px;
+        }
+        .autumn-village-section .autumn-hero-title {
+          font-size: 1.4rem;
+          margin-bottom: 6px;
+        }
+        .autumn-village-section .autumn-hero-description {
+          font-size: 0.82rem;
+          line-height: 1.45;
+          margin-bottom: 12px;
+        }
+        .autumn-village-section .autumn-hero-actions {
+          gap: 8px;
+        }
+        .autumn-village-section .autumn-btn {
+          padding: 7px 14px;
+          font-size: 0.78rem;
+          border-radius: 8px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .autumn-village-section {
+          --autumn-scene-scale: 0.76;
+        }
+        .autumn-village-section .autumn-hero-content {
+          max-width: 450px;
+          padding: 20px 26px;
+          border-radius: 16px;
+        }
+        .autumn-village-section .autumn-hero-badge {
+          font-size: 0.72rem;
+          padding: 4px 12px;
+          margin-bottom: 8px;
+        }
+        .autumn-village-section .autumn-hero-title {
+          font-size: 1.9rem;
+          margin-bottom: 8px;
+        }
+        .autumn-village-section .autumn-hero-description {
+          font-size: 0.92rem;
+          line-height: 1.55;
+          margin-bottom: 15px;
+        }
+        .autumn-village-section .autumn-hero-actions {
+          gap: 10px;
+        }
+        .autumn-village-section .autumn-btn {
+          padding: 9px 18px;
+          font-size: 0.86rem;
+          border-radius: 10px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .autumn-village-section {
+          --autumn-scene-scale: 1;
+        }
+        .autumn-village-section .autumn-restore-chip {
+          right: clamp(20px, 4vw, 48px);
+        }
+        .autumn-village-section .autumn-hero-content {
+          max-width: 540px;
+          padding: 28px 34px;
+        }
+        .autumn-village-section .autumn-hero-badge {
+          font-size: 0.76rem;
+          margin-bottom: 12px;
+        }
+        .autumn-village-section .autumn-hero-title {
+          font-size: 2.55rem;
+          margin-bottom: 12px;
+        }
+        .autumn-village-section .autumn-hero-description {
+          font-size: 1.05rem;
+          margin-bottom: 20px;
+        }
+        .autumn-village-section .autumn-btn {
+          padding: 11px 22px;
+          font-size: 0.92rem;
+        }
+      }
+
+      /* ==================== KEYFRAMES ==================== */
+      @keyframes autumn-cloudDrift {
+        0%,
+        100% {
+          transform: translateX(0px);
+        }
+        50% {
+          transform: translateX(16px);
+        }
+      }
+
+      @keyframes autumn-palmSway {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(2.4deg);
+        }
+      }
+
+      @keyframes autumn-waterShimmer {
+        0%,
+        100% {
+          background-position: 0% 30%;
+          opacity: 0.45;
+        }
+        50% {
+          background-position: 100% 70%;
+          opacity: 0.72;
+        }
+      }
+
+      @keyframes autumn-boatRock {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(-0.8deg);
+        }
+        50% {
+          transform: translateY(3px) rotate(0.9deg);
+        }
+      }
+
+      @keyframes autumn-poleRow {
+        0%,
+        100% {
+          transform: rotate(-36deg);
+        }
+        50% {
+          transform: rotate(-28deg);
+        }
+      }
+
+      @keyframes autumn-kashSway {
+        0%,
+        100% {
+          transform: rotate(0deg) skewX(0deg);
+        }
+        50% {
+          transform: rotate(4.2deg) skewX(3deg);
+        }
+      }
+
+      @keyframes autumn-grassSway {
+        0%,
+        100% {
+          transform: skewX(0deg);
+        }
+        50% {
+          transform: skewX(4.5deg);
+        }
+      }
+
+      /* ==================== FLUFFY WHITE SHARAT CLOUDS ==================== */
+      .autumn-village-section .autumn-clouds {
+        position: absolute;
+        top: 0;
+        left: -30px;
+        width: 1020px;
+        height: 235px;
+        z-index: 2;
+        animation: autumn-cloudDrift 10s ease-in-out infinite;
+      }
+
+      .autumn-village-section .autumn-cloud-puff {
+        position: absolute;
+        bottom: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 50% 35%,
+          var(--autumn-cloud-color) 68%,
+          var(--autumn-cloud-soft) 100%
+        );
+        filter: blur(1.5px);
+      }
+
+      .autumn-village-section .autumn-cp-1 { left: 0px; width: 140px; height: 155px; }
+      .autumn-village-section .autumn-cp-2 { left: 68px; width: 175px; height: 225px; }
+      .autumn-village-section .autumn-cp-3 { left: 195px; width: 145px; height: 150px; }
+      .autumn-village-section .autumn-cp-4 { left: 295px; width: 175px; height: 172px; }
+      .autumn-village-section .autumn-cp-5 { left: 425px; width: 135px; height: 150px; }
+      .autumn-village-section .autumn-cp-6 { left: 495px; width: 185px; height: 225px; }
+      .autumn-village-section .autumn-cp-7 { left: 635px; width: 150px; height: 168px; }
+      .autumn-village-section .autumn-cp-8 { left: 745px; width: 170px; height: 215px; }
+      .autumn-village-section .autumn-cp-9 { left: 865px; width: 160px; height: 165px; }
+
+      /* ==================== DISTANT SLENDER PALM TREES ==================== */
+      .autumn-village-section .autumn-distant-palm {
+        position: absolute;
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-dp-left {
+        top: 86px;
+        left: 74px;
+        width: 44px;
+        height: 152px;
+      }
+
+      .autumn-village-section .autumn-dp-mid {
+        top: 112px;
+        left: 416px;
+        width: 42px;
+        height: 126px;
+      }
+
+      .autumn-village-section .autumn-dp-right {
+        top: 52px;
+        left: 798px;
+        width: 48px;
+        height: 142px;
+      }
+
+      .autumn-village-section .autumn-dp-stem {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        width: 3px;
+        height: calc(100% - 18px);
+        background: linear-gradient(to bottom, #9e9e9e, #bdbdbd);
+        transform: translateX(-50%);
+      }
+
+      .autumn-village-section .autumn-dp-top {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        width: 0;
+        height: 0;
+        animation: autumn-palmSway 5s ease-in-out infinite;
+      }
+
+      .autumn-village-section .autumn-dp-leaf {
+        position: absolute;
+        top: -2px;
+        left: -1px;
+        width: 24px;
+        height: 7px;
+        transform-origin: 1px 2px;
+        background: linear-gradient(to right, #1b5e20, #388e3c);
+        clip-path: polygon(0% 35%, 45% 0%, 100% 65%, 50% 60%, 10% 85%);
+      }
+
+      .autumn-village-section .autumn-dpl-1 { transform: rotate(-162deg); }
+      .autumn-village-section .autumn-dpl-2 { transform: rotate(-118deg); width: 20px; }
+      .autumn-village-section .autumn-dpl-3 { transform: rotate(-55deg); width: 20px; }
+      .autumn-village-section .autumn-dpl-4 { transform: rotate(12deg); }
+      .autumn-village-section .autumn-dpl-5 { transform: rotate(62deg); width: 22px; }
+      .autumn-village-section .autumn-dpl-6 { transform: rotate(118deg); width: 22px; }
+
+      /* ==================== DISTANT TEAL FOREST & FAR BANK ==================== */
+      .autumn-village-section .autumn-forest {
+        position: absolute;
+        top: 122px;
+        left: -25px;
+        width: 1010px;
+        height: 148px;
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-f-mound {
+        position: absolute;
+        bottom: 0;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 42% 28%,
+          var(--autumn-forest-light) 0%,
+          var(--autumn-forest-mid) 52%,
+          var(--autumn-forest-dark) 100%
+        );
+        filter: blur(1px);
+      }
+
+      .autumn-village-section .autumn-fm-1 { left: 0px; width: 120px; height: 68px; }
+      .autumn-village-section .autumn-fm-2 { left: 95px; width: 160px; height: 94px; }
+      .autumn-village-section .autumn-fm-3 { left: 215px; width: 165px; height: 112px; }
+      .autumn-village-section .autumn-fm-4 { left: 345px; width: 145px; height: 84px; }
+      .autumn-village-section .autumn-fm-5 { left: 455px; width: 185px; height: 126px; }
+      .autumn-village-section .autumn-fm-6 { left: 605px; width: 185px; height: 132px; }
+      .autumn-village-section .autumn-fm-7 { left: 735px; width: 175px; height: 146px; }
+      .autumn-village-section .autumn-fm-8 { left: 865px; width: 155px; height: 108px; }
+
+      .autumn-village-section .autumn-far-bank {
+        position: absolute;
+        top: 226px;
+        left: -20px;
+        width: 1000px;
+        height: 64px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-bank-lime) 0%,
+          var(--autumn-bank-green) 42%,
+          var(--autumn-bank-deep) 100%
+        );
+        border-bottom: 2px solid var(--autumn-outline-color);
+        clip-path: polygon(
+          0% 24%,
+          16% 18%,
+          34% 26%,
+          52% 16%,
+          74% 12%,
+          92% 6%,
+          100% 10%,
+          100% 100%,
+          0% 100%
+        );
+        z-index: 4;
+      }
+
+      /* ==================== TWO CONNECTED WHITE COTTAGES (RIGHT BANK) ==================== */
+      .autumn-village-section .autumn-cottages {
+        position: absolute;
+        top: 166px;
+        left: 568px;
+        width: 348px;
+        height: 98px;
+        z-index: 5;
+      }
+
+      /* Left Rear Cottage */
+      .autumn-village-section .autumn-hut-left {
+        position: absolute;
+        top: 2px;
+        left: 0;
+        width: 156px;
+        height: 78px;
+        filter: drop-shadow(1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(-1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(0 1.5px 0 var(--autumn-outline-color))
+          drop-shadow(0 -1.5px 0 var(--autumn-outline-color));
+      }
+
+      .autumn-village-section .autumn-hl-roof-front {
+        position: absolute;
+        top: 2px;
+        left: 0;
+        width: 72px;
+        height: 36px;
+        background: linear-gradient(
+          to bottom,
+          #ffab40,
+          var(--autumn-hut-roof-mid)
+        );
+        clip-path: polygon(
+          46% 0%,
+          100% 100%,
+          82% 100%,
+          46% 24%,
+          14% 100%,
+          0% 100%
+        );
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-hl-roof-side {
+        position: absolute;
+        top: 2px;
+        left: 33px;
+        width: 118px;
+        height: 36px;
+        background: linear-gradient(
+          135deg,
+          var(--autumn-hut-roof-top),
+          var(--autumn-hut-roof-mid) 58%,
+          var(--autumn-hut-roof-red) 100%
+        );
+        clip-path: polygon(0% 0%, 74% 8%, 100% 98%, 32% 100%);
+        z-index: 2;
+      }
+
+      .autumn-village-section .autumn-hl-wall-front {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 56px;
+        height: 58px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-hut-wall-light),
+          var(--autumn-hut-wall-shadow)
+        );
+        clip-path: polygon(42% 0%, 100% 48%, 100% 100%, 0% 96%, 0% 46%);
+      }
+
+      .autumn-village-section .autumn-hl-wall-side {
+        position: absolute;
+        top: 34px;
+        left: 66px;
+        width: 78px;
+        height: 34px;
+        background-color: var(--autumn-hut-wall-light);
+      }
+
+      .autumn-village-section .autumn-hl-door {
+        position: absolute;
+        top: 38px;
+        left: 28px;
+        width: 16px;
+        height: 28px;
+        background-color: #0b1114;
+        border-radius: 3px 3px 0 0;
+      }
+
+      /* Main Front Cottage */
+      .autumn-village-section .autumn-hut-main {
+        position: absolute;
+        top: 0;
+        left: 96px;
+        width: 248px;
+        height: 92px;
+        z-index: 4;
+        filter: drop-shadow(1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(-1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(0 1.5px 0 var(--autumn-outline-color))
+          drop-shadow(0 -1.5px 0 var(--autumn-outline-color));
+      }
+
+      .autumn-village-section .autumn-hm-roof-front {
+        position: absolute;
+        top: 2px;
+        left: 0;
+        width: 104px;
+        height: 46px;
+        background: linear-gradient(
+          to bottom,
+          #ffab40,
+          var(--autumn-hut-roof-mid)
+        );
+        clip-path: polygon(
+          52% 0%,
+          100% 100%,
+          84% 100%,
+          52% 20%,
+          16% 96%,
+          0% 96%
+        );
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-hm-roof-side {
+        position: absolute;
+        top: 2px;
+        left: 54px;
+        width: 192px;
+        height: 48px;
+        background: linear-gradient(
+          145deg,
+          var(--autumn-hut-roof-top) 0%,
+          var(--autumn-hut-roof-mid) 56%,
+          var(--autumn-hut-roof-red) 100%
+        );
+        clip-path: polygon(0% 0%, 66% 12%, 100% 98%, 26% 96%);
+        z-index: 2;
+      }
+
+      .autumn-village-section .autumn-hm-wall-front {
+        position: absolute;
+        top: 10px;
+        left: 16px;
+        width: 82px;
+        height: 74px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-hut-wall-light) 35%,
+          var(--autumn-hut-wall-shadow) 100%
+        );
+        clip-path: polygon(46% 0%, 100% 48%, 100% 100%, 0% 94%, 0% 46%);
+      }
+
+      .autumn-village-section .autumn-hm-wall-side {
+        position: absolute;
+        top: 44px;
+        left: 98px;
+        width: 132px;
+        height: 42px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-hut-wall-light),
+          var(--autumn-hut-wall-shadow)
+        );
+        clip-path: polygon(0% 4%, 100% 6%, 98% 92%, 0% 96%);
+      }
+
+      .autumn-village-section .autumn-hm-door {
+        position: absolute;
+        top: 44px;
+        left: 44px;
+        width: 24px;
+        height: 38px;
+        background-color: #0b1114;
+        border-radius: 5px 5px 0 0;
+      }
+
+      .autumn-village-section .autumn-hm-win {
+        position: absolute;
+        top: 52px;
+        left: 152px;
+        width: 34px;
+        height: 15px;
+        background-color: #0b1114;
+        border-radius: 2px;
+      }
+
+      /* ==================== BRIGHT BLUE AUTUMN RIVER ==================== */
+      .autumn-village-section .autumn-river {
+        position: absolute;
+        top: 266px;
+        left: 0;
+        width: 960px;
+        height: 196px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-water-top) 0%,
+          var(--autumn-water-mid) 52%,
+          var(--autumn-water-deep) 100%
+        );
+        z-index: 4;
+        overflow: hidden;
+      }
+
+      .autumn-village-section .autumn-river-sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          118deg,
+          transparent 18%,
+          rgba(225, 245, 254, 0.35) 42%,
+          rgba(255, 255, 255, 0.25) 50%,
+          transparent 74%
+        );
+        background-size: 200% 200%;
+        animation: autumn-waterShimmer 8s ease-in-out infinite;
+      }
+
+      /* ==================== COVERED BOAT & BOATMAN (MAJHI) ==================== */
+      .autumn-village-section .autumn-boat-group {
+        position: absolute;
+        top: 208px;
+        left: 398px;
+        width: 405px;
+        height: 126px;
+        z-index: 6;
+        transform-origin: center 80%;
+        animation: autumn-boatRock 5.2s ease-in-out infinite;
+      }
+
+      .autumn-village-section .autumn-majhi {
+        position: absolute;
+        top: 2px;
+        left: 8px;
+        width: 112px;
+        height: 76px;
+        z-index: 1;
+      }
+
+      .autumn-village-section .autumn-mj-head {
+        position: absolute;
+        top: 4px;
+        left: 34px;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        background-color: var(--autumn-skin);
+        border: 1.5px solid var(--autumn-outline-color);
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-mj-head::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        width: 18px;
+        height: 15px;
+        background-color: #0b1114;
+        border-radius: 50%;
+      }
+
+      .autumn-village-section .autumn-mj-shirt {
+        position: absolute;
+        top: 22px;
+        left: 16px;
+        width: 34px;
+        height: 28px;
+        background: linear-gradient(135deg, #ffa726, var(--autumn-shirt-orange));
+        border: 1.5px solid var(--autumn-outline-color);
+        border-radius: 14px 10px 4px 6px;
+        transform: rotate(-14deg);
+        z-index: 2;
+      }
+
+      .autumn-village-section .autumn-mj-lungi {
+        position: absolute;
+        top: 42px;
+        left: 6px;
+        width: 48px;
+        height: 24px;
+        background:
+          repeating-linear-gradient(
+            165deg,
+            transparent 0px,
+            transparent 6px,
+            rgba(84, 110, 122, 0.45) 6px,
+            rgba(84, 110, 122, 0.45) 8px
+          ),
+          linear-gradient(to bottom, #ffffff, var(--autumn-lungi-light));
+        border: 1.5px solid var(--autumn-outline-color);
+        border-radius: 8px 12px 4px 4px;
+        z-index: 2;
+      }
+
+      .autumn-village-section .autumn-mj-arm {
+        position: absolute;
+        top: 30px;
+        left: 36px;
+        width: 34px;
+        height: 9px;
+        background: linear-gradient(
+          to right,
+          var(--autumn-shirt-orange) 40%,
+          var(--autumn-skin) 40%
+        );
+        border: 1.5px solid var(--autumn-outline-color);
+        border-radius: 5px;
+        transform: rotate(10deg);
+        z-index: 3;
+      }
+
+      .autumn-village-section .autumn-mj-pole {
+        position: absolute;
+        top: 26px;
+        left: 52px;
+        width: 68px;
+        height: 3.5px;
+        background: linear-gradient(to right, #3e2723, #6d4c41);
+        border-radius: 2px;
+        transform-origin: 18px center;
+        animation: autumn-poleRow 5.2s ease-in-out infinite;
+        z-index: 2;
+      }
+
+      .autumn-village-section .autumn-boat-canopy {
+        position: absolute;
+        top: 8px;
+        left: 126px;
+        width: 192px;
+        height: 76px;
+        z-index: 2;
+        filter: drop-shadow(1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(-1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(0 1.5px 0 var(--autumn-outline-color))
+          drop-shadow(0 -1.5px 0 var(--autumn-outline-color));
+      }
+
+      .autumn-village-section .autumn-bc-body {
+        position: absolute;
+        top: 4px;
+        left: 26px;
+        width: 158px;
+        height: 68px;
+        background: linear-gradient(
+          168deg,
+          var(--autumn-canopy-light) 0%,
+          var(--autumn-canopy-mid) 52%,
+          var(--autumn-canopy-dark) 100%
+        );
+        clip-path: polygon(
+          0% 4%,
+          66% 0%,
+          86% 24%,
+          100% 94%,
+          24% 98%,
+          0% 92%
+        );
+        border-radius: 18px 46px 8px 8px;
+      }
+
+      .autumn-village-section .autumn-bc-front {
+        position: absolute;
+        top: 4px;
+        left: 2px;
+        width: 54px;
+        height: 68px;
+        background: linear-gradient(
+          135deg,
+          #fff3e0 0%,
+          #f5b971 58%,
+          #c68642 100%
+        );
+        border: 2px solid var(--autumn-outline-color);
+        border-radius: 52% 48% 12% 16% / 58% 58% 14% 16%;
+      }
+
+      .autumn-village-section .autumn-boat-hull-wrap {
+        position: absolute;
+        top: 48px;
+        left: 0;
+        width: 392px;
+        height: 66px;
+        z-index: 3;
+        filter: drop-shadow(1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(-1.5px 0 0 var(--autumn-outline-color))
+          drop-shadow(0 1.5px 0 var(--autumn-outline-color))
+          drop-shadow(0 -1.5px 0 var(--autumn-outline-color));
+      }
+
+      .autumn-village-section .autumn-boat-rim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, #e53935, var(--autumn-boat-rim));
+        clip-path: polygon(
+          0% 10%,
+          20% 34%,
+          48% 42%,
+          76% 36%,
+          100% 14%,
+          92% 48%,
+          72% 62%,
+          34% 64%,
+          10% 48%
+        );
+      }
+
+      .autumn-village-section .autumn-boat-bottom {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          #263238,
+          var(--autumn-boat-hull)
+        );
+        clip-path: polygon(
+          8% 44%,
+          34% 60%,
+          72% 58%,
+          94% 44%,
+          84% 78%,
+          60% 94%,
+          24% 90%,
+          12% 68%
+        );
+      }
+
+      /* ==================== FOREGROUND GRASS BED & WHITE KASHPHOOL PLUMES ==================== */
+      .autumn-village-section .autumn-fg-grass {
+        position: absolute;
+        bottom: -8px;
+        left: -20px;
+        width: 1000px;
+        height: 152px;
+        background: linear-gradient(
+          to bottom,
+          var(--autumn-grass-bright) 0%,
+          var(--autumn-grass-mid) 36%,
+          var(--autumn-grass-dark) 100%
+        );
+        clip-path: polygon(
+          0% 24%, 4% 8%, 7% 28%, 11% 6%, 15% 26%, 19% 10%, 24% 28%, 29% 12%,
+          34% 26%, 39% 14%, 45% 30%, 51% 14%, 57% 28%, 63% 12%, 69% 28%, 75% 10%,
+          81% 26%, 87% 8%, 93% 26%, 98% 12%, 100% 24%, 100% 100%, 0% 100%
+        );
+        z-index: 9;
+        transform-origin: bottom center;
+        animation: autumn-grassSway 4.8s ease-in-out infinite;
+      }
+
+      .autumn-village-section .autumn-kash-field {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        pointer-events: none;
+      }
+
+      .autumn-village-section .autumn-kash {
+        position: absolute;
+        width: 58px;
+        height: 145px;
+        transform-origin: bottom center;
+        animation: autumn-kashSway 4.2s ease-in-out infinite;
+      }
+
+      .autumn-village-section .autumn-kash-stem {
+        position: absolute;
+        bottom: 0;
+        left: 16px;
+        width: 3px;
+        height: 76px;
+        background: linear-gradient(to top, #1b5e20, #689f38);
+        transform: rotate(10deg);
+        transform-origin: bottom center;
+      }
+
+      .autumn-village-section .autumn-kash-plume {
+        position: absolute;
+        top: 0;
+        left: 14px;
+        width: 42px;
+        height: 92px;
+        background: linear-gradient(
+          135deg,
+          var(--autumn-kash-white) 35%,
+          var(--autumn-kash-tint) 100%
+        );
+        clip-path: polygon(
+          96% 0%,
+          68% 18%,
+          38% 42%,
+          16% 68%,
+          6% 92%,
+          14% 100%,
+          36% 88%,
+          60% 66%,
+          76% 40%,
+          88% 18%
+        );
+        filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.75));
+      }
+
+      .autumn-village-section .autumn-k-1  { top: 312px; left: -6px;  transform: scale(0.95); animation-delay: -0.2s; }
+      .autumn-village-section .autumn-k-2  { top: 282px; left: 54px;  transform: scale(1.04); animation-delay: -0.9s; }
+      .autumn-village-section .autumn-k-3  { top: 344px; left: 26px;  transform: scale(0.92); animation-delay: -1.5s; z-index: 10; }
+      .autumn-village-section .autumn-k-4  { top: 320px; left: 96px;  transform: scale(0.98); animation-delay: -2.1s; z-index: 10; }
+      .autumn-village-section .autumn-k-5  { top: 286px; left: 156px; transform: scale(1.02); animation-delay: -0.5s; }
+      .autumn-village-section .autumn-k-6  { top: 348px; left: 142px; transform: scale(0.94); animation-delay: -1.8s; z-index: 10; }
+      .autumn-village-section .autumn-k-7  { top: 368px; left: 198px; transform: scale(0.96); animation-delay: -2.7s; z-index: 10; }
+      .autumn-village-section .autumn-k-8  { top: 294px; left: 248px; transform: scale(0.95); animation-delay: -1.1s; }
+      .autumn-village-section .autumn-k-9  { top: 332px; left: 294px; transform: scale(0.98); animation-delay: -0.4s; z-index: 10; }
+      .autumn-village-section .autumn-k-10 { top: 298px; left: 348px; transform: scale(0.88); animation-delay: -2.3s; }
+      .autumn-village-section .autumn-k-11 { top: 356px; left: 368px; transform: scale(0.92); animation-delay: -1.3s; z-index: 10; }
+      .autumn-village-section .autumn-k-12 { top: 338px; left: 432px; transform: scale(0.95); animation-delay: -3.0s; z-index: 10; }
+      .autumn-village-section .autumn-k-13 { top: 366px; left: 492px; transform: scale(0.90); animation-delay: -0.7s; z-index: 10; }
+      .autumn-village-section .autumn-k-14 { top: 336px; left: 552px; transform: scale(0.94); animation-delay: -2.0s; z-index: 10; }
+      .autumn-village-section .autumn-k-15 { top: 362px; left: 616px; transform: scale(0.88); animation-delay: -1.6s; z-index: 10; }
+      .autumn-village-section .autumn-k-16 { top: 348px; left: 678px; transform: scale(0.95); animation-delay: -2.8s; z-index: 10; }
+      .autumn-village-section .autumn-k-17 { top: 330px; left: 742px; transform: scale(0.98); animation-delay: -0.3s; z-index: 10; }
+      .autumn-village-section .autumn-k-18 { top: 320px; left: 814px; transform: scale(1.02); animation-delay: -1.9s; z-index: 10; }
+      .autumn-village-section .autumn-k-19 { top: 304px; left: 884px; transform: scale(1.04); animation-delay: -1.0s; z-index: 10; }
+    </style>
+
+    <!-- Pure CSS toggle checkbox (unique ID) -->
+    <input type="checkbox" id="autumn-scene-toggle" class="autumn-scene-toggle" />
+
+    <!-- Floating button shown when hero card is minimized -->
+    <label for="autumn-scene-toggle" class="autumn-restore-chip">
+      Minimize Scenery
+    </label>
+
+    <!-- Foreground Layer: Hero Card Info -->
+    <div class="autumn-hero-content mx-auto">
+      <span class="autumn-hero-badge">Sharat Riverfront</span>
+      <h1 class="autumn-hero-title">Breeze Over Kashphool</h1>
+      <p class="autumn-hero-description">
+        A vibrant Bengal autumn day in pure HTML &amp; CSS — towering white
+        clouds, swaying kashphool catkins along the riverbank, bright cottages,
+        and a crimson-rimmed boat gliding across blue water.
+      </p>
+      <div class="autumn-hero-actions">
+        <a href="#" class="autumn-btn autumn-btn-primary">Explore the Village</a>
+        <label for="autumn-scene-toggle" class="autumn-btn autumn-btn-secondary">
+          Learn More
+        </label>
+      </div>
+    </div>
+
+    <!-- Background Layer: Animated Autumn Scenery -->
+    <div class="autumn-scenery-layer" aria-hidden="true">
+      <div class="autumn-scenery-frame mx-auto">
+        <div class="autumn-scene-canvas">
+          <!-- Billowing White Cumulus Clouds -->
+          <div class="autumn-clouds">
+            <div class="autumn-cloud-puff autumn-cp-1"></div>
+            <div class="autumn-cloud-puff autumn-cp-2"></div>
+            <div class="autumn-cloud-puff autumn-cp-3"></div>
+            <div class="autumn-cloud-puff autumn-cp-4"></div>
+            <div class="autumn-cloud-puff autumn-cp-5"></div>
+            <div class="autumn-cloud-puff autumn-cp-6"></div>
+            <div class="autumn-cloud-puff autumn-cp-7"></div>
+            <div class="autumn-cloud-puff autumn-cp-8"></div>
+            <div class="autumn-cloud-puff autumn-cp-9"></div>
+          </div>
+
+          <!-- Distant Slender Palm Trees -->
+          <div class="autumn-distant-palm autumn-dp-left">
+            <div class="autumn-dp-stem"></div>
+            <div class="autumn-dp-top">
+              <div class="autumn-dp-leaf autumn-dpl-1"></div>
+              <div class="autumn-dp-leaf autumn-dpl-2"></div>
+              <div class="autumn-dp-leaf autumn-dpl-3"></div>
+              <div class="autumn-dp-leaf autumn-dpl-4"></div>
+              <div class="autumn-dp-leaf autumn-dpl-5"></div>
+              <div class="autumn-dp-leaf autumn-dpl-6"></div>
+            </div>
+          </div>
+
+          <div class="autumn-distant-palm autumn-dp-mid">
+            <div class="autumn-dp-stem"></div>
+            <div class="autumn-dp-top">
+              <div class="autumn-dp-leaf autumn-dpl-1"></div>
+              <div class="autumn-dp-leaf autumn-dpl-2"></div>
+              <div class="autumn-dp-leaf autumn-dpl-3"></div>
+              <div class="autumn-dp-leaf autumn-dpl-4"></div>
+              <div class="autumn-dp-leaf autumn-dpl-5"></div>
+              <div class="autumn-dp-leaf autumn-dpl-6"></div>
+            </div>
+          </div>
+
+          <div class="autumn-distant-palm autumn-dp-right">
+            <div class="autumn-dp-stem"></div>
+            <div class="autumn-dp-top">
+              <div class="autumn-dp-leaf autumn-dpl-1"></div>
+              <div class="autumn-dp-leaf autumn-dpl-2"></div>
+              <div class="autumn-dp-leaf autumn-dpl-3"></div>
+              <div class="autumn-dp-leaf autumn-dpl-4"></div>
+              <div class="autumn-dp-leaf autumn-dpl-5"></div>
+              <div class="autumn-dp-leaf autumn-dpl-6"></div>
+            </div>
+          </div>
+
+          <!-- Teal Forest & Green Far Riverbank -->
+          <div class="autumn-forest">
+            <div class="autumn-f-mound autumn-fm-1"></div>
+            <div class="autumn-f-mound autumn-fm-2"></div>
+            <div class="autumn-f-mound autumn-fm-3"></div>
+            <div class="autumn-f-mound autumn-fm-4"></div>
+            <div class="autumn-f-mound autumn-fm-5"></div>
+            <div class="autumn-f-mound autumn-fm-6"></div>
+            <div class="autumn-f-mound autumn-fm-7"></div>
+            <div class="autumn-f-mound autumn-fm-8"></div>
+          </div>
+          <div class="autumn-far-bank"></div>
+
+          <!-- Two Connected White Cottages with Orange-Red Roofs -->
+          <div class="autumn-cottages">
+            <div class="autumn-hut-left">
+              <div class="autumn-hl-roof-side"></div>
+              <div class="autumn-hl-roof-front"></div>
+              <div class="autumn-hl-wall-front"></div>
+              <div class="autumn-hl-wall-side"></div>
+              <div class="autumn-hl-door"></div>
+            </div>
+            <div class="autumn-hut-main">
+              <div class="autumn-hm-roof-side"></div>
+              <div class="autumn-hm-roof-front"></div>
+              <div class="autumn-hm-wall-front"></div>
+              <div class="autumn-hm-wall-side"></div>
+              <div class="autumn-hm-door"></div>
+              <div class="autumn-hm-win"></div>
+            </div>
+          </div>
+
+          <!-- Bright Blue Autumn River -->
+          <div class="autumn-river">
+            <div class="autumn-river-sheen"></div>
+          </div>
+
+          <!-- Covered Boat & Boatman -->
+          <div class="autumn-boat-group">
+            <div class="autumn-majhi">
+              <div class="autumn-mj-head"></div>
+              <div class="autumn-mj-pole"></div>
+              <div class="autumn-mj-arm"></div>
+              <div class="autumn-mj-shirt"></div>
+              <div class="autumn-mj-lungi"></div>
+            </div>
+            <div class="autumn-boat-canopy">
+              <div class="autumn-bc-body"></div>
+              <div class="autumn-bc-front"></div>
+            </div>
+            <div class="autumn-boat-hull-wrap">
+              <div class="autumn-boat-rim"></div>
+              <div class="autumn-boat-bottom"></div>
+            </div>
+          </div>
+
+          <!-- Swaying White Kashphool Plumes & Foreground Grass -->
+          <div class="autumn-kash-field">
+            <div class="autumn-kash autumn-k-1"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-2"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-3"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-4"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-5"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-6"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-7"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-8"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-9"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-10"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-11"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-12"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-13"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-14"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-15"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-16"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-17"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-18"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+            <div class="autumn-kash autumn-k-19"><div class="autumn-kash-stem"></div><div class="autumn-kash-plume"></div></div>
+          </div>
+          <div class="autumn-fg-grass"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
