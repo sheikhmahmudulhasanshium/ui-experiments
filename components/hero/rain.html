@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stormy Village Hero Section</title>
+    <style>
+        :root {
+            /* Sky & Storm */
+            --sky-top: #263238;
+            --sky-mid: #607d8b;
+            --sky-horizon: #eceff1;
+            --cloud-dark: #1c262b;
+            --cloud-mid: #37474f;
+            --lightning-color: #ffffff;
+            --rain-color: rgba(255, 255, 255, 0.78);
+
+            /* Landscape & Foliage */
+            --grass-bright: #9ccc65;
+            --grass-mid: #558b2f;
+            --grass-dark: #2e7d32;
+            --bush-orange: #ef6c00;
+            --bank-sand-light: #e6c28c;
+            --bank-sand-mid: #c89d66;
+            --bank-sand-dark: #8d6334;
+
+            /* Houses */
+            --fg-roof-light: #ff7000;
+            --fg-roof-dark: #d84315;
+            --fg-wall-light: #ffffff;
+            --fg-wall-mid: #cfd8dc;
+            --fg-wall-shadow: #90a4ae;
+            --bg-roof-color: #e53935;
+            --bg-roof-side: #b71c1c;
+            --bg-wall-color: #ffe0b2;
+            --bg-wall-side: #d7ccc8;
+            --door-color: #1c262b;
+            --window-color: #ffe082;
+
+            /* Trees */
+            --palm-color: #11171a;
+            --vibrant-lime: #9cff00;
+            --vibrant-green: #00c853;
+            --vibrant-teal: #0091ea;
+            --vibrant-blue: #0d47a1;
+            --trunk-light: #d7ccc8;
+            --trunk-shadow: #8d6e63;
+
+            /* Water & Boat */
+            --water-mist: #e1f5fe;
+            --water-light: #29b6f6;
+            --water-mid: #0288d1;
+            --water-deep: #01579b;
+            --boat-hull: #151c20;
+            --boat-hull-mid: #263238;
+            --boat-deck: #d7ccc8;
+            --canopy-light: #e6a15c;
+            --canopy-dark: #8d5524;
+            --canopy-inside: #b0bec5;
+
+            /* Outlines & UI */
+            --outline-color: #10181c;
+            --hero-title-color: #102a43;
+            --hero-text-color: #243b53;
+            --hero-accent: #d84315;
+            --width: 100%;
+            --height: 100vh;
+            --scene-scale: 0.32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            background-color: transparent;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* ==================== COMBINED HERO SECTION (ALL SCREENS) ==================== */
+        .village-section {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: var(--width);
+            min-height: var(--height);
+            background-color: transparent;
+            overflow: hidden;
+            padding: 16px;
+        }
+
+        .scene-toggle {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .restore-chip {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 30;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--hero-title-color);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(16, 42, 67, 0.16);
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(16, 42, 67, 0.14);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .restore-chip:hover {
+            background: #ffffff;
+        }
+
+        .scene-toggle:checked ~ .restore-chip {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* ==================== FOREGROUND HERO CONTENT ==================== */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 268px;
+            text-align: center;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 8px 24px rgba(16, 42, 67, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .scene-toggle:checked ~ .hero-content {
+            opacity: 0;
+            transform: scale(0.9) translateY(-10px);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            margin-bottom: 4px;
+            font-size: 0.56rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--hero-accent);
+            background-color: rgba(255, 112, 0, 0.16);
+            border-radius: 999px;
+        }
+
+        .hero-title {
+            font-size: 0.96rem;
+            line-height: 1.15;
+            font-weight: 800;
+            color: var(--hero-title-color);
+            margin-bottom: 4px;
+        }
+
+        .hero-description {
+            font-size: 0.66rem;
+            line-height: 1.38;
+            color: var(--hero-text-color);
+            margin-bottom: 8px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 5px 10px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--fg-roof-light);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(216, 67, 21, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--hero-title-color);
+            border: 1.5px solid rgba(16, 42, 67, 0.18);
+        }
+
+        /* ==================== BACKGROUND SCENERY LAYER ==================== */
+        .scenery-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .scenery-frame {
+            position: relative;
+            width: calc(960px * var(--scene-scale));
+            height: calc(540px * var(--scene-scale));
+            flex-shrink: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+            transition: width 0.25s ease, height 0.25s ease;
+        }
+
+        .container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 960px;
+            height: 540px;
+            background: linear-gradient(
+                to bottom,
+                var(--sky-top) 0%,
+                #455a64 18%,
+                #90a4ae 34%,
+                var(--sky-horizon) 48%
+            );
+            overflow: hidden;
+            transform: scale(var(--scene-scale));
+            transform-origin: top left;
+            transition: transform 0.25s ease;
+        }
+
+        /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+        @media (min-width: 420px) {
+            :root { --scene-scale: 0.42; }
+            .hero-content { max-width: 310px; padding: 12px 14px; }
+            .hero-title { font-size: 1.12rem; }
+            .hero-description { font-size: 0.74rem; }
+        }
+
+        @media (min-width: 576px) {
+            :root { --scene-scale: 0.56; }
+            .hero-content { max-width: 380px; padding: 15px 20px; border-radius: 14px; }
+            .hero-badge { font-size: 0.65rem; padding: 3px 10px; margin-bottom: 6px; }
+            .hero-title { font-size: 1.4rem; margin-bottom: 6px; }
+            .hero-description { font-size: 0.82rem; line-height: 1.45; margin-bottom: 12px; }
+            .hero-actions { gap: 8px; }
+            .btn { padding: 7px 14px; font-size: 0.78rem; border-radius: 8px; }
+        }
+
+        @media (min-width: 768px) {
+            :root { --scene-scale: 0.76; }
+            .hero-content { max-width: 450px; padding: 20px 26px; border-radius: 16px; }
+            .hero-badge { font-size: 0.72rem; padding: 4px 12px; margin-bottom: 8px; }
+            .hero-title { font-size: 1.9rem; margin-bottom: 8px; }
+            .hero-description { font-size: 0.92rem; line-height: 1.55; margin-bottom: 15px; }
+            .hero-actions { gap: 10px; }
+            .btn { padding: 9px 18px; font-size: 0.86rem; border-radius: 10px; }
+        }
+
+        @media (min-width: 1024px) {
+            :root { --scene-scale: 1; }
+            .hero-content { max-width: 540px; padding: 28px 34px; }
+            .hero-badge { font-size: 0.76rem; margin-bottom: 12px; }
+            .hero-title { font-size: 2.55rem; margin-bottom: 12px; }
+            .hero-description { font-size: 1.05rem; margin-bottom: 20px; }
+            .btn { padding: 11px 22px; font-size: 0.92rem; }
+        }
+
+        /* ==================== KEYFRAMES ==================== */
+        @keyframes stormCloudRoll {
+            0%, 100% { transform: translateX(0px) scale(1); }
+            50% { transform: translateX(14px) scale(1.03); }
+        }
+
+        @keyframes skyFlash {
+            0%, 84%, 88%, 92%, 100% { opacity: 0; }
+            85% { opacity: 0.32; }
+            89% { opacity: 0.18; }
+        }
+
+        @keyframes lightningStrike {
+            0%, 82%, 86%, 90%, 100% { opacity: 0.22; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3)); }
+            84% { opacity: 1; filter: drop-shadow(0 0 10px #ffffff); }
+            88% { opacity: 0.95; filter: drop-shadow(0 0 8px #e1f5fe); }
+        }
+
+        @keyframes rainFall {
+            0% { transform: translate(0px, 0px); }
+            100% { transform: translate(-180px, 320px); }
+        }
+
+        @keyframes palmSway {
+            0%, 100% { transform: rotate(0deg); }
+            35% { transform: rotate(4.5deg); }
+            70% { transform: rotate(1.5deg); }
+        }
+
+        @keyframes treeWindSway {
+            0%, 100% { transform: rotate(0deg) skewX(0deg); }
+            50% { transform: rotate(2.2deg) skewX(1.5deg); }
+        }
+
+        @keyframes grassWind {
+            0%, 100% { transform: skewX(0deg); }
+            50% { transform: skewX(6deg); }
+        }
+
+        @keyframes waterShimmer {
+            0%, 100% { background-position: 0% 20%; opacity: 0.72; }
+            50% { background-position: 100% 80%; opacity: 0.95; }
+        }
+
+        @keyframes boatRock {
+            0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+            50% { transform: translateY(4px) rotate(1.4deg); }
+        }
+
+        @keyframes ripplePulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.05, 1.09); opacity: 0.55; }
+        }
+
+        @keyframes lanternGlow {
+            0%, 100% { filter: brightness(0.95); }
+            50% { filter: brightness(1.25); }
+        }
+
+        /* ==================== STORMY SKY, CLOUDS & LIGHTNING ==================== */
+        .storm-flash {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 46% 18%, #ffffff 0%, rgba(225, 245, 254, 0.25) 45%, transparent 75%);
+            z-index: 1;
+            animation: skyFlash 7s infinite;
+        }
+
+        .storm-ray {
+            position: absolute;
+            top: 30px;
+            left: 340px;
+            width: 340px;
+            height: 230px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.02) 0%,
+                rgba(255, 255, 255, 0.45) 45%,
+                rgba(236, 239, 241, 0.8) 100%
+            );
+            clip-path: polygon(62% 0%, 100% 0%, 42% 100%, 0% 100%);
+            filter: blur(8px);
+            z-index: 1;
+        }
+
+        .storm-clouds {
+            position: absolute;
+            top: -30px;
+            left: -40px;
+            width: 1040px;
+            height: 150px;
+            z-index: 2;
+            animation: stormCloudRoll 9s ease-in-out infinite;
+        }
+
+        .s-cloud {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(6px);
+        }
+
+        .sc-1 { top: -10px; left: 0px; width: 220px; height: 110px; background: radial-gradient(circle, var(--cloud-mid), var(--cloud-dark)); }
+        .sc-2 { top: -20px; left: 170px; width: 250px; height: 120px; background: radial-gradient(circle, #455a64, var(--cloud-dark)); }
+        .sc-3 { top: -15px; left: 370px; width: 240px; height: 105px; background: radial-gradient(circle, var(--cloud-mid), #263238); }
+        .sc-4 { top: -22px; left: 570px; width: 250px; height: 115px; background: radial-gradient(circle, #37474f, var(--cloud-dark)); }
+        .sc-5 { top: -10px; left: 770px; width: 260px; height: 120px; background: radial-gradient(circle, #263238, var(--cloud-dark)); }
+
+        /* Pure-CSS Jagged Lightning Bolts */
+        .lightning {
+            position: absolute;
+            z-index: 2;
+            animation: lightningStrike 7s infinite;
+        }
+
+        .lightning-1 {
+            top: 0;
+            left: 14px;
+            width: 155px;
+            height: 150px;
+            animation-delay: -1.5s;
+        }
+
+        .lightning-2 {
+            top: 0;
+            left: 365px;
+            width: 170px;
+            height: 160px;
+            animation-delay: 0s;
+        }
+
+        .lightning-3 {
+            top: 0;
+            left: 600px;
+            width: 150px;
+            height: 135px;
+            animation-delay: -3.8s;
+        }
+
+        .bolt-main,
+        .bolt-branch {
+            position: absolute;
+            inset: 0;
+            background-color: var(--lightning-color);
+        }
+
+        .lightning-1 .bolt-main {
+            clip-path: polygon(
+                52% 0%, 55% 0%, 46% 24%, 64% 38%, 40% 62%, 52% 78%, 22% 100%,
+                20% 99%, 47% 77%, 35% 62%, 59% 38%, 41% 24%
+            );
+        }
+
+        .lightning-1 .bolt-branch {
+            clip-path: polygon(
+                45% 24%, 47% 24%, 22% 48%, 8% 58%, 25% 47%
+            );
+        }
+
+        .lightning-2 .bolt-main {
+            clip-path: polygon(
+                24% 0%, 27% 0%, 42% 22%, 28% 40%, 48% 58%, 32% 82%, 14% 100%,
+                12% 99%, 28% 81%, 43% 58%, 23% 40%, 37% 22%
+            );
+        }
+
+        .lightning-2 .bolt-branch {
+            clip-path: polygon(
+                40% 22%, 42% 23%, 72% 44%, 86% 62%, 69% 46%
+            );
+        }
+
+        .lightning-3 .bolt-main {
+            clip-path: polygon(
+                62% 0%, 65% 0%, 48% 28%, 60% 48%, 35% 74%, 42% 96%, 39% 96%,
+                31% 73%, 55% 48%, 43% 28%
+            );
+        }
+
+        .lightning-3 .bolt-branch {
+            clip-path: polygon(
+                47% 28%, 49% 29%, 18% 52%, 10% 70%, 16% 51%
+            );
+        }
+
+        /* ==================== DISTANT HILLS, BUSHES & BACKGROUND HOUSE ==================== */
+        .distant-right-trees {
+            position: absolute;
+            top: 202px;
+            left: 418px;
+            width: 550px;
+            height: 44px;
+            z-index: 3;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .dr-bush {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+            background: linear-gradient(to bottom, #9ccc65, #558b2f);
+        }
+
+        .drb-1 { left: 26px; width: 58px; height: 18px; }
+        .drb-2 { left: 74px; width: 62px; height: 24px; }
+        .drb-3 { left: 125px; width: 56px; height: 32px; }
+        .drb-4 { left: 170px; width: 70px; height: 26px; }
+        .drb-5 { left: 230px; width: 64px; height: 28px; }
+
+        .distant-right-meadow {
+            position: absolute;
+            top: 238px;
+            left: 505px;
+            width: 240px;
+            height: 48px;
+            background: linear-gradient(to bottom, #aed581, #7cb342);
+            border-top: 2px solid var(--outline-color);
+            border-bottom: 2px solid var(--outline-color);
+            clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 42%);
+            z-index: 3;
+        }
+
+        /* Left Background Bushes & Grass */
+        .bg-left-bushes {
+            position: absolute;
+            top: 120px;
+            left: -25px;
+            width: 280px;
+            height: 125px;
+            z-index: 3;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .blb {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #aed581 0%, #558b2f 70%, #2e7d32 100%);
+        }
+
+        .blb-1 { left: 0px; width: 85px; height: 80px; top: 15px; }
+        .blb-2 { left: 55px; width: 92px; height: 92px; top: 4px; }
+        .blb-3 { left: 120px; width: 84px; height: 78px; top: 24px; }
+        .blb-4 { left: 165px; width: 72px; height: 64px; top: 44px; }
+        .blb-5 { left: 205px; width: 58px; height: 50px; top: 64px; }
+
+        .bg-left-hill {
+            position: absolute;
+            top: 205px;
+            left: -30px;
+            width: 295px;
+            height: 50px;
+            background: linear-gradient(to bottom, #c5e1a5, #7cb342);
+            border-top: 2px solid var(--outline-color);
+            border-bottom: 2px solid var(--outline-color);
+            clip-path: polygon(0% 0%, 82% 16%, 100% 56%, 94% 72%, 0% 90%);
+            z-index: 4;
+        }
+
+        .bg-orange-shrub {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ff9800, var(--bush-orange));
+            border: 1.5px solid var(--outline-color);
+            z-index: 4;
+        }
+
+        .bos-1 { top: 202px; left: 0px; width: 42px; height: 24px; }
+        .bos-2 { top: 206px; left: 138px; width: 48px; height: 22px; }
+        .bos-3 { top: 214px; left: 178px; width: 34px; height: 18px; }
+
+        /* Background House (Left) */
+        .house-bg {
+            position: absolute;
+            top: 162px;
+            left: 26px;
+            width: 132px;
+            height: 70px;
+            z-index: 5;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .house-bg .roof-front {
+            position: absolute;
+            top: 2px;
+            left: 0;
+            width: 56px;
+            height: 36px;
+            background-color: var(--bg-roof-color);
+            clip-path: polygon(52% 0%, 0% 100%, 100% 100%);
+            z-index: 3;
+        }
+
+        .house-bg .roof-side {
+            position: absolute;
+            top: 2px;
+            left: 28px;
+            width: 96px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--bg-roof-color), var(--bg-roof-side));
+            clip-path: polygon(0% 0%, 76% 10%, 100% 96%, 29% 100%);
+            z-index: 2;
+        }
+
+        .house-bg .wall-front {
+            position: absolute;
+            top: 37px;
+            left: 12px;
+            width: 40px;
+            height: 28px;
+            background-color: var(--bg-wall-color);
+        }
+
+        .house-bg .wall-side {
+            position: absolute;
+            top: 34px;
+            left: 52px;
+            width: 62px;
+            height: 31px;
+            background-color: var(--bg-wall-side);
+            clip-path: polygon(0% 10%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .house-bg .door {
+            position: absolute;
+            top: 46px;
+            left: 78px;
+            width: 12px;
+            height: 19px;
+            background-color: var(--door-color);
+        }
+
+        .house-bg .win-1 {
+            position: absolute;
+            top: 44px;
+            left: 24px;
+            width: 11px;
+            height: 10px;
+            background-color: var(--window-color);
+            border: 1.5px solid var(--outline-color);
+            animation: lanternGlow 3s ease-in-out infinite;
+        }
+
+        .house-bg .win-2 {
+            position: absolute;
+            top: 44px;
+            left: 58px;
+            width: 10px;
+            height: 9px;
+            background-color: var(--window-color);
+            border: 1.5px solid var(--outline-color);
+            animation: lanternGlow 3s ease-in-out -1.5s infinite;
+        }
+
+        /* ==================== WINDING BLUE RIVER ==================== */
+        .river {
+            position: absolute;
+            top: 238px;
+            left: 0;
+            width: 960px;
+            height: 302px;
+            background: linear-gradient(
+                to bottom,
+                #039be5 0%,
+                var(--water-mid) 35%,
+                var(--water-deep) 100%
+            );
+            border-top: 1.5px solid var(--outline-color);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .river-reflection {
+            position: absolute;
+            top: -10px;
+            left: 110px;
+            width: 390px;
+            height: 290px;
+            background: radial-gradient(
+                ellipse at 45% 42%,
+                rgba(225, 245, 254, 0.92) 0%,
+                rgba(179, 229, 252, 0.7) 35%,
+                rgba(41, 182, 246, 0.25) 70%,
+                transparent 100%
+            );
+            clip-path: polygon(35% 0%, 62% 0%, 82% 45%, 54% 92%, 10% 100%, 22% 56%);
+            filter: blur(8px);
+            animation: waterShimmer 6s ease-in-out infinite;
+        }
+
+        .river-rain-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(225, 245, 254, 0.55);
+            animation: ripplePulse 3.5s ease-in-out infinite;
+        }
+
+        .rrr-1 { top: 44px; left: 215px; width: 46px; height: 10px; }
+        .rrr-2 { top: 82px; left: 410px; width: 54px; height: 11px; animation-delay: -1.4s; }
+        .rrr-3 { top: 122px; left: 82px; width: 48px; height: 10px; animation-delay: -2.2s; }
+        .rrr-4 { top: 265px; left: 685px; width: 64px; height: 13px; animation-delay: -0.7s; }
+
+        /* Foreground Left Green Bank */
+        .left-fg-bank {
+            position: absolute;
+            top: 254px;
+            left: -25px;
+            width: 245px;
+            height: 98px;
+            background: linear-gradient(
+                145deg,
+                #c6ff00 0%,
+                var(--grass-bright) 38%,
+                var(--grass-mid) 82%,
+                #33691e 100%
+            );
+            border: 2px solid var(--outline-color);
+            border-radius: 0 55% 65% 0 / 0 38% 55% 0;
+            clip-path: polygon(0% 12%, 44% 12%, 74% 36%, 98% 48%, 74% 64%, 44% 84%, 0% 98%);
+            z-index: 5;
+        }
+
+        .left-bank-shrub {
+            position: absolute;
+            top: 246px;
+            left: -8px;
+            width: 118px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff8f00, #e65100);
+            border: 1.5px solid var(--outline-color);
+            border-radius: 40% 60% 35% 40%;
+            z-index: 6;
+        }
+
+        /* ==================== RIGHT MUDDY BANKS ==================== */
+        .right-mud-bank {
+            position: absolute;
+            top: 336px;
+            left: 488px;
+            width: 485px;
+            height: 205px;
+            z-index: 5;
+        }
+
+        .mud-mound {
+            position: absolute;
+            border: 2px solid var(--outline-color);
+        }
+
+        .mud-back {
+            top: 0;
+            left: 0;
+            width: 155px;
+            height: 82px;
+            background: linear-gradient(135deg, var(--bank-sand-light), var(--bank-sand-mid));
+            clip-path: polygon(58% 4%, 100% 12%, 100% 78%, 12% 86%, 0% 64%);
+        }
+
+        .mud-mid {
+            top: 46px;
+            left: 102px;
+            width: 225px;
+            height: 96px;
+            background: linear-gradient(155deg, var(--bank-sand-light) 0%, var(--bank-sand-mid) 55%, var(--bank-sand-dark) 100%);
+            clip-path: polygon(30% 12%, 88% 8%, 100% 34%, 46% 96%, 0% 68%);
+        }
+
+        .mud-front {
+            top: 72px;
+            left: 248px;
+            width: 235px;
+            height: 128px;
+            background: linear-gradient(145deg, #f3d5a5 0%, var(--bank-sand-mid) 55%, var(--bank-sand-dark) 100%);
+            clip-path: polygon(34% 8%, 98% 12%, 100% 98%, 55% 96%, 12% 76%, 0% 48%);
+        }
+
+        /* ==================== FOREGROUND RIGHT HOUSE, BUSHES & MULTI-TONE TREE ==================== */
+        .tree-vibrant {
+            position: absolute;
+            top: 2px;
+            left: 632px;
+            width: 295px;
+            height: 268px;
+            z-index: 5;
+        }
+
+        .tv-trunk-wrap {
+            position: absolute;
+            top: 162px;
+            left: 112px;
+            width: 72px;
+            height: 102px;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color));
+            z-index: 2;
+        }
+
+        .tv-trunk {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, var(--trunk-light), var(--trunk-shadow));
+            clip-path: polygon(
+                8% 0%, 24% 0%, 44% 38%, 62% 22%, 78% 2%, 86% 6%,
+                64% 44%, 66% 100%, 42% 100%, 40% 56%, 22% 24%
+            );
+        }
+
+        .tv-canopy {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 295px;
+            height: 205px;
+            transform-origin: 50% 92%;
+            animation: treeWindSway 4.8s ease-in-out infinite;
+            filter:
+                drop-shadow(2px 0 0 var(--outline-color))
+                drop-shadow(-2px 0 0 var(--outline-color))
+                drop-shadow(0 2px 0 var(--outline-color))
+                drop-shadow(0 -2px 0 var(--outline-color));
+            z-index: 3;
+        }
+
+        .tv-leaf-mass {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                122deg,
+                #d4ff00 0%,
+                var(--vibrant-lime) 18%,
+                var(--vibrant-green) 42%,
+                var(--vibrant-teal) 68%,
+                var(--vibrant-blue) 96%
+            );
+            clip-path: polygon(
+                44% 4%, 56% 10%, 62% 24%, 74% 18%, 82% 30%, 80% 44%, 92% 54%,
+                86% 74%, 70% 82%, 52% 84%, 34% 88%, 16% 82%, 8% 66%, 14% 52%,
+                10% 34%, 22% 22%, 34% 10%
+            );
+            border-radius: 45%;
+        }
+
+        .tv-blob {
+            position: absolute;
+            border-radius: 50%;
+            background: inherit;
+        }
+
+        .tvb-1 { top: 4px; left: 102px; width: 82px; height: 78px; background: linear-gradient(135deg, #c6ff00, #00e676); }
+        .tvb-2 { top: 44px; left: 42px; width: 92px; height: 86px; background: linear-gradient(135deg, #b2ff59, #00c853); }
+        .tvb-3 { top: 94px; left: 22px; width: 98px; height: 88px; background: linear-gradient(135deg, #00e676, #00b0ff); }
+        .tvb-4 { top: 36px; left: 162px; width: 92px; height: 88px; background: linear-gradient(135deg, #00c853, #0091ea); }
+        .tvb-5 { top: 88px; left: 174px; width: 102px; height: 92px; background: linear-gradient(135deg, #0091ea, var(--vibrant-blue)); }
+        .tvb-6 { top: 56px; left: 98px; width: 98px; height: 92px; background: linear-gradient(135deg, #00e676, #00b0ff); }
+
+        /* Foreground Right Bushes */
+        .fg-right-bushes {
+            position: absolute;
+            top: 152px;
+            left: 552px;
+            width: 420px;
+            height: 235px;
+            z-index: 6;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .frb {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #aeea00 0%, #00c853 55%, #00695c 100%);
+        }
+
+        .frb-1 { top: 28px; left: 254px; width: 120px; height: 95px; }
+        .frb-2 { top: 10px; left: 325px; width: 110px; height: 100px; }
+        .frb-3 { top: 45px; left: 105px; width: 115px; height: 95px; }
+        .frb-4 { top: 86px; left: 52px; width: 95px; height: 85px; }
+        .frb-5 { top: 132px; left: 25px; width: 88px; height: 76px; }
+        .frb-6 { top: 162px; left: 0px; width: 78px; height: 68px; }
+        .frb-7 { top: 88px; left: 335px; width: 102px; height: 96px; }
+
+        /* Foreground House (Right) */
+        .house-fg {
+            position: absolute;
+            top: 242px;
+            left: 626px;
+            width: 332px;
+            height: 185px;
+            z-index: 7;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+        }
+
+        .house-fg .roof,
+        .house-fg .walls {
+            position: absolute;
+            inset: 0;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .house-fg .roof {
+            z-index: 3;
+        }
+
+        .house-fg .roof-front-trim {
+            position: absolute;
+            top: 6px;
+            left: 2px;
+            width: 146px;
+            height: 92px;
+            background: linear-gradient(to bottom, #ff8f00, #e65100);
+            clip-path: polygon(52% 0%, 100% 100%, 84% 100%, 52% 20%, 18% 96%, 0% 92%);
+        }
+
+        .house-fg .roof-side {
+            position: absolute;
+            top: 6px;
+            left: 72px;
+            width: 260px;
+            height: 106px;
+            background: linear-gradient(150deg, var(--fg-roof-light) 0%, #e65100 58%, #bf360c 100%);
+            clip-path: polygon(0% 0%, 76% 4%, 100% 98%, 27% 92%);
+        }
+
+        .house-fg .walls {
+            z-index: 2;
+        }
+
+        .house-fg .wall-front {
+            position: absolute;
+            top: 22px;
+            left: 38px;
+            width: 142px;
+            height: 145px;
+            background: linear-gradient(to bottom, var(--fg-wall-light) 20%, var(--fg-wall-mid) 72%, var(--fg-wall-shadow) 100%);
+            clip-path: polygon(35% 0%, 74% 50%, 100% 52%, 100% 100%, 0% 88%, 0% 48%);
+        }
+
+        .house-fg .wall-side {
+            position: absolute;
+            top: 96px;
+            left: 180px;
+            width: 126px;
+            height: 76px;
+            background: linear-gradient(to right, #cfd8dc 0%, #eceff1 50%, #90a4ae 100%);
+            clip-path: polygon(0% 0%, 100% 6%, 98% 100%, 0% 94%);
+        }
+
+        .house-fg .fg-window {
+            position: absolute;
+            top: 102px;
+            left: 64px;
+            width: 52px;
+            height: 24px;
+            background: linear-gradient(to bottom, #ffe082, #ffb300);
+            border: 2px solid var(--outline-color);
+            transform: skewY(5deg);
+            z-index: 4;
+            animation: lanternGlow 3.2s ease-in-out infinite;
+        }
+
+        .house-fg .fg-window::before,
+        .house-fg .fg-window::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--outline-color);
+        }
+
+        .house-fg .fg-window::before { left: 32%; }
+        .house-fg .fg-window::after { left: 66%; }
+
+        .house-fg .fg-door {
+            position: absolute;
+            top: 122px;
+            left: 214px;
+            width: 30px;
+            height: 46px;
+            background: linear-gradient(to right, #000000 0%, #37474f 55%, #10181c 100%);
+            border: 2px solid var(--outline-color);
+            border-bottom: none;
+            z-index: 4;
+        }
+
+        /* ==================== TRADITIONAL COVERED RIVER BOAT ==================== */
+        .boat-scene {
+            position: absolute;
+            top: 344px;
+            left: 155px;
+            width: 465px;
+            height: 180px;
+            z-index: 8;
+        }
+
+        .water-splashes {
+            position: absolute;
+            top: 92px;
+            left: 0px;
+            width: 465px;
+            height: 84px;
+            z-index: 1;
+            animation: ripplePulse 3.6s ease-in-out infinite;
+        }
+
+        .splash-ring {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .sr-outer {
+            top: 6px;
+            left: 16px;
+            width: 432px;
+            height: 70px;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(225, 245, 254, 0.95) 45%,
+                rgba(129, 212, 250, 0.8) 72%,
+                rgba(255, 255, 255, 0.95) 86%,
+                transparent 100%
+            );
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .sr-inner {
+            top: 14px;
+            left: 52px;
+            width: 360px;
+            height: 46px;
+            background: radial-gradient(
+                ellipse at center,
+                #0277bd 40%,
+                rgba(41, 182, 246, 0.85) 75%,
+                rgba(255, 255, 255, 0.9) 95%
+            );
+        }
+
+        .boat-mooring-rope {
+            position: absolute;
+            top: 56px;
+            left: 416px;
+            width: 36px;
+            height: 22px;
+            border-bottom: 2px solid var(--outline-color);
+            border-radius: 0 0 60% 40%;
+            transform: rotate(-16deg);
+            z-index: 2;
+        }
+
+        .boat-stake {
+            position: absolute;
+            top: 40px;
+            left: 444px;
+            width: 8px;
+            height: 28px;
+            background: linear-gradient(to right, #5d4037, #263238);
+            border: 1.5px solid var(--outline-color);
+            border-radius: 2px;
+            transform: rotate(8deg);
+            z-index: 2;
+        }
+
+        .boat {
+            position: absolute;
+            top: 10px;
+            left: 34px;
+            width: 400px;
+            height: 132px;
+            z-index: 3;
+            transform-origin: center 75%;
+            animation: boatRock 4.5s ease-in-out infinite;
+        }
+
+        /* Boat Canopy (Chhoi) */
+        .boat-canopy {
+            position: absolute;
+            top: 0;
+            left: 124px;
+            width: 154px;
+            height: 92px;
+            z-index: 2;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .canopy-body {
+            position: absolute;
+            top: 2px;
+            left: 24px;
+            width: 126px;
+            height: 88px;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    transparent 22px,
+                    rgba(16, 24, 28, 0.72) 22px,
+                    rgba(16, 24, 28, 0.72) 24px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent 0px,
+                    transparent 18px,
+                    rgba(16, 24, 28, 0.72) 18px,
+                    rgba(16, 24, 28, 0.72) 20px
+                ),
+                linear-gradient(
+                    to bottom,
+                    #f3be7a 0%,
+                    var(--canopy-light) 42%,
+                    var(--canopy-dark) 100%
+                );
+            border-radius: 36px 52px 6px 6px / 48px 60px 6px 6px;
+        }
+
+        .canopy-front {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 46px;
+            height: 88px;
+            background: linear-gradient(135deg, #eceff1 0%, var(--canopy-inside) 55%, #78909c 100%);
+            border: 2px solid var(--outline-color);
+            border-radius: 50% 50% 6px 6px / 55% 55% 6px 6px;
+        }
+
+        /* Boat Hull & Interior Deck */
+        .boat-deck-wrap,
+        .boat-hull-wrap {
+            position: absolute;
+            inset: 0;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 1.5px 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .boat-deck-wrap {
+            z-index: 1;
+        }
+
+        .boat-deck {
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0px,
+                    transparent 34px,
+                    #3e2723 34px,
+                    #3e2723 38px
+                ),
+                linear-gradient(to bottom, #90a4ae 0%, var(--boat-deck) 55%, #8d6e63 100%);
+            clip-path: polygon(
+                0% 56%,
+                18% 48%,
+                82% 48%,
+                100% 58%,
+                50% 68%
+            );
+        }
+
+        .boat-hull-wrap {
+            z-index: 3;
+        }
+
+        .boat-hull {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                #455a64 0%,
+                var(--boat-hull-mid) 28%,
+                var(--boat-hull) 80%,
+                #000000 100%
+            );
+            clip-path: polygon(
+                0% 56%,
+                24% 64%,
+                50% 68%,
+                76% 64%,
+                100% 58%,
+                91% 76%,
+                76% 88%,
+                50% 94%,
+                24% 88%,
+                9% 76%
+            );
+        }
+
+        /* ==================== LEANING COCONUT PALM TREES ==================== */
+        .palm {
+            position: absolute;
+            z-index: 9;
+        }
+
+        .palm-1 {
+            top: 0px;
+            left: 16px;
+            width: 340px;
+            height: 525px;
+        }
+
+        .palm-2 {
+            top: 108px;
+            left: 22px;
+            width: 380px;
+            height: 425px;
+        }
+
+        .palm-trunk {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, #000000, var(--palm-color));
+        }
+
+        .palm-1 .palm-trunk {
+            clip-path: polygon(
+                7% 98%, 27% 72%, 47% 44%, 64% 15%,
+                67% 16%, 51% 45%, 32% 73%, 13% 98%
+            );
+        }
+
+        .palm-2 .palm-trunk {
+            clip-path: polygon(
+                10% 98%, 35% 74%, 58% 48%, 76% 22%,
+                78% 23%, 62% 49%, 40% 75%, 15% 98%
+            );
+        }
+
+        .palm-crown {
+            position: absolute;
+            width: 0;
+            height: 0;
+            animation: palmSway 4.2s ease-in-out infinite;
+        }
+
+        .palm-1 .palm-crown {
+            top: 82px;
+            left: 222px;
+        }
+
+        .palm-2 .palm-crown {
+            top: 96px;
+            left: 292px;
+            transform: scale(0.84);
+            animation-delay: -1.6s;
+        }
+
+        .frond {
+            position: absolute;
+            top: -8px;
+            left: -4px;
+            width: 112px;
+            height: 22px;
+            transform-origin: 4px 8px;
+            background: linear-gradient(to right, #000000, #1c262b);
+            clip-path: polygon(
+                0% 38%, 24% 8%, 55% 0%, 84% 18%, 100% 52%,
+                82% 42%, 62% 68%, 52% 44%, 34% 72%, 24% 46%, 6% 60%
+            );
+        }
+
+        .f-1 { transform: rotate(-162deg); }
+        .f-2 { transform: rotate(-126deg); }
+        .f-3 { transform: rotate(-88deg); width: 96px; }
+        .f-4 { transform: rotate(-42deg); width: 102px; }
+        .f-5 { transform: rotate(-6deg); width: 106px; }
+        .f-6 { transform: rotate(28deg); }
+        .f-7 { transform: rotate(64deg); }
+        .f-8 { transform: rotate(102deg); width: 98px; }
+        .f-9 { transform: rotate(138deg); width: 92px; }
+        .f-10 { transform: rotate(168deg); width: 98px; }
+
+        /* ==================== FOREGROUND GRASS TUFTS (BOTTOM LEFT) ==================== */
+        .fg-grass-corner {
+            position: absolute;
+            bottom: -4px;
+            left: -10px;
+            width: 215px;
+            height: 98px;
+            z-index: 10;
+            transform-origin: bottom left;
+            animation: grassWind 3.4s ease-in-out infinite;
+            filter:
+                drop-shadow(1.5px 0 0 var(--outline-color))
+                drop-shadow(-1.5px 0 0 var(--outline-color))
+                drop-shadow(0 -1.5px 0 var(--outline-color));
+        }
+
+        .fg-grass-blades {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #2e7d32 0%, #64dd17 65%, #aeea00 100%);
+            clip-path: polygon(
+                0% 100%, 0% 18%, 10% 55%, 16% 6%, 24% 52%, 34% 10%, 40% 58%,
+                52% 18%, 56% 64%, 72% 32%, 70% 72%, 88% 52%, 82% 82%, 100% 84%, 100% 100%
+            );
+        }
+
+        /* ==================== DIAGONAL STORM RAIN (PURE CSS) ==================== */
+        .rain-layer {
+            position: absolute;
+            inset: -320px -220px;
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        .rain-stream {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(118deg, transparent 49.4%, var(--rain-color) 49.8%, var(--rain-color) 50.2%, transparent 50.6%);
+            background-size: 135px 115px;
+            opacity: 0.55;
+            animation: rainFall 0.65s linear infinite;
+        }
+
+        .rain-stream-2 {
+            background-size: 175px 145px;
+            background-position: 45px 60px;
+            opacity: 0.42;
+            animation-duration: 0.52s;
+        }
+
+        .rain-streaks-hero {
+            position: absolute;
+            inset: -320px -180px;
+            animation: rainFall 0.48s linear infinite;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2.5px;
+            height: 46px;
+            background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.92) 55%, rgba(225, 245, 254, 0.25) 100%);
+            border-radius: 50%;
+            transform: rotate(29deg);
+        }
+
+        .d-1  { top: 340px; left: 260px; }
+        .d-2  { top: 370px; left: 520px; height: 54px; }
+        .d-3  { top: 325px; left: 740px; }
+        .d-4  { top: 410px; left: 960px; height: 52px; }
+        .d-5  { top: 470px; left: 360px; }
+        .d-6  { top: 520px; left: 640px; height: 56px; }
+        .d-7  { top: 495px; left: 890px; }
+        .d-8  { top: 580px; left: 240px; height: 50px; }
+        .d-9  { top: 610px; left: 480px; }
+        .d-10 { top: 640px; left: 780px; height: 54px; }
+        .d-11 { top: 680px; left: 1040px; }
+        .d-12 { top: 730px; left: 390px; height: 48px; }
+        .d-13 { top: 760px; left: 690px; }
+        .d-14 { top: 790px; left: 930px; height: 54px; }
+    </style>
+</head>
+<body>
+    <section class="village-section">
+        <!-- Pure CSS toggle checkbox -->
+        <input type="checkbox" id="scene-toggle" class="scene-toggle">
+
+        <!-- Floating button shown when hero text is minimized -->
+        <label for="scene-toggle" class="restore-chip">Minimize Scenery</label>
+
+        <!-- Foreground Layer: Hero Text & Actions -->
+        <div class="hero-content">
+            <span class="hero-badge">Monsoon Riverfront</span>
+            <h1 class="hero-title">Weathering the Storm</h1>
+            <p class="hero-description">
+                A dramatic riverside village painted in pure HTML &amp; CSS —
+                flashing lightning, swaying coconut palms, warm cottage windows,
+                and a covered wooden boat riding the rain-swept ripples.
+            </p>
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary">Explore the Village</a>
+                <label for="scene-toggle" class="btn btn-secondary">Learn More</label>
+            </div>
+        </div>
+
+        <!-- Scenery Layer -->
+        <div class="scenery-layer" aria-hidden="true">
+            <div class="scenery-frame">
+                <div class="container">
+                    <!-- Storm Flash & Horizon Mist -->
+                    <div class="storm-flash"></div>
+                    <div class="storm-ray"></div>
+
+                    <!-- Storm Clouds -->
+                    <div class="storm-clouds">
+                        <div class="s-cloud sc-1"></div>
+                        <div class="s-cloud sc-2"></div>
+                        <div class="s-cloud sc-3"></div>
+                        <div class="s-cloud sc-4"></div>
+                        <div class="s-cloud sc-5"></div>
+                    </div>
+
+                    <!-- Pure-CSS Jagged Lightning Bolts -->
+                    <div class="lightning lightning-1">
+                        <div class="bolt-main"></div>
+                        <div class="bolt-branch"></div>
+                    </div>
+                    <div class="lightning lightning-2">
+                        <div class="bolt-main"></div>
+                        <div class="bolt-branch"></div>
+                    </div>
+                    <div class="lightning lightning-3">
+                        <div class="bolt-main"></div>
+                        <div class="bolt-branch"></div>
+                    </div>
+
+                    <!-- Distant Right Horizon Trees & Meadow -->
+                    <div class="distant-right-trees">
+                        <div class="dr-bush drb-1"></div>
+                        <div class="dr-bush drb-2"></div>
+                        <div class="dr-bush drb-3"></div>
+                        <div class="dr-bush drb-4"></div>
+                        <div class="dr-bush drb-5"></div>
+                    </div>
+                    <div class="distant-right-meadow"></div>
+
+                    <!-- Distant Left Bushes, Hill & Cottage -->
+                    <div class="bg-left-bushes">
+                        <div class="blb blb-1"></div>
+                        <div class="blb blb-2"></div>
+                        <div class="blb blb-3"></div>
+                        <div class="blb blb-4"></div>
+                        <div class="blb blb-5"></div>
+                    </div>
+                    <div class="bg-left-hill"></div>
+                    <div class="bg-orange-shrub bos-1"></div>
+                    <div class="bg-orange-shrub bos-2"></div>
+                    <div class="bg-orange-shrub bos-3"></div>
+
+                    <div class="house-bg">
+                        <div class="roof-side"></div>
+                        <div class="roof-front"></div>
+                        <div class="wall-front"></div>
+                        <div class="wall-side"></div>
+                        <div class="door"></div>
+                        <div class="win-1"></div>
+                        <div class="win-2"></div>
+                    </div>
+
+                    <!-- Winding Blue River -->
+                    <div class="river">
+                        <div class="river-reflection"></div>
+                        <div class="river-rain-ring rrr-1"></div>
+                        <div class="river-rain-ring rrr-2"></div>
+                        <div class="river-rain-ring rrr-3"></div>
+                        <div class="river-rain-ring rrr-4"></div>
+                    </div>
+
+                    <!-- Foreground Left Bank -->
+                    <div class="left-fg-bank"></div>
+                    <div class="left-bank-shrub"></div>
+
+                    <!-- Right Muddy Banks -->
+                    <div class="right-mud-bank">
+                        <div class="mud-mound mud-back"></div>
+                        <div class="mud-mound mud-mid"></div>
+                        <div class="mud-mound mud-front"></div>
+                    </div>
+
+                    <!-- Multi-Toned Tree Behind Foreground House -->
+                    <div class="tree-vibrant">
+                        <div class="tv-trunk-wrap">
+                            <div class="tv-trunk"></div>
+                        </div>
+                        <div class="tv-canopy">
+                            <div class="tv-leaf-mass"></div>
+                            <div class="tv-blob tvb-1"></div>
+                            <div class="tv-blob tvb-2"></div>
+                            <div class="tv-blob tvb-3"></div>
+                            <div class="tv-blob tvb-4"></div>
+                            <div class="tv-blob tvb-5"></div>
+                            <div class="tv-blob tvb-6"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bushes Around Foreground House -->
+                    <div class="fg-right-bushes">
+                        <div class="frb frb-1"></div>
+                        <div class="frb frb-2"></div>
+                        <div class="frb frb-3"></div>
+                        <div class="frb frb-4"></div>
+                        <div class="frb frb-5"></div>
+                        <div class="frb frb-6"></div>
+                        <div class="frb frb-7"></div>
+                    </div>
+
+                    <!-- Foreground House (Right) -->
+                    <div class="house-fg">
+                        <div class="roof">
+                            <div class="roof-side"></div>
+                            <div class="roof-front-trim"></div>
+                        </div>
+                        <div class="walls">
+                            <div class="wall-front"></div>
+                            <div class="wall-side"></div>
+                        </div>
+                        <div class="fg-window"></div>
+                        <div class="fg-door"></div>
+                    </div>
+
+                    <!-- Covered Wooden Boat & Splashing Ripples -->
+                    <div class="boat-scene">
+                        <div class="water-splashes">
+                            <div class="splash-ring sr-outer"></div>
+                            <div class="splash-ring sr-inner"></div>
+                        </div>
+                        <div class="boat-mooring-rope"></div>
+                        <div class="boat-stake"></div>
+                        <div class="boat">
+                            <div class="boat-deck-wrap">
+                                <div class="boat-deck"></div>
+                            </div>
+                            <div class="boat-canopy">
+                                <div class="canopy-body"></div>
+                                <div class="canopy-front"></div>
+                            </div>
+                            <div class="boat-hull-wrap">
+                                <div class="boat-hull"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Two Leaning Coconut Palms (Left) -->
+                    <div class="palm palm-1">
+                        <div class="palm-trunk"></div>
+                        <div class="palm-crown">
+                            <div class="frond f-1"></div>
+                            <div class="frond f-2"></div>
+                            <div class="frond f-3"></div>
+                            <div class="frond f-4"></div>
+                            <div class="frond f-5"></div>
+                            <div class="frond f-6"></div>
+                            <div class="frond f-7"></div>
+                            <div class="frond f-8"></div>
+                            <div class="frond f-9"></div>
+                            <div class="frond f-10"></div>
+                        </div>
+                    </div>
+
+                    <div class="palm palm-2">
+                        <div class="palm-trunk"></div>
+                        <div class="palm-crown">
+                            <div class="frond f-1"></div>
+                            <div class="frond f-2"></div>
+                            <div class="frond f-3"></div>
+                            <div class="frond f-4"></div>
+                            <div class="frond f-5"></div>
+                            <div class="frond f-6"></div>
+                            <div class="frond f-7"></div>
+                            <div class="frond f-8"></div>
+                            <div class="frond f-9"></div>
+                            <div class="frond f-10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom-Left Spiky Grass -->
+                    <div class="fg-grass-corner">
+                        <div class="fg-grass-blades"></div>
+                    </div>
+
+                    <!-- Falling Storm Rain -->
+                    <div class="rain-layer">
+                        <div class="rain-stream"></div>
+                        <div class="rain-stream rain-stream-2"></div>
+                        <div class="rain-streaks-hero">
+                            <div class="drop d-1"></div>
+                            <div class="drop d-2"></div>
+                            <div class="drop d-3"></div>
+                            <div class="drop d-4"></div>
+                            <div class="drop d-5"></div>
+                            <div class="drop d-6"></div>
+                            <div class="drop d-7"></div>
+                            <div class="drop d-8"></div>
+                            <div class="drop d-9"></div>
+                            <div class="drop d-10"></div>
+                            <div class="drop d-11"></div>
+                            <div class="drop d-12"></div>
+                            <div class="drop d-13"></div>
+                            <div class="drop d-14"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
