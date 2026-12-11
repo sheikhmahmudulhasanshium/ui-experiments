@@ -61,12 +61,15 @@
         --sap-water-light: #eef2ff;
         --sap-water-mid: #cfd8dc;
         --sap-water-reflect: #607d8b;
+        --sap-fog-color: rgba(245, 247, 255, 0.58);
 
         --sap-palm-bark: #4e342e;
         --sap-palm-bark-light: #8d6e63;
         --sap-palm-neck: #ffa000;
         --sap-pot-light: #d7a169;
         --sap-pot-dark: #5d4037;
+        --sap-paddy-light: #fff176;
+        --sap-paddy-dark: #f57f17;
 
         --sap-skin: #d4885c;
         --sap-shirt-red: #e53935;
@@ -106,6 +109,7 @@
         --sap-water-light: #78909c;
         --sap-water-mid: #455a64;
         --sap-water-reflect: #263238;
+        --sap-fog-color: rgba(176, 190, 197, 0.34);
         --sap-hut-wall-light: #d7ccc8;
         --sap-hut-wall-shadow: #a1887f;
         --sap-grass-yellow: #829e3a;
@@ -129,7 +133,7 @@
       .sap-village-section .sap-restore-chip {
         position: absolute;
         top: 16px;
-        right: var(--container-inline-gap-mobile, 1rem);
+        right: clamp(16px, 3vw, 32px);
         z-index: 30;
         padding: 9px 16px;
         font-size: 0.84rem;
@@ -177,7 +181,7 @@
       /* ==================== FOREGROUND HERO CARD ==================== */
       .sap-village-section .sap-hero-content {
         position: relative;
-        z-index: 10;
+        z-index: 15;
         max-width: 268px;
         text-align: center;
         padding: 10px 12px;
@@ -440,7 +444,7 @@
           --sap-scene-scale: 1;
         }
         .sap-village-section .sap-restore-chip {
-          right: var(--container-inline-gap, 5rem);
+          right: clamp(20px, 4vw, 48px);
         }
         .sap-village-section .sap-hero-content {
           max-width: 540px;
@@ -472,7 +476,7 @@
           opacity: 0.9;
         }
         50% {
-          transform: scale(1.08);
+          transform: scale(1.06);
           opacity: 1;
         }
       }
@@ -484,6 +488,18 @@
         }
         50% {
           transform: translateX(18px);
+        }
+      }
+
+      @keyframes sap-fogDrift {
+        0%,
+        100% {
+          transform: translateX(-18px) scaleY(1);
+          opacity: 0.78;
+        }
+        50% {
+          transform: translateX(22px) scaleY(1.08);
+          opacity: 1;
         }
       }
 
@@ -552,16 +568,16 @@
       /* ==================== MORNING SUN & PASTEL CLOUDS ==================== */
       .sap-village-section .sap-sun-glow {
         position: absolute;
-        top: 160px;
-        left: -60px;
-        width: 340px;
-        height: 240px;
+        top: 90px;
+        left: -130px;
+        width: 560px;
+        height: 360px;
         background: radial-gradient(
-          circle at 38% 54%,
+          ellipse 54% 52% at 34% 52%,
           #fff59d 0%,
-          rgba(255, 224, 130, 0.72) 40%,
-          rgba(255, 204, 128, 0.2) 70%,
-          transparent 100%
+          rgba(255, 224, 130, 0.72) 26%,
+          rgba(255, 204, 128, 0.25) 52%,
+          transparent 72%
         );
         z-index: 1;
         animation: sap-sunPulse 7s ease-in-out infinite;
@@ -574,7 +590,11 @@
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: radial-gradient(circle, #ffab00 0%, var(--sap-sun-core) 85%);
+        background: radial-gradient(
+          circle,
+          #ffab00 0%,
+          var(--sap-sun-core) 85%
+        );
         box-shadow: 0 0 28px rgba(255, 160, 0, 0.8);
         z-index: 1;
       }
@@ -584,11 +604,11 @@
         border-radius: 999px;
         background: linear-gradient(
           to right,
-          rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.12),
           rgba(255, 255, 255, 0.55),
-          rgba(255, 255, 255, 0.12)
+          rgba(255, 255, 255, 0.1)
         );
-        filter: blur(8px);
+        filter: blur(10px);
         z-index: 2;
         animation: sap-cloudDrift 11s ease-in-out infinite;
       }
@@ -661,7 +681,7 @@
         top: 105px;
         left: 360px;
         width: 470px;
-        height: 235px;
+        height: 225px;
         z-index: 4;
       }
 
@@ -675,15 +695,16 @@
         top: 105px;
         left: 162px;
         width: 24px;
-        height: 112px;
+        height: 105px;
         clip-path: polygon(25% 0%, 55% 0%, 72% 100%, 36% 100%);
       }
 
+      /* Ends cleanly behind the cottages so it never sticks out under the right wall */
       .sap-village-section .sap-vt-trunk-2 {
         top: 86px;
-        left: 368px;
+        left: 354px;
         width: 34px;
-        height: 142px;
+        height: 108px;
         clip-path: polygon(
           0% 0%,
           20% 0%,
@@ -691,7 +712,7 @@
           82% 2%,
           94% 6%,
           62% 48%,
-          68% 100%,
+          66% 100%,
           34% 100%,
           34% 52%
         );
@@ -786,9 +807,45 @@
         position: absolute;
         top: 214px;
         left: 356px;
-        width: 425px;
-        height: 126px;
+        width: 430px;
+        height: 130px;
         z-index: 5;
+      }
+
+      /* Continuous solid mud plinth under BOTH cottages (including sloped right gable) */
+      .sap-village-section .sap-hut-plinth-wrap {
+        position: absolute;
+        top: 84px;
+        left: 6px;
+        width: 412px;
+        height: 44px;
+        filter: drop-shadow(1px 0 0 var(--sap-outline-color))
+          drop-shadow(-1px 0 0 var(--sap-outline-color))
+          drop-shadow(0 1px 0 var(--sap-outline-color))
+          drop-shadow(0 -1px 0 var(--sap-outline-color));
+        z-index: 2;
+      }
+
+      .sap-village-section .sap-hut-plinth {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          #8d6e63 0%,
+          #6d4c41 55%,
+          #4e342e 100%
+        );
+        clip-path: polygon(
+          2% 10%,
+          32% 10%,
+          32% 62%,
+          74% 62%,
+          97% 44%,
+          100% 70%,
+          75% 96%,
+          0% 96%,
+          0% 42%
+        );
       }
 
       /* Left Smaller Rear Cottage */
@@ -798,6 +855,7 @@
         left: 0;
         width: 175px;
         height: 98px;
+        z-index: 3;
         filter: drop-shadow(1px 0 0 var(--sap-outline-color))
           drop-shadow(-1px 0 0 var(--sap-outline-color))
           drop-shadow(0 1px 0 var(--sap-outline-color))
@@ -855,6 +913,7 @@
         left: 118px;
         width: 304px;
         height: 124px;
+        z-index: 4;
         filter: drop-shadow(1.5px 0 0 var(--sap-outline-color))
           drop-shadow(-1.5px 0 0 var(--sap-outline-color))
           drop-shadow(0 1.5px 0 var(--sap-outline-color))
@@ -882,8 +941,19 @@
         left: 196px;
         width: 104px;
         height: 52px;
-        background: linear-gradient(to bottom, #8d6e63, var(--sap-hut-roof-dark));
-        clip-path: polygon(16% 0%, 100% 82%, 88% 88%, 16% 18%, 0% 94%, 0% 78%);
+        background: linear-gradient(
+          to bottom,
+          #8d6e63,
+          var(--sap-hut-roof-dark)
+        );
+        clip-path: polygon(
+          16% 0%,
+          100% 82%,
+          88% 88%,
+          16% 18%,
+          0% 94%,
+          0% 78%
+        );
         z-index: 4;
       }
 
@@ -950,19 +1020,6 @@
         width: 28px;
         height: 22px;
         transform: skewY(-4deg);
-      }
-
-      /* Solid Ground Plinth Under Cottages */
-      .sap-village-section .sap-hut-plinth {
-        position: absolute;
-        top: 110px;
-        left: 8px;
-        width: 298px;
-        height: 14px;
-        background: linear-gradient(to bottom, #8d6e63, #4e342e);
-        border: 1.5px solid var(--sap-outline-color);
-        clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
-        z-index: 2;
       }
 
       /* ==================== FAR-RIGHT COCONUT PALM ==================== */
@@ -1081,6 +1138,60 @@
       .sap-village-section .sap-pr-2 { top: 44px; left: 485px; width: 112px; }
       .sap-village-section .sap-pr-3 { top: 62px; left: 745px; width: 92px; }
 
+      /* ==================== WINTER MORNING FOG EFFECT ==================== */
+      .sap-village-section .sap-fog-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 6;
+      }
+
+      .sap-village-section .sap-fog-band {
+        position: absolute;
+        border-radius: 999px;
+        background: radial-gradient(
+          ellipse at center,
+          var(--sap-fog-color) 0%,
+          rgba(255, 255, 255, 0.25) 52%,
+          transparent 80%
+        );
+        filter: blur(14px);
+        animation: sap-fogDrift 14s ease-in-out infinite;
+      }
+
+      /* Horizon mist hugging far bank & bases of trees */
+      .sap-village-section .sap-fog-1 {
+        top: 286px;
+        left: -40px;
+        width: 480px;
+        height: 62px;
+      }
+
+      .sap-village-section .sap-fog-2 {
+        top: 304px;
+        left: 380px;
+        width: 620px;
+        height: 58px;
+        animation-delay: -5s;
+      }
+
+      /* Low pond & meadow morning fog */
+      .sap-village-section .sap-fog-3 {
+        top: 374px;
+        left: 80px;
+        width: 540px;
+        height: 52px;
+        animation-delay: -9s;
+      }
+
+      .sap-village-section .sap-fog-4 {
+        top: 382px;
+        left: 490px;
+        width: 500px;
+        height: 48px;
+        animation-delay: -2.5s;
+      }
+
       /* ==================== FOREGROUND GRASSY MEADOW ==================== */
       .sap-village-section .sap-meadow {
         position: absolute;
@@ -1106,7 +1217,12 @@
         left: 0;
         width: 100%;
         height: 68px;
-        background: linear-gradient(to top, #0a3312 0%, rgba(27, 94, 32, 0.65) 55%, transparent 100%);
+        background: linear-gradient(
+          to top,
+          #0a3312 0%,
+          rgba(27, 94, 32, 0.65) 55%,
+          transparent 100%
+        );
         clip-path: polygon(
           0% 100%, 0% 38%, 4% 62%, 8% 28%, 12% 68%, 18% 40%, 24% 70%, 30% 34%,
           36% 68%, 44% 42%, 52% 72%, 60% 38%, 68% 68%, 76% 32%, 84% 66%, 92% 36%, 100% 62%, 100% 100%
@@ -1130,7 +1246,7 @@
         z-index: 7;
       }
 
-      /* ==================== TALL DATE PALM (KHEJUR GACH) & SAP POT ==================== */
+      /* ==================== TALL DATE PALM (KHEJUR GACH) & TIED SAP POT ==================== */
       .sap-village-section .sap-date-palm {
         position: absolute;
         top: -12px;
@@ -1140,7 +1256,6 @@
         z-index: 8;
       }
 
-      /* Rugged notched date palm trunk */
       .sap-village-section .sap-dp-trunk {
         position: absolute;
         top: 88px;
@@ -1194,7 +1309,33 @@
           drop-shadow(-1.5px 0 0 var(--sap-outline-color));
       }
 
-      /* Clay Sap Pot tied to the palm */
+      /* Rope binding the top sap pot securely to the palm trunk */
+      .sap-village-section .sap-pot-rope-tree {
+        position: absolute;
+        top: 120px;
+        left: 88px;
+        width: 28px;
+        height: 16px;
+        border-top: 3px solid #2d1b14;
+        border-right: 2.5px solid #2d1b14;
+        border-radius: 4px 8px 0 0;
+        transform: rotate(4deg);
+        z-index: 9;
+      }
+
+      .sap-village-section .sap-pot-rope-tree::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: -2px;
+        width: 22px;
+        height: 4px;
+        background-color: #3e2723;
+        border: 1px solid var(--sap-outline-color);
+        border-radius: 3px;
+      }
+
+      /* Clay Sap Pot */
       .sap-village-section .sap-sap-pot {
         position: absolute;
         width: 30px;
@@ -1222,16 +1363,10 @@
         border-radius: 3px;
       }
 
+      /* Top pot tucked snugly against the palm trunk under the rope */
       .sap-village-section .sap-pot-tree {
-        top: 138px;
-        left: 108px;
-      }
-
-      .sap-village-section .sap-pot-waist {
-        top: 256px;
-        left: 158px;
-        width: 26px;
-        height: 26px;
+        top: 132px;
+        left: 98px;
       }
 
       /* Radiating Feathered Date Palm Crown */
@@ -1339,7 +1474,11 @@
         left: 12px;
         width: 32px;
         height: 8px;
-        background: linear-gradient(to left, var(--sap-shirt-red) 55%, var(--sap-skin) 55%);
+        background: linear-gradient(
+          to left,
+          var(--sap-shirt-red) 55%,
+          var(--sap-skin) 55%
+        );
         border: 1.5px solid var(--sap-outline-color);
         border-radius: 6px;
         transform: rotate(16deg);
@@ -1366,26 +1505,69 @@
         z-index: 2;
       }
 
+      /* Waist belt & hanging rope anchoring the second pitcher to the climber */
+      .sap-village-section .sap-cl-belt {
+        position: absolute;
+        top: 41px;
+        left: 34px;
+        width: 28px;
+        height: 5px;
+        background-color: #3e2723;
+        border: 1px solid var(--sap-outline-color);
+        border-radius: 3px;
+        transform: rotate(-18deg);
+        z-index: 4;
+      }
+
+      .sap-village-section .sap-pot-waist-rope {
+        position: absolute;
+        top: 41px;
+        left: 56px;
+        width: 14px;
+        height: 15px;
+        border-right: 2.5px solid #2d1b14;
+        border-top: 2px solid #2d1b14;
+        border-radius: 0 8px 0 0;
+        z-index: 3;
+      }
+
+      .sap-village-section .sap-pot-waist {
+        top: 52px;
+        left: 52px;
+        width: 26px;
+        height: 26px;
+        z-index: 4;
+      }
+
+      .sap-village-section .sap-pot-waist::before {
+        left: 6px;
+        width: 12px;
+      }
+
       .sap-village-section .sap-cl-leg {
         position: absolute;
         top: 50px;
         left: 14px;
         width: 14px;
         height: 34px;
-        background: linear-gradient(to bottom, var(--sap-lungi-blue) 45%, var(--sap-skin) 45%);
+        background: linear-gradient(
+          to bottom,
+          var(--sap-lungi-blue) 45%,
+          var(--sap-skin) 45%
+        );
         border: 1.5px solid var(--sap-outline-color);
         border-radius: 6px;
         transform: rotate(34deg);
         z-index: 1;
       }
 
-      /* ==================== CHARACTER 2: VILLAGER ON MEADOW CARRYING POTS ==================== */
+      /* ==================== CHARACTER 2: VILLAGER CARRYING PADDY / BAMBOO BASKET ==================== */
       .sap-village-section .sap-villager {
         position: absolute;
-        top: 366px;
+        top: 364px;
         left: 222px;
-        width: 78px;
-        height: 124px;
+        width: 82px;
+        height: 128px;
         z-index: 9;
         transform-origin: bottom center;
         animation: sap-villagerSway 5s ease-in-out infinite;
@@ -1394,7 +1576,7 @@
       .sap-village-section .sap-vil-shadow {
         position: absolute;
         bottom: -6px;
-        left: 16px;
+        left: 18px;
         width: 44px;
         height: 12px;
         border-radius: 50%;
@@ -1402,34 +1584,78 @@
         z-index: 0;
       }
 
-      .sap-village-section .sap-vil-pot-1 {
+      /* Woven Bamboo Basket brimming with golden paddy */
+      .sap-village-section .sap-vil-basket-group {
         position: absolute;
-        top: 2px;
-        left: 14px;
-        width: 24px;
-        height: 20px;
-        border-radius: 48%;
-        background: radial-gradient(circle at 35% 35%, #f3be7a, var(--sap-pot-dark));
-        border: 1.5px solid var(--sap-outline-color);
-        z-index: 3;
+        top: -8px;
+        left: 10px;
+        width: 56px;
+        height: 32px;
+        z-index: 4;
+        filter: drop-shadow(1px 0 0 var(--sap-outline-color))
+          drop-shadow(-1px 0 0 var(--sap-outline-color))
+          drop-shadow(0 1px 0 var(--sap-outline-color))
+          drop-shadow(0 -1px 0 var(--sap-outline-color));
       }
 
-      .sap-village-section .sap-vil-pot-2 {
+      .sap-village-section .sap-vil-paddy {
         position: absolute;
-        top: 4px;
-        left: 34px;
-        width: 22px;
+        top: 0px;
+        left: 6px;
+        width: 44px;
         height: 18px;
-        border-radius: 48%;
-        background: radial-gradient(circle at 35% 35%, #d7a169, var(--sap-pot-dark));
-        border: 1.5px solid var(--sap-outline-color);
+        border-radius: 50% 50% 15% 15%;
+        background:
+          radial-gradient(
+            circle at 38% 35%,
+            var(--sap-paddy-light) 0%,
+            #fbc02d 55%,
+            var(--sap-paddy-dark) 100%
+          );
+        z-index: 1;
+      }
+
+      .sap-village-section .sap-vil-basket {
+        position: absolute;
+        top: 10px;
+        left: 2px;
+        width: 52px;
+        height: 22px;
+        background:
+          repeating-linear-gradient(
+            48deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(62, 39, 35, 0.52) 5px,
+            rgba(62, 39, 35, 0.52) 7px
+          ),
+          repeating-linear-gradient(
+            -48deg,
+            transparent 0px,
+            transparent 5px,
+            rgba(62, 39, 35, 0.48) 5px,
+            rgba(62, 39, 35, 0.48) 7px
+          ),
+          linear-gradient(to bottom, #e6b173 0%, #c68642 45%, #7d4e24 100%);
+        clip-path: polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%);
         z-index: 2;
+      }
+
+      .sap-village-section .sap-vil-basket::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: #6d4c41;
+        border-bottom: 1px solid var(--sap-outline-color);
       }
 
       .sap-village-section .sap-vil-head {
         position: absolute;
-        top: 20px;
-        left: 28px;
+        top: 22px;
+        left: 30px;
         width: 15px;
         height: 15px;
         border-radius: 50%;
@@ -1440,8 +1666,8 @@
 
       .sap-village-section .sap-vil-shirt {
         position: absolute;
-        top: 34px;
-        left: 18px;
+        top: 36px;
+        left: 20px;
         width: 34px;
         height: 36px;
         background: linear-gradient(135deg, #f48fb1, var(--sap-shirt-pink));
@@ -1452,21 +1678,25 @@
 
       .sap-village-section .sap-vil-arm-up {
         position: absolute;
-        top: 14px;
-        left: 48px;
+        top: 15px;
+        left: 50px;
         width: 9px;
-        height: 26px;
-        background: linear-gradient(to bottom, var(--sap-skin) 45%, var(--sap-shirt-pink) 45%);
+        height: 27px;
+        background: linear-gradient(
+          to bottom,
+          var(--sap-skin) 45%,
+          var(--sap-shirt-pink) 45%
+        );
         border: 1.5px solid var(--sap-outline-color);
         border-radius: 5px;
-        transform: rotate(-12deg);
+        transform: rotate(-10deg);
         z-index: 3;
       }
 
       .sap-village-section .sap-vil-lungi {
         position: absolute;
-        top: 68px;
-        left: 22px;
+        top: 70px;
+        left: 24px;
         width: 28px;
         height: 44px;
         background:
@@ -1492,8 +1722,8 @@
 
       .sap-village-section .sap-vil-legs {
         position: absolute;
-        top: 109px;
-        left: 26px;
+        top: 111px;
+        left: 28px;
         width: 20px;
         height: 14px;
         display: flex;
@@ -1523,9 +1753,9 @@
       <span class="sap-hero-badge">Winter Sunrise Harvest</span>
       <h1 class="sap-hero-title">Sweet Date Palm Morning</h1>
       <p class="sap-hero-description">
-        A peaceful Bengal winter dawn in pure HTML &amp; CSS — a glowing sunrise,
-        notched date palm with clay sap pots, tranquil cottage reflections, and
-        early risers in the golden meadow.
+        A peaceful Bengal winter dawn in pure HTML &amp; CSS — morning fog over
+        the pond, notched date palm with tied clay sap pots, tranquil cottages,
+        and a villager carrying freshly harvested paddy.
       </p>
       <div class="sap-hero-actions">
         <a href="#" class="sap-btn sap-btn-primary">Explore the Village</a>
@@ -1564,9 +1794,11 @@
             </div>
           </div>
 
-          <!-- Two Connected Village Cottages -->
+          <!-- Two Connected Village Cottages with Solid Plinth -->
           <div class="sap-cottages">
-            <div class="sap-hut-plinth"></div>
+            <div class="sap-hut-plinth-wrap">
+              <div class="sap-hut-plinth"></div>
+            </div>
             <div class="sap-hut-left">
               <div class="sap-hl-roof"></div>
               <div class="sap-hl-wall"></div>
@@ -1608,17 +1840,25 @@
             <div class="sap-pond-ripple sap-pr-3"></div>
           </div>
 
+          <!-- Drifting Winter Morning Fog -->
+          <div class="sap-fog-layer">
+            <div class="sap-fog-band sap-fog-1"></div>
+            <div class="sap-fog-band sap-fog-2"></div>
+            <div class="sap-fog-band sap-fog-3"></div>
+            <div class="sap-fog-band sap-fog-4"></div>
+          </div>
+
           <!-- Sunlit Yellow-to-Emerald Foreground Meadow -->
           <div class="sap-meadow">
             <div class="sap-grass-tufts"></div>
           </div>
           <div class="sap-palm-shadow"></div>
 
-          <!-- Tall Date Palm Tree (Khejur Gach) & Sap Pots -->
+          <!-- Tall Date Palm Tree (Khejur Gach) & Rope-Tied Sap Pot -->
           <div class="sap-date-palm">
             <div class="sap-dp-trunk"></div>
+            <div class="sap-pot-rope-tree"></div>
             <div class="sap-sap-pot sap-pot-tree"></div>
-            <div class="sap-sap-pot sap-pot-waist"></div>
             <div class="sap-dp-crown">
               <div class="sap-dp-frond sap-dpf-1"></div>
               <div class="sap-dp-frond sap-dpf-2"></div>
@@ -1632,21 +1872,26 @@
             </div>
           </div>
 
-          <!-- Sap Collector Climbing the Palm -->
+          <!-- Sap Collector Climbing the Palm (with waist-tied pitcher) -->
           <div class="sap-climber">
             <div class="sap-cl-head"></div>
             <div class="sap-cl-arm"></div>
             <div class="sap-cl-arm sap-cl-arm-2"></div>
             <div class="sap-cl-torso"></div>
             <div class="sap-cl-lungi"></div>
+            <div class="sap-cl-belt"></div>
+            <div class="sap-pot-waist-rope"></div>
+            <div class="sap-sap-pot sap-pot-waist"></div>
             <div class="sap-cl-leg"></div>
           </div>
 
-          <!-- Villager Carrying Sap Pots on the Meadow -->
+          <!-- Villager Carrying Bamboo Basket Full of Golden Paddy -->
           <div class="sap-villager">
             <div class="sap-vil-shadow"></div>
-            <div class="sap-vil-pot-1"></div>
-            <div class="sap-vil-pot-2"></div>
+            <div class="sap-vil-basket-group">
+              <div class="sap-vil-paddy"></div>
+              <div class="sap-vil-basket"></div>
+            </div>
             <div class="sap-vil-head"></div>
             <div class="sap-vil-arm-up"></div>
             <div class="sap-vil-shirt"></div>
